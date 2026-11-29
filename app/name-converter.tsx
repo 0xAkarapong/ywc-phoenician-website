@@ -102,44 +102,42 @@ function ScratchStone({ latin, phn }: { latin: string; phn: string }) {
     canvas.height = Math.round(height * dpr);
     ctx.scale(dpr, dpr);
 
-    // ผิวหินหยาบ: ไล่สี + จุดกรวด + รอยแตก
-    const g = ctx.createLinearGradient(0, 0, width, height);
-    g.addColorStop(0, "#b9ab95");
-    g.addColorStop(0.5, "#a89880");
-    g.addColorStop(1, "#968670");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, width, height);
-    for (let i = 0; i < (width * height) / 18; i++) {
-      const shade = Math.random();
-      ctx.fillStyle = shade > 0.5 ? `rgba(255,248,235,${0.08 + Math.random() * 0.12})` : `rgba(60,48,36,${0.06 + Math.random() * 0.12})`;
-      ctx.fillRect(Math.random() * width, Math.random() * height, 1 + Math.random() * 2.4, 1 + Math.random() * 2.4);
-    }
-    ctx.strokeStyle = "rgba(70,56,42,0.35)";
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 5; i++) {
-      ctx.beginPath();
-      let x = Math.random() * width;
-      let y = Math.random() * height;
-      ctx.moveTo(x, y);
-      for (let j = 0; j < 6; j++) {
-        x += (Math.random() - 0.5) * 60;
-        y += (Math.random() - 0.5) * 30;
-        ctx.lineTo(x, y);
+    // ฝุ่นทับแผ่นหินจริง (public/img/stone.webp): วาดหินลง canvas แล้วทาฝุ่นเฉพาะบนเนื้อหิน (source-atop)
+    // ใต้ canvas คือหินเดียวกันที่สลักชื่อไว้แล้ว (CSS background + .stone-carving) — ขูดฝุ่นออก = เห็นจารึก
+    let ready = false;
+    let initialOpaque = 0;
+    const opaqueCount = () => {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let n = 0;
+      for (let i = 3; i < data.length; i += 4 * 24) if (data[i] > 200) n++;
+      return n;
+    };
+    const img = new window.Image();
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, width, height);
+      ctx.globalCompositeOperation = "source-atop";
+      ctx.fillStyle = "rgba(205,186,150,0.62)";
+      ctx.fillRect(0, 0, width, height);
+      for (let i = 0; i < (width * height) / 22; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,248,235,${0.1 + Math.random() * 0.15})` : `rgba(90,70,45,${0.08 + Math.random() * 0.14})`;
+        ctx.fillRect(Math.random() * width, Math.random() * height, 1 + Math.random() * 2.4, 1 + Math.random() * 2.4);
       }
-      ctx.stroke();
-    }
-    ctx.fillStyle = "rgba(40,32,24,0.55)";
-    ctx.font = `600 ${Math.max(14, Math.min(18, width / 28))}px ${getComputedStyle(document.body).fontFamily}`;
-    ctx.textAlign = "center";
-    ctx.fillText("ใช้เมาส์หรือนิ้วขูดตรงนี้", width / 2, height / 2 + 6);
+      ctx.fillStyle = "rgba(60,45,28,0.7)";
+      ctx.font = `600 ${Math.max(14, Math.min(19, width / 26))}px ${getComputedStyle(document.body).fontFamily}`;
+      ctx.textAlign = "center";
+      ctx.fillText("ใช้เมาส์หรือนิ้วขูดฝุ่นออก", width / 2, height / 2 + 6);
 
-    ctx.globalCompositeOperation = "destination-out";
-    // ต้องทึบ 100% — ไม่งั้นลบออกได้แค่บางส่วน (ค่าโปร่งใสจากรอยแตกด้านบนค้างอยู่)
-    ctx.strokeStyle = "#000";
-    ctx.fillStyle = "#000";
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = Math.max(26, width / 18);
+      ctx.globalCompositeOperation = "destination-out";
+      // ต้องทึบ 100% — ไม่งั้นลบออกได้แค่บางส่วน
+      ctx.strokeStyle = "#000";
+      ctx.fillStyle = "#000";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(26, width / 16);
+      initialOpaque = opaqueCount();
+      ready = true;
+    };
+    img.src = "/img/stone.webp";
 
     let last: { x: number; y: number } | null = null;
     let moves = 0;
@@ -147,17 +145,10 @@ function ScratchStone({ latin, phn }: { latin: string; phn: string }) {
       const r = canvas.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
-    const clearedRatio = () => {
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let clear = 0;
-      let total = 0;
-      for (let i = 3; i < data.length; i += 4 * 24) {
-        total++;
-        if (data[i] < 40) clear++;
-      }
-      return clear / total;
-    };
+    /** สัดส่วนเนื้อหินที่ขูดฝุ่นออกแล้ว (ไม่นับขอบรูปที่โปร่งใสอยู่แล้ว) */
+    const clearedRatio = () => (initialOpaque ? 1 - opaqueCount() / initialOpaque : 0);
     const down = (e: PointerEvent) => {
+      if (!ready) return;
       canvas.setPointerCapture(e.pointerId);
       last = pos(e);
       setStarted(true);
@@ -177,7 +168,7 @@ function ScratchStone({ latin, phn }: { latin: string; phn: string }) {
     };
     const up = () => {
       last = null;
-      if (clearedRatio() > 0.55) setRevealed(true);
+      if (ready && clearedRatio() > 0.55) setRevealed(true);
     };
     canvas.addEventListener("pointerdown", down);
     canvas.addEventListener("pointermove", move);

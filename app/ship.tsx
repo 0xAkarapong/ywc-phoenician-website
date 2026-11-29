@@ -1,28 +1,49 @@
-/** เรือฟินิเชียน (gaulos): ลำเรือโค้ง หัวเรือรูปม้า ใบสี่เหลี่ยมลายม่วงไทเรียน */
-export default function Ship({ className, width = 120, label }: { className?: string; width?: number; label?: string }) {
+import Image from "next/image";
+
+/** รูปเรือฟินิเชียน (public/img/ship.webp) หัวเรือหันขวา · อัตราส่วน 520 × 373 */
+export const SHIP_SRC = "/img/ship.webp";
+export const SHIP_RATIO = 373 / 520;
+/** กึ่งกลางใบเรือ (สัดส่วนของรูป) — วางชื่อบนใบเรือ */
+const SAIL = { x: 0.503, y: 0.44 };
+
+/** เรือใน HTML (Hero) */
+export function ShipImg({ className, width = 150 }: { className?: string; width?: number }) {
+  return <Image className={className} src={SHIP_SRC} alt="" width={width} height={Math.round(width * SHIP_RATIO)} priority />;
+}
+
+/**
+ * เรือใน SVG — จุดอ้างอิง (0,0) = กึ่งกลางท้องเรือ · west = หันหัวไปทางตะวันตก (กลับด้าน)
+ * ชื่อบนใบเรือวาดแยก ไม่กลับด้านตามเรือ (ตัวอักษรไม่กลับหัว)
+ */
+export function ShipSvg({ width, west = false, label }: { width: number; west?: boolean; label?: string }) {
+  const h = width * SHIP_RATIO;
+  const sx = (west ? 1 - SAIL.x : SAIL.x) * width - width / 2;
+  const sy = SAIL.y * h - h;
+  const fs = Math.max(5, width / 11);
   return (
-    <svg className={className} width={width} viewBox="0 0 120 90" aria-hidden="true">
-      {/* เสาและใบเรือ */}
-      <line x1="58" y1="8" x2="58" y2="62" stroke="#4a3048" strokeWidth="2.5" />
-      <line x1="36" y1="12" x2="80" y2="12" stroke="#4a3048" strokeWidth="2" />
-      <path d="M38 13 H78 Q80 34 76 52 H40 Q36 34 38 13 Z" fill="#f1ede3" stroke="#4a3048" strokeWidth="1.5" />
-      {label ? (
-        <text x="58" y="38" textAnchor="middle" fontSize={label.length > 5 ? 9 : 13} fill="#6d1349" className="phn" style={{ direction: "rtl" }}>
-          {label}
-        </text>
-      ) : (
-        <path d="M38.6 22 H78.6 M38.3 31 H79 M38.6 40 H78.4" stroke="#6d1349" strokeWidth="4" />
+    <g aria-hidden="true">
+      <image
+        href={SHIP_SRC}
+        width={width}
+        height={h}
+        transform={west ? `translate(${width / 2},${-h}) scale(-1,1)` : `translate(${-width / 2},${-h})`}
+      />
+      {label && (
+        <g>
+          <rect
+            x={sx - (fs * Math.max(2, label.length) * 0.62) / 2 - 2}
+            y={sy - fs * 0.85}
+            width={fs * Math.max(2, label.length) * 0.62 + 4}
+            height={fs * 1.35}
+            rx={fs * 0.3}
+            fill="#f6ecd6"
+            opacity="0.92"
+          />
+          <text x={sx} y={sy + fs * 0.25} textAnchor="middle" fontSize={fs} fill="#6d1349" className="phn" style={{ direction: "rtl" }}>
+            {label}
+          </text>
+        </g>
       )}
-      {/* ลำเรือ + หัวม้า (หัวเรือ) + หางโค้ง (ท้ายเรือ) */}
-      <path d="M10 60 Q60 82 104 60 L98 70 Q60 86 18 70 Z" fill="#8e3527" stroke="#4a3048" strokeWidth="1.5" />
-      <path d="M104 60 Q112 50 108 40 Q116 38 116 46 Q118 52 110 54 Q108 58 104 60 Z" fill="#a3472a" stroke="#4a3048" strokeWidth="1.5" />
-      <circle cx="112" cy="44" r="1.3" fill="#1e1e24" />
-      <path d="M10 60 Q2 52 6 40 Q12 46 14 58 Z" fill="#a3472a" stroke="#4a3048" strokeWidth="1.5" />
-      {/* แถบโล่ + พาย */}
-      <path d="M18 64 Q60 78 98 64" fill="none" stroke="#e0be77" strokeWidth="2" strokeDasharray="5 4" />
-      {[30, 44, 58, 72, 86].map((x) => (
-        <line key={x} x1={x} y1="70" x2={x - 8} y2="86" stroke="#4a3048" strokeWidth="1.6" />
-      ))}
-    </svg>
+    </g>
   );
 }

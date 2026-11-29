@@ -59,4 +59,4 @@ export function toPhoenician(input: string, noVowels: boolean): string {
   return out;
 }
 
-export const TEAM_NAME = "[ชื่อทีม]";
+export const TEAM_NAME = "บ้าน Phoenician (PHO)";

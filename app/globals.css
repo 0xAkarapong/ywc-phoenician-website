@@ -21,7 +21,7 @@
   --plum: #4a3048;
 
   --font-body: var(--font-thai), system-ui, sans-serif;
-  --font-head: var(--font-display), var(--font-thai), Georgia, serif;
+  --font-head: var(--font-playfair), var(--font-thai), Georgia, serif;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(30 30 36 / 0.06), 0 8px 24px -12px rgb(34 64 95 / 0.25);
 }
@@ -44,9 +44,11 @@ body {
   line-height: 1.7;
   background-color: var(--parchment);
   /* เนื้อกระดาษ: noise จาง ๆ + แสงอุ่น */
+  /* กระดาษปาปิรัส (public/img/papyrus.webp) ลดความเข้มด้วยชั้นสีกระดาษ ให้ตัวหนังสืออ่านง่าย */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 20% 0%, rgb(224 190 119 / 0.18), transparent 60%);
+    linear-gradient(rgb(241 237 227 / 0.55), rgb(241 237 227 / 0.55)),
+    url("/img/papyrus.webp");
+  background-size: auto, 900px auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -172,7 +174,12 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--salt), var(--parchment));
+  /* ท่าเรือไทร์ยามเย็น (public/img/hero.webp) + ชั้นสีครีมตรงกลางให้ข้อความอ่านง่าย */
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, rgb(245 230 211 / 0.93), rgb(245 230 211 / 0.72) 55%, rgb(245 230 211 / 0.25) 100%),
+    linear-gradient(180deg, rgb(245 230 211 / 0.35), transparent 40%),
+    url("/img/hero.webp") center 70% / cover no-repeat,
+    var(--salt);
   padding-block: clamp(72px, 12vw, 140px) 0;
   text-align: center;
 }
@@ -336,18 +343,18 @@ h3 {
 .letters-section {
   background: linear-gradient(180deg, transparent, rgb(224 190 119 / 0.12), transparent);
 }
-.grid {
+.letter-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 14px;
 }
 @media (max-width: 1024px) {
-  .grid {
+  .letter-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 @media (max-width: 600px) {
-  .grid {
+  .letter-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -756,7 +763,7 @@ h3 {
 /* ---------- เรือ ---------- */
 .sea {
   position: relative;
-  height: 90px;
+  height: clamp(100px, 14vw, 140px);
   margin-top: clamp(28px, 6vw, 56px);
   overflow: hidden;
 }
@@ -770,15 +777,15 @@ h3 {
 }
 .ship {
   position: absolute;
-  bottom: 18px;
+  bottom: 14px;
   left: 0;
-  width: 120px;
+  width: clamp(110px, 14vw, 170px);
   height: auto;
   animation: sail 26s linear infinite, bob 3.2s ease-in-out infinite;
 }
 @keyframes sail {
   from {
-    transform: translateX(-140px);
+    transform: translateX(-190px);
   }
   to {
     transform: translateX(calc(100vw + 20px));
@@ -1195,4 +1202,297 @@ h3 {
     color: var(--indigo);
     background: none;
   }
+}
+
+/* ================================================================
+   PHO members section (merged from feat/members-section)
+   ================================================================ */
+:root {
+  --pho-cream: #efece2;
+  --pho-surface: #f7f5ee;
+  --pho-surface-strong: #ffffff;
+  --pho-indigo: #22405f;
+  --pho-tyrian: #6d1349;
+  --pho-moss: #83905b;
+  --pho-moss-ink: #464f2c;
+  --pho-burlywood: #e0be77;
+  --pho-ink-muted: #46586b;
+  --pho-border: color-mix(in oklab, var(--pho-indigo), var(--pho-cream) 76%);
+}
+
+@theme inline {
+  --color-pho-cream: var(--pho-cream);
+  --color-pho-surface: var(--pho-surface);
+  --color-pho-surface-strong: var(--pho-surface-strong);
+  --color-pho-indigo: var(--pho-indigo);
+  --color-pho-tyrian: var(--pho-tyrian);
+  --color-pho-moss: var(--pho-moss);
+  --color-pho-moss-ink: var(--pho-moss-ink);
+  --color-pho-burlywood: var(--pho-burlywood);
+  --color-pho-ink-muted: var(--pho-ink-muted);
+  --color-pho-border: var(--pho-border);
+  /* Gimmick font: Latin letters render as Phoenician glyphs */
+  --font-pho-latin: var(--font-ywc-phoenician), serif;
+  /* utility font-display / font-mono ที่ส่วนสมาชิกใช้ */
+  --font-display: var(--font-playfair), var(--font-thai), serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Full-saturation seamless Phoenician stepped quatrefoil pattern */
+.phoenician-tile-bg {
+  background-color: var(--pho-cream);
+  background-image: url("/patterns/phoenician-tile.svg");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+/* Soft parchment-washed pattern backdrop for readable sections */
+.phoenician-tile-subtle {
+  background-color: var(--pho-cream);
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--pho-cream), transparent 8%),
+      color-mix(in oklab, var(--pho-cream), transparent 14%)
+    ),
+    url("/patterns/phoenician-tile.svg");
+  background-repeat: repeat;
+  background-size: 100% 100%, 280px 280px;
+}
+
+.pho-card {
+  container: member-card / inline-size;
+}
+
+.pho-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.5rem;
+}
+
+@container member-card (inline-size >= 26rem) {
+  .pho-card-header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+/* Native modal dialog scroll-chaining containment & backdrop styling */
+dialog.pho-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.pho-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.pho-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: color-mix(in oklab, var(--pho-indigo), transparent 28%);
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- PHO paper gimmick (member cards) ---------- */
+.pho-paper-wrap {
+  position: relative;
+  rotate: -0.6deg;
+  filter: drop-shadow(0 1px 1px rgb(60 40 10 / 0.14))
+    drop-shadow(0 10px 16px rgb(60 40 10 / 0.12));
+  transition: rotate 300ms ease, translate 300ms ease;
+}
+
+.pho-paper-wrap:nth-child(even) {
+  rotate: 0.7deg;
+}
+
+.pho-paper-wrap:nth-child(4n + 3) {
+  rotate: 0.3deg;
+}
+
+.pho-paper-wrap:hover,
+.pho-paper-wrap:focus-within {
+  rotate: 0deg;
+  translate: 0 -3px;
+}
+
+/* Aged parchment sheet with grain + torn bottom edge */
+.pho-paper {
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #f4eedc;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.12 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 25% 15%, rgb(255 255 255 / 0.6), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgb(196 150 70 / 0.14), transparent 60%);
+  box-shadow:
+    inset 0 0 52px rgb(140 100 40 / 0.18),
+    inset 0 0 6px rgb(140 100 40 / 0.2);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8'%3E%3Cpath d='M0 0H48V5L45 6.6 42 4.6 38 6.9 35 5.1 31 7.2 27 4.8 24 6.4 20 4.4 16 6.8 13 5 9 7 6 4.7 3 6.5 0 5Z'/%3E%3C/svg%3E")
+      bottom / 48px 8px repeat-x;
+}
+
+/* Washi tape holding the sheet, colour = member track */
+.pho-tape {
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background-color: color-mix(in oklab, var(--pho-tape), transparent 28%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.16) 0 2px,
+    transparent 2px 7px
+  );
+  clip-path: polygon(
+    3% 0, 97% 0, 100% 20%, 97% 40%, 100% 60%, 97% 80%, 100% 100%,
+    3% 100%, 0 80%, 3% 60%, 0 40%, 3% 20%, 0 0
+  );
+}
+
+.pho-paper-wrap:nth-child(even) .pho-tape {
+  rotate: 4deg;
+}
+
+/* Faint Phoenician-script nickname watermark */
+.pho-paper-watermark {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  font-size: clamp(3.5rem, 20cqi, 6.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--pho-indigo), transparent 91%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Tyrian-purple PHO wax-seal stamp */
+.pho-seal {
+  position: absolute;
+  z-index: 1;
+  top: -14px;
+  left: -10px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--pho-tyrian);
+  border: 2px solid currentColor;
+  background-color: #f4eedc;
+  box-shadow:
+    inset 0 0 0 3px #f4eedc,
+    inset 0 0 0 4px currentColor,
+    0 2px 6px rgb(60 40 10 / 0.25);
+  rotate: -14deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pho-paper-wrap {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .phoenician-tile-bg,
+  .phoenician-tile-subtle {
+    background-image: none;
+  }
+
+  .pho-paper-wrap {
+    filter: none;
+  }
+
+  .pho-paper {
+    mask: none;
+  }
+
+  .pho-tape {
+    display: none;
+  }
+
+  .pho-card,
+  dialog.pho-dialog {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    background:
+      linear-gradient(180deg, rgb(245 230 211 / 0.9), rgb(245 230 211 / 0.82) 70%, rgb(245 230 211 / 0.4)),
+      url("/img/hero-sm.webp") center bottom / cover no-repeat,
+      var(--salt);
+  }
+}
+
+/* ส่วนสมาชิก: ลายกระเบื้องฟินิเชียนจาง ๆ */
+.members-wrap {
+  background-color: var(--pho-cream);
+  background-image:
+    linear-gradient(rgb(239 236 226 / 0.9), rgb(239 236 226 / 0.9)),
+    url("/patterns/phoenician-tile.svg");
+  background-size: auto, 280px 280px;
+  line-height: 1.5;
+}
+.members-wrap h3 {
+  color: inherit;
+}
+
+/* แผ่นหินจริง (public/img/stone.webp) */
+.stone {
+  width: min(100%, 640px);
+  height: auto;
+  aspect-ratio: 1100 / 661;
+  margin-inline: auto;
+  border-radius: 0;
+  /* clip: ประกาย (.shine) ที่รออยู่นอกขอบไม่โผล่ · เงาใช้ filter จึงไม่โดนตัด */
+  overflow: clip;
+  box-shadow: none;
+  background: url("/img/stone.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.45));
+}
+.stone .shine {
+  -webkit-mask: url("/img/stone.webp") center / 100% 100% no-repeat;
+  mask: url("/img/stone.webp") center / 100% 100% no-repeat;
+}
+.carved {
+  color: #6a5238;
+}
+
+/* เกร็ดน่ารู้ที่มีรูป */
+.fun article.has-img {
+  padding: 0 0 22px;
+  overflow: hidden;
+}
+.fun article.has-img .badge {
+  display: none;
+}
+.fun article.has-img h3,
+.fun article.has-img p {
+  padding-inline: 22px;
+}
+.fun .fun-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 14px;
+  transition: transform 0.6s ease;
+}
+.fun article.has-img:hover .fun-img {
+  transform: scale(1.04);
 }

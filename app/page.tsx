@@ -1,7 +1,9 @@
+import Image from "next/image";
 import LetterGrid from "./letter-grid";
-import Ship from "./ship";
+import { ShipImg, ShipSvg } from "./ship";
 import Voyage from "./voyage";
 import ScrollFx from "./scroll-fx";
+import { PhoMembersSection } from "./components/PhoMembersSection";
 import NameConverter from "./name-converter";
 import { TEAM_NAME } from "./data";
 
@@ -53,10 +55,8 @@ function MedMap() {
       />
       {/* เรือแล่นตามเส้นทางการค้า ไทร์ → คาร์เธจ */}
       <g className="map-ship">
-        {/* หันหัวเรือไปทางตะวันตก (กลับด้าน) */}
-        <g transform="translate(14,-18) scale(-0.24,0.24)">
-          <Ship width={120} />
-        </g>
+        {/* หันหัวเรือไปทางตะวันตก */}
+        <ShipSvg width={40} west />
         <animateMotion
           dur="14s"
           repeatCount="indefinite"
@@ -191,7 +191,7 @@ const FLOATERS = [
   { c: "𐤕", x: 79, d: 1, t: 15, s: 2.4 }, { c: "𐤁", x: 91, d: 7, t: 17, s: 1.6 },
 ];
 
-const FUN = [
+const FUN: { icon: string; title: string; text: string; img?: string }[] = [
   {
     icon: "𐤀𐤁",
     title: "\"Alphabet\" มาจากไหน?",
@@ -199,6 +199,7 @@ const FUN = [
   },
   {
     icon: "𐤑",
+    img: "/img/murex.webp",
     title: "สีม่วงที่แพงกว่าทองคำ",
     text: "ชาวฟินิเชียนทำสีย้อม \"ม่วงไทเรียน\" (Tyrian Purple) จากหอยทะเล สีนี้แพงมากจนกลายเป็นสีของกษัตริย์ ชื่อ Phoinikes ในภาษากรีกก็น่าจะเกี่ยวกับสีม่วงแดงนี้ (และเป็นที่มาของสีม่วงในเว็บนี้ด้วย)",
   },
@@ -229,6 +230,7 @@ export default function Home() {
             <li><a href="#evolution">วิวัฒนาการ</a></li>
             <li><a href="#try">ลองเขียน</a></li>
             <li><a href="#voyage">เดินเรือ</a></li>
+            <li><a href="#members">สมาชิก</a></li>
           </ul>
         </div>
       </nav>
@@ -257,7 +259,7 @@ export default function Home() {
             </div>
           </div>
           <div className="sea" aria-hidden="true">
-            <Ship className="ship" />
+            <ShipImg className="ship" />
             <svg className="sea-waves" viewBox="0 0 1200 40" preserveAspectRatio="none">
               <path d="M0 14 Q 50 2 100 14 T 200 14 T 300 14 T 400 14 T 500 14 T 600 14 T 700 14 T 800 14 T 900 14 T 1000 14 T 1100 14 T 1200 14 V40 H0 Z" fill="#2e5a7e" opacity="0.85" />
               <path d="M0 22 Q 60 12 120 22 T 240 22 T 360 22 T 480 22 T 600 22 T 720 22 T 840 22 T 960 22 T 1080 22 T 1200 22 V40 H0 Z" fill="#22405f" />
@@ -356,7 +358,15 @@ export default function Home() {
             <h2 id="fun-title" className="section-title" data-reveal="up">เกร็ดน่ารู้</h2>
             <div className="fun">
               {FUN.map((f, i) => (
-                <article key={f.title} data-reveal="pop" style={{ "--d": `${i * 110}ms` } as React.CSSProperties}>
+                <article
+                  key={f.title}
+                  className={f.img ? "has-img" : undefined}
+                  data-reveal="pop"
+                  style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
+                >
+                  {f.img && (
+                    <Image className="fun-img" src={f.img} alt="หอยมิวเร็กซ์ ผ้าย้อมสีม่วงไทเรียน และถ้วยน้ำย้อม" width={900} height={507} />
+                  )}
                   <span className="badge phn" aria-hidden="true">{f.icon}</span>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
@@ -376,6 +386,11 @@ export default function Home() {
         </section>
 
         <Voyage />
+
+        {/* สมาชิกบ้าน Phoenician (จาก feat/members-section) */}
+        <div className="members-wrap">
+          <PhoMembersSection />
+        </div>
       </main>
 
       <ScrollFx />

@@ -15,7 +15,7 @@ export default function LetterGrid() {
     });
 
   return (
-    <div className="grid">
+    <div className="letter-grid">
       {letters.map((l, i) => (
         <button
           key={l.name}

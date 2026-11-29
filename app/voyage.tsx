@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Ship from "./ship";
+import { ShipSvg } from "./ship";
 
 /**
  * ออกเดินเรือ: แผนที่เครือข่ายการค้าของชาวฟินิเชียน (ตาม "The Commercial Network of the Phoenicians")
@@ -182,8 +182,8 @@ export default function Voyage() {
             ))}
             {/* เรือ: ไทร์ → ทิงกิส · หันหัวไปทางตะวันตก */}
             <g>
-              <g className="voyage-ship" transform="translate(30,-42) scale(-0.5,0.5)">
-                <Ship width={120} label={label} />
+              <g className="voyage-ship">
+                <ShipSvg width={86} west label={label} />
               </g>
               <animateMotion ref={motionRef} dur="22s" repeatCount="indefinite" path={smooth(MAIN)} />
             </g>
