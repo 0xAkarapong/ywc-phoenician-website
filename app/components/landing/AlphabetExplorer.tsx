@@ -3,13 +3,20 @@
 import Image from "next/image";
 import { useState } from "react";
 import { PHOENICIAN_LETTERS } from "../../data/phoenician-letters";
+import { useLetterSound } from "./useLetterSound";
 
 const TOTAL = PHOENICIAN_LETTERS.length;
 
 export function AlphabetExplorer() {
   const [selected, setSelected] = useState(0);
   const letter = PHOENICIAN_LETTERS[selected];
-  const select = (index: number) => setSelected((index + TOTAL) % TOTAL);
+  const sound = useLetterSound();
+  // เลือกตัวอักษร = เคาะหิน + อ่านชื่อ (ถ้าเปิดเสียงอยู่)
+  const select = (index: number) => {
+    const i = (index + TOTAL) % TOTAL;
+    setSelected(i);
+    sound.play(PHOENICIAN_LETTERS[i]);
+  };
 
   return (
     <section className="alphabet section-pad" id="alphabet">
@@ -34,8 +41,19 @@ export function AlphabetExplorer() {
         <div className="letter-detail" aria-live="polite" aria-atomic="true">
           <div className="detail-top">
             <span>PHOENICIAN LETTER</span>
-            <span>
-              {selected + 1} / {TOTAL}
+            <span className="detail-top-right">
+              <button
+                type="button"
+                className="sound-toggle"
+                aria-pressed={sound.enabled}
+                onClick={sound.toggle}
+                title={sound.enabled ? "ปิดเสียง" : "เปิดเสียง"}
+              >
+                {sound.enabled ? "เสียง: เปิด" : "เสียง: ปิด"}
+              </button>
+              <span>
+                {selected + 1} / {TOTAL}
+              </span>
             </span>
           </div>
           <span id="active-glyph" className="glyph">
@@ -45,7 +63,17 @@ export function AlphabetExplorer() {
             <h3>
               {letter.name} <span>{letter.thai}</span>
             </h3>
-            <p>เสียง {letter.sound}</p>
+            <p>
+              เสียง {letter.sound}{" "}
+              <button
+                type="button"
+                className="sound-replay"
+                aria-label={`ฟังเสียง ${letter.thai}`}
+                onClick={() => sound.play(letter, true)}
+              >
+                ฟังอีกครั้ง
+              </button>
+            </p>
             <p>{letter.meaning}</p>
           </div>
           <div className="detail-controls">

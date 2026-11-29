@@ -280,3 +280,12 @@ footer>span,footer>a:last-child{font-size:10px}
 .inline-image{display:inline-block;width:65px;height:32px;background:url(/phoenician/assets/harbor.png) center/cover;border-radius:50px;vertical-align:middle;filter:sepia(.7);margin-left:8px}
 @media(max-width:700px){.inline-image{width:45px;height:24px}
 }
+
+/* เสียงตัวอักษร (useLetterSound) */
+.detail-top-right{display:flex;align-items:center;gap:12px}
+.sound-toggle,.sound-replay{border:1px solid #f7ead266;background:transparent;color:#f7ead2;border-radius:999px;cursor:pointer;font:inherit}
+.sound-toggle{padding:4px 10px;font-size:10px;letter-spacing:1px}
+.sound-toggle[aria-pressed="false"]{opacity:.65}
+.sound-replay{padding:3px 10px;font-size:12px;margin-left:6px;vertical-align:middle}
+.sound-toggle:hover,.sound-replay:hover{background:#f7ead2;color:#a43523}
+.sound-toggle:focus-visible,.sound-replay:focus-visible{outline:2px solid #f7ead2;outline-offset:2px}
