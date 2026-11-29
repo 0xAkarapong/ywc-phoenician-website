@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { GlyphGrid } from "@/components/GlyphGrid";
 import { PhoenicianTypewriter } from "@/components/PhoenicianTypewriter";
+import { PhoMembersSection } from "./components/PhoMembersSection";
 
 const STELE_IMAGE =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuCztitRGOzVbf1tTVEGKb2GThZH1DN8bmmzt6HG5ybZLwUykNqgitT3cRyojR2BTpWiArV4pxffa6ZXXQJ-rCiEO53PJI2D4x2Ke-4PDOyq_9IK-qHJnO48paCmBnwQGsvmDZ_PXn-D_to13mEQ3vs8SzFY16LJput0Ml_USIb2ZvbWsCfC7A1DaxKivA45juroBknO4TqMZOoF7k_BVQGctU2zMOcnsLX9ACytbIaZAQJB3hE3fUE";
@@ -64,6 +65,12 @@ export default function Home() {
               href="#legacy"
             >
               มรดกสู่โลกปัจจุบัน
+            </a>
+            <a
+              className="px-space-md py-space-xs font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors"
+              href="#members"
+            >
+              สมาชิกบ้าน
             </a>
           </nav>
 
@@ -844,6 +851,9 @@ export default function Home() {
               <PhoenicianTypewriter />
             </div>
           </section>
+
+          {/* House members */}
+          <PhoMembersSection />
         </div>
       </main>
 
@@ -901,6 +911,12 @@ export default function Home() {
                   href="#legacy"
                 >
                   มรดกสู่โลกปัจจุบัน (Alphabet Legacy)
+                </a>
+                <a
+                  className="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                  href="#members"
+                >
+                  สมาชิกบ้าน (House Members)
                 </a>
               </div>
             </div>

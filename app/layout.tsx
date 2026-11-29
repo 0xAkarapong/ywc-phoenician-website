@@ -6,6 +6,7 @@ import {
   Noto_Sans_Thai,
   Playfair_Display,
 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const notoSansThai = Noto_Sans_Thai({
@@ -38,6 +39,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Gimmick font: type Latin letters, renders Phoenician glyphs.
+// Built from Noto Sans Phoenician (OFL, see app/fonts/OFL.txt).
+const phoLatin = localFont({
+  src: "./fonts/YWCPhoenician-Regular.woff2",
+  variable: "--font-ywc-phoenician",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title:
     "Phoenician: The Mother of Modern Alphabets | ภาษาฟินิเชีย มารดาแห่งระบบอักษรโลก",
@@ -49,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="th"
-      className={`${notoSansThai.variable} ${inter.variable} ${playfairDisplay.variable} ${notoPhoenician.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className={`${notoSansThai.variable} ${inter.variable} ${playfairDisplay.variable} ${notoPhoenician.variable} ${geistMono.variable} ${phoLatin.variable} h-full scroll-smooth antialiased`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
