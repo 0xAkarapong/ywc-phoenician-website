@@ -12,21 +12,43 @@ const WATCH_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}`;
 
 export function MusicPlayer() {
   const [open, setOpen] = useState(false);
+  // ย่อ = กล่องเล็กสุดที่ YouTube อนุญาต (200×200) · iframe ตัวเดิม เพลงไม่สะดุด
+  const [mini, setMini] = useState(false);
 
   return (
-    <div className={`music-player${open ? " is-open" : ""}`}>
+    <div className={`music-player${open ? " is-open" : ""}${mini ? " is-mini" : ""}`}>
       {open && (
         <div className="music-panel" role="dialog" aria-label="เพลงประกอบ">
           <div className="music-head">
-            <span>
-              เพลงประกอบ ·{" "}
-              <a href={WATCH_URL} target="_blank" rel="noopener noreferrer">
-                Adoon — Iqna (Purple)
-              </a>
+            <span className="music-title">
+              {mini ? "เพลงประกอบ" : "เพลงประกอบ · "}
+              {!mini && (
+                <a href={WATCH_URL} target="_blank" rel="noopener noreferrer">
+                  Adoon — Iqna (Purple)
+                </a>
+              )}
             </span>
-            <button type="button" className="music-close" onClick={() => setOpen(false)} aria-label="ปิดเพลง">
-              ปิด
-            </button>
+            <span className="music-actions">
+              <button
+                type="button"
+                className="music-close"
+                onClick={() => setMini((m) => !m)}
+                aria-label={mini ? "ขยายตัวเล่นเพลง" : "ย่อตัวเล่นเพลง"}
+              >
+                {mini ? "ขยาย" : "ย่อ"}
+              </button>
+              <button
+                type="button"
+                className="music-close"
+                onClick={() => {
+                  setOpen(false);
+                  setMini(false);
+                }}
+                aria-label="ปิดเพลง"
+              >
+                ปิด
+              </button>
+            </span>
           </div>
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}

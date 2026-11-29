@@ -304,3 +304,11 @@ footer>span,footer>a:last-child{font-size:10px}
 .music-close:hover{background:#f7ead2;color:#22405f}
 .music-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 @media (prefers-reduced-motion:reduce){.music-fab{animation:none}}
+.music-actions{display:flex;gap:6px;flex:none}
+.music-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.music-panel,.music-panel iframe{transition:width .25s ease,height .25s ease}
+/* ย่อ: ตัวเล่น 200×200 (ขั้นต่ำตามนโยบาย YouTube) */
+.music-player.is-mini .music-panel{width:200px}
+.music-player.is-mini .music-head{padding:6px 6px 6px 10px;font-size:11px}
+.music-player.is-mini .music-close{padding:3px 8px;min-height:28px;font-size:11px}
+.music-player.is-mini .music-panel iframe{width:200px;height:200px;aspect-ratio:auto}
