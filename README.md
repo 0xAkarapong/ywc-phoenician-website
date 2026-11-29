@@ -5,8 +5,9 @@
 The standalone HTML, CSS, and JavaScript landing page is in `public/phoenician/`.
 
 - With the existing Next.js development server, open `http://localhost:3000/phoenician/index.html`.
-- To run only the landing page without installing dependencies, run `python3 -m http.server 4173 --directory public/phoenician` and open `http://localhost:4173`.
+- To run only the landing page without installing dependencies, run `python3 -m http.server 4173 --directory public` and open `http://localhost:4173/phoenician/`. (Serve `public`, not `public/phoenician`: the members section loads images from `public/resumo` and `public/universities`.)
 - The page includes scroll animations, a 22-letter explorer, responsive layouts, and reduced-motion support.
+- The landing page includes the House Phoenician members section (`members.js`, `members.css`).
 - The existing member showcase remains at `/`.
 - Historical sources are linked at the end of the page. Images were supplied for this project; their public redistribution rights have not been verified.
 
