@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
-import { Geist_Mono, Jost, Noto_Sans_Thai } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Noto_Sans_Thai, Outfit } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./phoenician.css";
+import "./members.css";
 
-const jost = Jost({
-  variable: "--font-jost",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const notoSansThai = Noto_Sans_Thai({
@@ -15,34 +17,31 @@ const notoSansThai = Noto_Sans_Thai({
   weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Gimmick font: type Latin letters, renders Phoenician glyphs.
-// Built from Noto Sans Phoenician (OFL, see app/fonts/OFL.txt).
-const phoenician = localFont({
+// Noto Sans Phoenician (OFL, see app/fonts/OFL.txt). Renders the Phoenician
+// Unicode block, and also maps Latin A-Z to Phoenician letters.
+const phoenicianGlyph = localFont({
   src: "./fonts/YWCPhoenician-Regular.woff2",
-  variable: "--font-ywc-phoenician",
+  variable: "--font-pho-glyph",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Phoenician (PHO) — YWC21",
+  title: "Phoenician | อักษรที่ออกเดินทาง",
   description:
-    "Young Webmaster Camp 21 — House Phoenician members.",
+    "ออกเดินทางสู่โลกของชาวฟินิเชียน สำรวจอารยธรรมนักเดินเรือและพยัญชนะ 22 ตัวที่ส่งต่อมรดกให้โลก",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f2e8d5",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="th"
-      className={`${jost.variable} ${notoSansThai.variable} ${geistMono.variable} ${phoenician.variable} h-full antialiased`}
+      className={`${outfit.variable} ${notoSansThai.variable} ${phoenicianGlyph.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-pho-cream text-pho-indigo selection:bg-pho-tyrian selection:text-pho-cream">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

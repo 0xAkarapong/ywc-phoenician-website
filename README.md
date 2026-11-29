@@ -2,13 +2,14 @@
 
 ## Phoenician landing page
 
-The standalone HTML, CSS, and JavaScript landing page is in `public/phoenician/`.
+The whole site is the Phoenician landing page, built as Next.js (App Router) TSX components.
 
-- With the existing Next.js development server, open `http://localhost:3000/phoenician/index.html`.
-- To run only the landing page without installing dependencies, run `python3 -m http.server 4173 --directory public` and open `http://localhost:4173/phoenician/`. (Serve `public`, not `public/phoenician`: the members section loads images from `public/resumo` and `public/universities`.)
-- The page includes scroll animations, a 22-letter explorer, responsive layouts, and reduced-motion support.
-- The landing page includes the House Phoenician members section (`members.js`, `members.css`).
-- The existing member showcase remains at `/`.
+- Run `bun dev` and open `http://localhost:3000`.
+- Page: `app/page.tsx`. Sections: `app/components/landing/` (header, hero, civilization, voyage, alphabet explorer, legacy, house members, sources, footer).
+- Styles: `app/phoenician.css` (landing page) and `app/members.css` (house members paper cards).
+- Data: `app/data/phoenician-letters.ts` (22 letters) and `app/data/pho-members.ts` (house members).
+- Images: `public/phoenician/assets`, `public/resumo`, `public/universities`. Phoenician font: `app/fonts` (Noto Sans Phoenician, OFL).
+- Includes scroll animations, a 22-letter explorer, a members section with track filters and a ResuMo lightbox, responsive layouts, and reduced-motion support.
 - Historical sources are linked at the end of the page. Images were supplied for this project; their public redistribution rights have not been verified.
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
