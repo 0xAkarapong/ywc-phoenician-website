@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import {
   PHO_MEMBERS,
   type ElementId,
@@ -13,30 +19,31 @@ type FilterValue = "All" | TrackId;
 const TRACK_META: Record<
   TrackId,
   {
-    accentBar: string;
     badgeStyle: string;
     symbol: string;
+    /** Washi-tape colour on the paper card */
+    tape: string;
   }
 > = {
   Content: {
-    accentBar: "bg-pho-tyrian",
     badgeStyle: "bg-pho-tyrian text-pho-cream",
     symbol: "CT",
+    tape: "#6d1349",
   },
   Design: {
-    accentBar: "bg-pho-indigo",
     badgeStyle: "bg-pho-indigo text-pho-cream",
     symbol: "DS",
+    tape: "#22405f",
   },
   Marketing: {
-    accentBar: "bg-pho-burlywood",
     badgeStyle: "bg-pho-burlywood text-pho-indigo",
     symbol: "MK",
+    tape: "#e0be77",
   },
   Programming: {
-    accentBar: "bg-pho-moss",
     badgeStyle: "bg-pho-moss-ink text-pho-cream",
     symbol: "PG",
+    tape: "#83905b",
   },
 };
 
@@ -117,10 +124,21 @@ function MemberCard({
   const elMeta = ELEMENT_LABEL[member.element];
 
   return (
-    <article className="pho-card group relative flex flex-col overflow-hidden rounded-2xl border border-pho-border bg-pho-surface shadow-sm transition-shadow hover:shadow-md">
-      <div className={`h-2 w-full ${trackMeta.accentBar}`} aria-hidden="true" />
+    <div
+      className="pho-paper-wrap"
+      style={{ "--pho-tape": trackMeta.tape } as CSSProperties}
+    >
+      <span className="pho-tape" aria-hidden="true" />
+      <article className="pho-card pho-paper group relative flex h-full flex-col">
+      {/* Gimmick: English nickname rendered in the Phoenician font */}
+      <span
+        className="pho-paper-watermark font-phoenician"
+        aria-hidden="true"
+      >
+        {member.nicknameEn}
+      </span>
 
-      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+      <div className="relative flex flex-1 flex-col gap-4 p-5 pb-7 sm:p-6 sm:pb-8">
         <header className="pho-card-header flex flex-col gap-3">
           <div className="min-w-0 flex-1 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -157,7 +175,8 @@ function MemberCard({
           </span>
         </header>
 
-        {/* Clickable ResuMo card thumbnail */}
+        {/* Clickable ResuMo card thumbnail + PHO wax-seal stamp */}
+        <div className="relative">
         <button
           type="button"
           onClick={() => onOpenResumo(member)}
@@ -177,6 +196,13 @@ function MemberCard({
             <span>ดู ResuMo</span>
           </span>
         </button>
+        <span className="pho-seal" aria-hidden="true">
+          <span className="font-phoenician text-lg leading-none">PHO</span>
+          <span className="font-mono text-[0.55rem] font-semibold tracking-widest">
+            {member.code}
+          </span>
+        </span>
+        </div>
 
         {/* Standardized University & Faculty badge with crest */}
         <div className="flex items-center gap-3 rounded-xl border border-pho-border bg-pho-cream/65 px-3 py-2.5">
@@ -204,7 +230,7 @@ function MemberCard({
           </div>
         </div>
 
-        <blockquote className="rounded-xl border border-pho-border bg-pho-surface-strong px-4 py-3 text-sm leading-relaxed text-pho-indigo">
+        <blockquote className="rounded-xl border border-dashed border-pho-border bg-pho-surface-strong/55 px-4 py-3 text-sm leading-relaxed text-pho-indigo">
           <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-pho-tyrian">
             ถึงเพื่อน ๆ ในบ้าน
           </span>
@@ -292,7 +318,8 @@ function MemberCard({
           </dl>
         </details>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }
 
@@ -427,7 +454,7 @@ export function PhoMembersSection() {
         </div>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2">
         {filtered.map((member) => (
           <MemberCard
             key={member.id}
