@@ -3,6 +3,7 @@ import { Civilization } from "./components/landing/Civilization";
 import { Hero } from "./components/landing/Hero";
 import { Legacy } from "./components/landing/Legacy";
 import { MembersSection } from "./components/landing/MembersSection";
+import { MusicPlayer } from "./components/landing/MusicPlayer";
 import { SiteHeader } from "./components/landing/SiteHeader";
 import { SiteFooter, Sources } from "./components/landing/SourcesAndFooter";
 import { Voyage } from "./components/landing/Voyage";
@@ -24,6 +25,7 @@ export default function Home() {
         <Sources />
       </main>
       <SiteFooter />
+      <MusicPlayer />
     </>
   );
 }
