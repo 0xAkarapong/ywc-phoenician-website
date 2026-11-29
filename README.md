@@ -1,3 +1,15 @@
+# Phoenician website
+
+## Phoenician landing page
+
+The standalone HTML, CSS, and JavaScript landing page is in `public/phoenician/`.
+
+- With the existing Next.js development server, open `http://localhost:3000/phoenician/index.html`.
+- To run only the landing page without installing dependencies, run `python3 -m http.server 4173 --directory public/phoenician` and open `http://localhost:4173`.
+- The page includes scroll animations, a 22-letter explorer, responsive layouts, and reduced-motion support.
+- The existing member showcase remains at `/`.
+- Historical sources are linked at the end of the page. Images were supplied for this project; their public redistribution rights have not been verified.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
