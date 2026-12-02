@@ -23,7 +23,7 @@
 | **หัวสมาชิก & รูปต้นฉบับ** | `../assets/members/<คน>/head_sticker.png`, `head_cutout.png`, `photo_from_resumo.png` | ✅ พร้อมใช้ครบ 8 คน |
 | **โลโก้บ้าน & ชิ้นส่วนแยก** | `../assets/logo/house-logo.png`, `house-logo_1024.png`, `elements/*.png` | ✅ พร้อมใช้ |
 | **ภาพฉากฟินิเชียน** | `../assets/phoenician-scenes/` (`alphabet.png`, `harbor.png`, `sphinx.png`, `tyre.png`) | ✅ พร้อมใช้ |
-| **ภาพสมาชิกเต็มตัวมาตรฐาน** | `../assets/members/<คน>/portrait_full.png` (ดูสเปคใน `../assets/members/INSTRUCTIONS.md`, วิธีทำผ่าน ElevenLabs ใน `../docs/elevenlabs-portraits.md` และสคริปต์ `../scripts/compose_portrait.py`) | ⏳ รอเจน/บันทึกให้ครบ 8 คน |
+| **ภาพสมาชิกเต็มตัวมาตรฐาน** | `../assets/members/<คน>/portrait_full.png` (1792×2400 px พื้นขาว ครบทั้ง 8 คน — ดูสเปคใน `../assets/members/INSTRUCTIONS.md`) | ✅ พร้อมใช้ครบ 8 คน |
 
 ---
 
@@ -32,6 +32,6 @@
 - [x] อัปเกรดโลโก้มหาลัยเป็น PNG คมชัด (200–400 px) ครบ 7 แห่ง
 - [x] จัดทำแผ่นมาตรฐานเสื้อ 4 มุม (`turnaround.png`) + `shirts.json` ครบ 7 ชุด
 - [x] จัดเตรียมสเปคและ Workflow สร้างภาพเต็มตัวมาตรฐาน (`portrait_full.png`)
-- [ ] สร้างและบันทึก `portrait_full.png` ให้ครบทั้ง 8 คน (หากต้องการใช้คนจริงเต็มตัวหรือตัดหัวใหม่ให้แสงตรงกัน)
+- [x] สร้างและบันทึก `portrait_full.png` ครบทั้ง 8 คน (`1792×2400 px` พื้นขาว)
 - [ ] สร้างเสียงพากย์ (TTS) จาก `intro-video-plan.md` หัวข้อ 3 และวัดเวลาจริง
 - [ ] Gen ภาพฉากและตัวละครทั้ง 15 ช็อต → ตัดต่อ + ใส่ซับไทย → Export 16:9 / 9:16

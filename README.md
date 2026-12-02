@@ -52,7 +52,7 @@ house-data/
 │   │       ├── head_sticker.png           หัวตัดพื้นหลัง + ขอบขาว (ใช้แบบหัวโตในโลโก้)
 │   │       ├── head_cutout.png            หัวตัดพื้นหลัง ไม่มีขอบ
 │   │       ├── photo_from_resumo.png      รูปครอปต้นฉบับจากการ์ด ResuMo
-│   │       └── portrait_full.png          (รอเจน) ภาพเต็มตัวมาตรฐานตาม INSTRUCTIONS.md
+│   │       └── portrait_full.png          ภาพเต็มตัวมาตรฐาน 1792×2400 px พื้นขาว (ครบทั้ง 8 คน)
 │   ├── universities/                      โลโก้มหาลัย 7 แห่ง (PNG 200–400px จาก MyTCAS)
 │   ├── uni-shirts/                        เสื้อมหาลัยมาตรฐาน 7 ชุด (sheets/*/turnaround.png + spec.md + ref-raw/)
 │   └── phoenician-scenes/                 ภาพฉากอ้างอิงจากเว็บ (alphabet, harbor, sphinx, tyre)
@@ -119,3 +119,4 @@ repo นี้เป็น **public** ข้อมูลใน branch นี้�
 | 2026-12-02 | สร้าง branch `house-data`: ข้อมูลสมาชิก 8 คน, มหาลัย, สาขา, โลโก้ + ความหมาย, หัวสมาชิกตัดพื้นหลัง, แผนคลิปแนะนำบ้าน |
 | 2026-12-02 | อัปเกรดโลโก้มหาลัยทั้ง 7 แห่งเป็น PNG คมชัด (200×200 px / BU 400×400 px) จาก MyTCAS ให้ตรงกันกับหน้าเว็บ |
 | 2026-12-02 | เพิ่มโฟลเดอร์ `video/` รวมแผนคลิปและ contact sheets พร้อมรวม `assets/uni-shirts/`, `assets/phoenician-scenes/` และ `photo_from_resumo.png` เข้าใน `house-data` |
+| 2026-12-02 | อัปเดตรหัสสาขาของฟ้าเป็น `MK08` และสร้างภาพเต็มตัวมาตรฐาน `portrait_full.png` (1792×2400 px) ครบทั้ง 8 คนผ่าน ElevenLabs (`Nano Banana Pro`) |

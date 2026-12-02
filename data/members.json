@@ -36,7 +36,8 @@
         "resumo_card": "assets/members/01_athi_DS31_KU/resumo.jpg",
         "head_sticker": "assets/members/01_athi_DS31_KU/head_sticker.png",
         "head_cutout": "assets/members/01_athi_DS31_KU/head_cutout.png",
-        "university_logo": "assets/universities/ku.png"
+        "university_logo": "assets/universities/ku.png",
+        "portrait_full": "assets/members/01_athi_DS31_KU/portrait_full.png"
       },
       "sources": {
         "code": "Discord",
@@ -80,7 +81,8 @@
         "resumo_card": "assets/members/02_jess_DS22_KMITL/resumo.jpg",
         "head_sticker": "assets/members/02_jess_DS22_KMITL/head_sticker.png",
         "head_cutout": "assets/members/02_jess_DS22_KMITL/head_cutout.png",
-        "university_logo": "assets/universities/kmitl.png"
+        "university_logo": "assets/universities/kmitl.png",
+        "portrait_full": "assets/members/02_jess_DS22_KMITL/portrait_full.png"
       },
       "sources": {
         "code": "Discord",
@@ -122,7 +124,8 @@
         "resumo_card": "assets/members/03_fenfen_CT30_TU/resumo.jpg",
         "head_sticker": "assets/members/03_fenfen_CT30_TU/head_sticker.png",
         "head_cutout": "assets/members/03_fenfen_CT30_TU/head_cutout.png",
-        "university_logo": "assets/universities/tu.png"
+        "university_logo": "assets/universities/tu.png",
+        "portrait_full": "assets/members/03_fenfen_CT30_TU/portrait_full.png"
       },
       "sources": {
         "code": "pho-members.md (Discord)",
@@ -164,7 +167,8 @@
         "resumo_card": "assets/members/04_fah_MK08_KKU/resumo.jpg",
         "head_sticker": "assets/members/04_fah_MK08_KKU/head_sticker.png",
         "head_cutout": "assets/members/04_fah_MK08_KKU/head_cutout.png",
-        "university_logo": "assets/universities/kku.png"
+        "university_logo": "assets/universities/kku.png",
+        "portrait_full": "assets/members/04_fah_MK08_KKU/portrait_full.png"
       },
       "sources": {
         "code": "ยืนยันจากทีม",
@@ -208,7 +212,8 @@
         "resumo_card": "assets/members/05_noom_PG19_TU/resumo.jpg",
         "head_sticker": "assets/members/05_noom_PG19_TU/head_sticker.png",
         "head_cutout": "assets/members/05_noom_PG19_TU/head_cutout.png",
-        "university_logo": "assets/universities/tu.png"
+        "university_logo": "assets/universities/tu.png",
+        "portrait_full": "assets/members/05_noom_PG19_TU/portrait_full.png"
       },
       "sources": {
         "code": "Discord",
@@ -253,7 +258,8 @@
         "resumo_card": "assets/members/06_jai_CT38_BU/resumo.jpg",
         "head_sticker": "assets/members/06_jai_CT38_BU/head_sticker.png",
         "head_cutout": "assets/members/06_jai_CT38_BU/head_cutout.png",
-        "university_logo": "assets/universities/bu.png"
+        "university_logo": "assets/universities/bu.png",
+        "portrait_full": "assets/members/06_jai_CT38_BU/portrait_full.png"
       },
       "sources": {
         "code": "ResuMo card + Discord",
@@ -298,7 +304,8 @@
         "resumo_card": "assets/members/07_khaofang_MK16_KMUTT/resumo.jpg",
         "head_sticker": "assets/members/07_khaofang_MK16_KMUTT/head_sticker.png",
         "head_cutout": "assets/members/07_khaofang_MK16_KMUTT/head_cutout.png",
-        "university_logo": "assets/universities/kmutt.png"
+        "university_logo": "assets/universities/kmutt.png",
+        "portrait_full": "assets/members/07_khaofang_MK16_KMUTT/portrait_full.png"
       },
       "sources": {
         "code": "ResuMo card",
@@ -340,7 +347,8 @@
         "resumo_card": "assets/members/08_turk_PG73_UTCC/resumo.jpg",
         "head_sticker": "assets/members/08_turk_PG73_UTCC/head_sticker.png",
         "head_cutout": "assets/members/08_turk_PG73_UTCC/head_cutout.png",
-        "university_logo": "assets/universities/utcc.png"
+        "university_logo": "assets/universities/utcc.png",
+        "portrait_full": "assets/members/08_turk_PG73_UTCC/portrait_full.png"
       },
       "sources": {
         "code": "Discord",
