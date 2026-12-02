@@ -1,10 +1,10 @@
 # แผนกำกับคลิปแนะนำบ้าน Phoenician — YWC21
 
-> **สถานะ:** เป็นแผนเท่านั้น ยังไม่ได้ทำภาพ เสียง หรือแอนิเมชัน
+> **สถานะ:** อัปเดต path และ asset ชุดใหม่ (โลโก้มหาลัย 200–400 px, เสื้อ turnaround 4 มุม 7 ชุด, สเปค portrait_full) แล้ว — พร้อมเข้าสู่ขั้นสร้างเสียงและภาพแต่ละช็อต
 > **อัปเดต:** 2 ธ.ค. 2569
-> **ข้อมูลที่ใช้:** `data/members.json`, `data/logo.json`, การ์ด ResuMo 8 ใบ, เว็บ `ywc-phoenician-website`, ไฟล์ถอดเสียงคุยงานใน Discord
+> **ข้อมูลที่ใช้:** `data/members.json`, `data/logo.json`, `data/universities.json`, `assets/uni-shirts/shirts.json`, การ์ด ResuMo 8 ใบ, เว็บ `ywc-phoenician-website`
 
-> **หมายเหตุ (ฉบับใน branch `house-data`):** path ทั้งหมดนับจาก root ของ branch นี้ (`assets/uni-shirts/`, `assets/phoenician-scenes/`, `video/contact-sheets/` อยู่ใน branch นี้ครบแล้ว)
+> **หมายเหตุ (ฉบับใน branch `house-data`):** path ทั้งหมดนับจาก root ของ branch นี้ (`assets/uni-shirts/sheets/`, `assets/universities/`, `assets/phoenician-scenes/`, `video/contact-sheets/` อยู่ใน branch นี้ครบแล้ว)
 
 ---
 
@@ -104,7 +104,7 @@
 |---|---|---|---|---|---|
 | 01 | 0:00–0:04 | แผนที่ไทยแบบกระดาษฉีกบนโต๊ะไม้ หมุด 7 อันเด้งขึ้นทีละอัน พร้อมโลโก้มหาลัย (KU, KMITL, TU, KKU, BU, KMUTT, UTCC) | "แปดคน เจ็ดมหาวิทยาลัย สี่สาขา" | `8 คน · 7 มหาลัย · 4 สาขา` | เสียงกระดาษ + ป๊อป 7 ครั้งตามจังหวะ |
 | 02 | 0:04–0:09 | หมุดลอยขึ้น แผนที่ถูกฉีกออกกลายเป็นแผนที่เมดิเตอร์เรเนียนโบราณ เรือใบลำเล็ก (`E/extra_small-ship`) แล่นผ่าน | "จะเกิดอะไรขึ้น… ถ้าต้องมาลงเรือลำเดียวกัน ในยุคฟินิเชียน?" | `YWC21 · House of Phoenician` | เสียงฉีกกระดาษ → เสียงคลื่น ดนตรีเริ่มขึ้น |
-| 03 | 0:09–0:12 | ท่าเรือไทร์ตอนรุ่งเช้า เรือหัวม้าจอดรอ เงาคน 8 คนเดินขึ้นสะพานเรือ (ใช้ `harbor.png`/`tyre.png` จากเว็บเป็น ref) | "ท่าเรือไทร์ สามพันปีก่อน ลูกเรือของเรามากันครบแล้ว" | `TYRE · ~1000 BCE` | เสียงนกนางนวล เสียงเชือก |
+| 03 | 0:09–0:12 | ท่าเรือไทร์ตอนรุ่งเช้า เรือหัวม้าจอดรอ เงาคน 8 คนเดินขึ้นสะพานเรือ (ใช้ `assets/phoenician-scenes/harbor.png` และ `tyre.png` เป็น ref) | "ท่าเรือไทร์ สามพันปีก่อน ลูกเรือของเรามากันครบแล้ว" | `TYRE · ~1000 BCE` | เสียงนกนางนวล เสียงเชือก |
 
 ### องก์ 2 — แนะนำลูกเรือ (คนละ ~5 วิ)
 
@@ -148,19 +148,19 @@ ancient Phoenician Mediterranean around 1000 BCE, 16:9, no text, no watermark
 
 ### 5.2 วิธีทำตัวละคร (สำคัญ)
 
-1. **Gen ตัวการ์ตูนกระดาษใส่เสื้อมหาลัย** โดยแนบรูปเสื้อจาก `assets/uni-shirts/` เป็น reference ให้ AI วาดหน้าเรียบ ๆ ไปก่อน (จะแปะหน้าจริงทับทีหลัง)
-2. **แปะหน้าจริง** `head_sticker.png` ทับในโปรแกรมตัดต่อ ทำหัวโตนิด ๆ แบบโลโก้ ขยับหัวเด้งเบา ๆ
-3. **โลโก้/ตัวหนังสือบนเสื้อ** AI มักวาดเพี้ยน ให้ gen เสื้อไม่มีตัวหนังสือ แล้วแปะโลโก้มหาลัยจริงทีหลัง หรือแค่โชว์โลโก้ที่ lower-third ก็พอ
+1. **ตัวการ์ตูนกระดาษใส่เสื้อมหาลัย:** แนบแผ่นเสื้อมาตรฐาน 4 มุมจาก `assets/uni-shirts/sheets/<ชุด>/turnaround.png` เป็น reference ให้ AI วาดตัวการ์ตูนกระดาษหน้าเรียบ ๆ ไปก่อน แล้วแปะหน้าจริง (`head_sticker.png`) ทับในโปรแกรมตัดต่อ ทำหัวโตนิด ๆ แบบโลโก้ ขยับหัวเด้งเบา ๆ
+2. **กรณีใช้ภาพคนจริงเต็มตัวที่แสง/มุมหน้าเท่ากัน:** ใช้ภาพ `assets/members/<คน>/portrait_full.png` ที่เตรียมตามคู่มือ [`assets/members/INSTRUCTIONS.md`](../assets/members/INSTRUCTIONS.md) (หรือรันผ่าน ElevenLabs ตาม [`docs/elevenlabs-portraits.md`](../docs/elevenlabs-portraits.md) แล้วจัดเฟรมด้วย `scripts/compose_portrait.py`) เพื่อนำไปตัดหัวใหม่หรือทำ motion 2.5D ได้เลย
+3. **โลโก้/ตัวหนังสือบนเสื้อ:** หาก AI วาดตัวหนังสือบนเสื้อเพี้ยน ให้เจนเป็นเสื้อเปล่าตามสีและทรงใน `turnaround.png` แล้วแปะโลโก้มหาลัยจริงจาก `assets/universities/*.png` หรือโชว์โลโก้ที่ lower-third แทน
 
-| คน | คำอธิบายเสื้อใน prompt | ไฟล์ ref |
-|---|---|---|
-| อธิ | white-to-emerald-green gradient sports polo with flowing green pattern | `KU_jersey-84_green-white.png` |
-| เจส | white football jersey with red collar and red shoulder panels | `KMITL_football-jersey_white-red.png` |
-| เฟ้นเฟ้น, หนุ่ม | red-to-orange gradient sports polo jersey | `TU_jersey_red-orange.png` |
-| ฟ้า | deep red maroon polo with black-and-white tipped collar | `KKU_polo_red.png` (+ `KKU_polo-62_design-sheet.png`) |
-| จ๋าย | white polo with black-and-white striped collar and cuffs | `BU_polo_white_a.png` |
-| ข้าวฟ่าง | navy blue short-sleeve workshop shirt (Thai university "shop" shirt) with open collar, front buttons, chest pocket and small embroidered emblem — **ห้ามมีตัวหนังสือ** (ตราที่ปักบนรูป ref เป็นของ KMITL ให้แปะโลโก้ KMUTT ทับทีหลัง) | `SHOP_shirt_navy_shared.png` |
-| เติร์ก | black polo with white sail-shaped emblem | `UTCC_polo_black.png` |
+| คน | คำอธิบายเสื้อใน prompt | ไฟล์ ref มาตรฐาน (4 มุม) | ไฟล์เดิม (`ref-raw/`) |
+|---|---|---|---|
+| อธิ | white-to-emerald-green gradient sports polo with flowing green pattern | `assets/uni-shirts/sheets/01-ku-jersey-84/turnaround.png` | `ku-jersey-84-green-white.png` |
+| เจส | white football jersey with red collar and red shoulder panels | `assets/uni-shirts/sheets/02-kmitl-football/turnaround.png` | `kmitl-football-jersey-white-red.png` |
+| เฟ้นเฟ้น, หนุ่ม | red-to-orange gradient sports polo jersey | `assets/uni-shirts/sheets/03-tu-jersey/turnaround.png` | `tu-jersey-red-orange.png` |
+| ฟ้า | deep red maroon polo with black-and-white tipped collar | `assets/uni-shirts/sheets/04-kku-polo/turnaround.png` | `kku-polo-red.png` |
+| จ๋าย | white polo with black-and-white striped collar and cuffs | `assets/uni-shirts/sheets/05-bu-polo/turnaround.png` | `bu-polo-white-a.png` |
+| ข้าวฟ่าง | navy blue short-sleeve workshop shirt (Thai university "shop" shirt) with open collar, front buttons, chest pocket and small orange-gold KMUTT emblem | `assets/uni-shirts/sheets/06-kmutt-shop-navy/turnaround.png` | `shop-shirt-navy-shared.png` |
+| เติร์ก | black polo with white sail-shaped emblem | `assets/uni-shirts/sheets/07-utcc-polo/turnaround.png` | `utcc-polo-black.png` |
 
 ### 5.3 Prompt รายช็อต (ต่อท้าย style prefix)
 
@@ -229,13 +229,13 @@ ancient Phoenician Mediterranean around 1000 BCE, 16:9, no text, no watermark
 | # | เรื่อง | สถานะ |
 |---|---|---|
 | 1 | **เสื้อข้าวฟ่าง** ใช้เสื้อช็อปกรมท่า (`image 137`) เพราะหลายสถาบันใช้ทรงเดียวกัน แต่ในโลโก้บ้านข้าวฟ่างใส่โปโลดำ ช็อต 12 ที่ต้องให้ตรงกับโลโก้จึงต้องเลือกว่าจะใช้ตัวไหน | ✅ ตกลงแล้ว (ช็อต 12 ยังต้องเลือก) |
-| 2 | **รูปหน้า** ทุกคนครอปจากการ์ด ResuMo ซึ่งความละเอียดต่ำ / มีของบัง: หนุ่มติดฟิลเตอร์หมา, ข้าวฟ่างโดนกรอบวงกลมตัดขอบซ้าย, อธิแสงส้มจัด, จ๋ายมีตุ๊กตาบังข้างหน้า | ⚠️ ถ้าได้รูปหน้าตรงพื้นหลังเรียบจากทุกคนจะดีที่สุด |
+| 2 | **รูปหน้า** เดิมครอปจาก ResuMo (หนุ่มติดฟิลเตอร์หมา, ข้าวฟ่างโดนกรอบตัด, อธิแสงส้มจัด, จ๋ายมีตุ๊กตาบัง; จ๋าย/ฟ้า/เฟ้นเฟ้นความละเอียด 326–429 px) — ตอนนี้เตรียมสเปคและ workflow เจนภาพเต็มตัวมาตรฐาน (`portrait_full.png`) ไว้แล้วใน `assets/members/INSTRUCTIONS.md` และ `docs/elevenlabs-portraits.md` | ⏳ รอเจน/บันทึก `portrait_full.png` ให้ครบ 8 คน |
 | 3 | **โลโก้มหาลัย** ใน `assets/universities/` อัปเดตเป็น PNG พื้นโปร่งใส 200×200 px (BU 400×400 px) จาก MyTCAS แล้ว | ✅ ชัดขึ้นแล้ว (ถ้าขยายเต็มจอมาก ๆ อาจใช้ SVG เสริม) |
 | 4 | **โลโก้บ้าน** มีแค่ภาพ PNG แผ่นเดียว (2814 px) ไม่มีไฟล์แยกเลเยอร์ ชิ้นส่วนใน `elements/` ตัดมาจากภาพบอร์ดความหมายที่ AI gen | ⚠️ ถ้ามีไฟล์ต้นฉบับแยกเลเยอร์ช่วยได้มาก |
-| 5 | **ภาพบอร์ดความหมาย** (`house-logo_meaning-board_DRAFT.jpg`) ภาษาไทยหลายจุดพิมพ์เพี้ยน และข้อความไม่ตรงกับคำอธิบายจริง | ⚠️ ห้ามใช้ตัวหนังสือบนภาพนี้ในคลิป ให้ใช้ `logo-meaning.txt` |
+| 5 | **ภาพบอร์ดความหมาย** (`assets/logo/house-logo-meaning-board-draft.jpg`) ภาษาไทยหลายจุดพิมพ์เพี้ยน และข้อความไม่ตรงกับคำอธิบายจริง | ⚠️ ห้ามใช้ตัวหนังสือบนภาพนี้ในคลิป ให้ใช้ข้อมูลจาก `data/logo.json` |
 | 6 | **มงกุฎ** และป้าย **"ระดับหัวเรือ"** บนโลโก้ยังไม่มีคำอธิบาย | ❓ ถ้าจะพูดถึงในคลิปต้องให้ความหมายเพิ่ม |
 | 7 | **ดาวเหนือ (ประวัติศาสตร์):** เมื่อราว 3,000 ปีก่อน ดาว Polaris ยังไม่ได้อยู่ตรงขั้วฟ้าเหนือแบบทุกวันนี้ เชื่อกันว่าชาวฟินิเชียนใช้ **กลุ่มดาวหมีเล็ก** นำทาง (ชาวกรีกเลยเรียกกลุ่มดาวนี้ว่า "ดาวฟินิเชียน") | ✅ ใน VO ใช้ "ดาวเหนือ" เป็นสัญลักษณ์ได้ แต่อย่าพูดว่าเป็นข้อเท็จจริงทางประวัติศาสตร์ |
 | 8 | **ตัว X บนใบเรือ:** หน้าตาเหมือนอักษรฟินิเชียน **Taw (𐤕)** ซึ่งเป็นตัวสุดท้ายในชุดอักษร 22 ตัว ถ้าทีมตั้งใจให้เป็นตัวนี้ ใส่เป็นมุกเล็ก ๆ ในช็อต 04 ได้ | ❓ ถามคนออกแบบโลโก้ |
 | 9 | **รหัสของฟ้า** ยังไม่ทราบ (MK??) | ❓ ใน lower-third ใส่แค่ "Marketing" ไปก่อน |
-| 10 | **ตราบนเสื้อช็อป** ในรูป ref (`SHOP_shirt_navy_shared.png`) ปักเป็น KMITL ตอน gen ให้ใช้เสื้อเปล่าไม่มีตัวหนังสือ แล้วแปะโลโก้ KMUTT ทับ | ℹ️ |
+| 10 | **ตราบนเสื้อช็อป** ใน `assets/uni-shirts/ref-raw/shop-shirt-navy-shared.png` ปักเป็น KMITL → ในแผ่นมาตรฐาน `sheets/06-kmutt-shop-navy/turnaround.png` เปลี่ยนเป็นตรา KMUTT เรียบร้อยแล้ว | ✅ แก้ใน turnaround แล้ว (ตอน gen ช็อตจริงให้เช็กตรา KMUTT อีกครั้ง) |
 | 11 | **สัดส่วนภาพ** ที่จะลงจริง (16:9 หรือ 9:16) | ❓ |
