@@ -132,7 +132,7 @@
     },
     {
       "id": "fah",
-      "code": null,
+      "code": "MK08",
       "nickname_th": "ฟ้า",
       "nickname_en": "Fah",
       "track": "Marketing",
@@ -161,17 +161,16 @@
         "caption_en": "Fah · Marketing · KKU"
       },
       "assets": {
-        "resumo_card": "assets/members/04_fah_MKxx_KKU/resumo.jpg",
-        "head_sticker": "assets/members/04_fah_MKxx_KKU/head_sticker.png",
-        "head_cutout": "assets/members/04_fah_MKxx_KKU/head_cutout.png",
+        "resumo_card": "assets/members/04_fah_MK08_KKU/resumo.jpg",
+        "head_sticker": "assets/members/04_fah_MK08_KKU/head_sticker.png",
+        "head_cutout": "assets/members/04_fah_MK08_KKU/head_cutout.png",
         "university_logo": "assets/universities/kku.png"
       },
       "sources": {
-        "code": "—",
+        "code": "ยืนยันจากทีม",
         "profile": "ResuMo card"
       },
       "notes": [
-        "ยังไม่ทราบรหัสสาขา (MK??) — ไม่มีในการ์ด ResuMo และไม่เห็นใน Discord",
         "การ์ด ResuMo ไม่ได้ระบุคณะ"
       ]
     },

@@ -37,7 +37,7 @@
 - **Prompt:**
   > Clean 3:4 full-body studio portrait on pure white `#FFFFFF` background, `5500K` soft neutral daylight. Keep Fenfen's exact face, warm smile, and long straight black hair with wispy bangs from the face ref; upright front-facing standing pose with arms relaxed at sides (no apron or background). Wearing the Thammasat crimson-to-orange gradient sports polo jersey from the shirt ref, dark charcoal casual trousers, and clean minimalist white sneakers.
 
-### 04 · ฟ้า (Fah) — `04_fah_MKxx_KKU`
+### 04 · ฟ้า (Fah) — `04_fah_MK08_KKU`
 - **ไฟล์อ้างอิง:** `photo_from_resumo.png` + `../../uni-shirts/sheets/04-kku-polo/turnaround.png`
 - **สิ่งที่ต้องแก้จากภาพเดิม:** เปลี่ยนจากชุดนักศึกษาและท่ายกมือจับผม เป็นยืนตรงปล่อยแขนข้างลำตัว
 - **Prompt:**

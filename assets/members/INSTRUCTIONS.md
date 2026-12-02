@@ -30,7 +30,7 @@
 | 01 | อธิ (Athi) | `assets/members/01_athi_DS31_KU/portrait_full.png` |
 | 02 | เจส (Jess) | `assets/members/02_jess_DS22_KMITL/portrait_full.png` |
 | 03 | เฟ้นเฟ้น (Fenfen) | `assets/members/03_fenfen_CT30_TU/portrait_full.png` |
-| 04 | ฟ้า (Fah) | `assets/members/04_fah_MKxx_KKU/portrait_full.png` |
+| 04 | ฟ้า (Fah) | `assets/members/04_fah_MK08_KKU/portrait_full.png` |
 | 05 | หนุ่ม (Noom) | `assets/members/05_noom_PG19_TU/portrait_full.png` |
 | 06 | จ๋าย (Jai) | `assets/members/06_jai_CT38_BU/portrait_full.png` |
 | 07 | ข้าวฟ่าง (Khaofang) | `assets/members/07_khaofang_MK16_KMUTT/portrait_full.png` |
@@ -87,8 +87,8 @@
 - **Prompt:**
   > Clean photorealistic 3:4 full-body studio portrait of the young Thai woman from Image 1 standing straight and centered on a pure solid white (#FFFFFF) studio background. Keep her exact facial features, warm friendly smile, and long straight black hair with wispy bangs. Straighten her head upright facing directly forward at the camera with arms relaxed naturally at her sides (do NOT include the paint-stained apron or cafe background). Light with neutral 5500K soft daylight studio lighting and natural skin tone. She wears the exact Thammasat crimson-red to bright-orange halftone gradient sports polo jersey from the FRONT view of Image 2 (red collar with thin orange piping, 3 white buttons, orange shoulder accents, left-chest circular crest, "THAMMASAT" lettering), paired with neat dark charcoal straight-leg casual pants and clean minimalist white sneakers. Ignore and remove any text, stickers, name tags, camp logos or UI overlays that appear on Image 1. Head ~10% from top edge, shoes ~8% from bottom edge, subtle contact shadow under shoes only, no props or text.
 
-### 04 · ฟ้า (`04_fah_MKxx_KKU`)
-- **Ref 1:** `assets/members/04_fah_MKxx_KKU/photo_from_resumo.png`
+### 04 · ฟ้า (`04_fah_MK08_KKU`)
+- **Ref 1:** `assets/members/04_fah_MK08_KKU/photo_from_resumo.png`
 - **Ref 2:** `assets/uni-shirts/sheets/04-kku-polo/turnaround.png`
 - **จุดแก้สำคัญ:** ตั้งศีรษะตรง, **เอามือที่ยกจับผมลงมาข้างลำตัว**, เปลี่ยนจากชุดนักศึกษาเป็นโปโล มข.
 - **Prompt:**

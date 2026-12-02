@@ -30,7 +30,7 @@ assets/uni-shirts/
 | 01 | อธิ (Athi) | DS31 | KU | เสื้อกีฬา KU 84 ขาว-เขียว | เหมือนกัน | [`sheets/01-ku-jersey-84/`](sheets/01-ku-jersey-84/) |
 | 02 | เจส (Jess) | DS22 | KMITL | เสื้อฟุตบอล KMITL ขาว-แดง | เหมือนกัน | [`sheets/02-kmitl-football/`](sheets/02-kmitl-football/) |
 | 03 | เฟ้นเฟ้น (Fenfen) | CT30 | TU | เสื้อกีฬา TU แดง-ส้ม | เหมือนกัน | [`sheets/03-tu-jersey/`](sheets/03-tu-jersey/) |
-| 04 | ฟ้า (Fah) | MK?? | KKU | โปโลแดงเลือดหมู ปกดำ-ขาว | เหมือนกัน | [`sheets/04-kku-polo/`](sheets/04-kku-polo/) |
+| 04 | ฟ้า (Fah) | MK08 | KKU | โปโลแดงเลือดหมู ปกดำ-ขาว | เหมือนกัน | [`sheets/04-kku-polo/`](sheets/04-kku-polo/) |
 | 05 | หนุ่ม (Noom) | PG19 | TU | เสื้อกีฬา TU แดง-ส้ม | เหมือนกัน | [`sheets/03-tu-jersey/`](sheets/03-tu-jersey/) |
 | 06 | จ๋าย (Jai) | CT38 | BU | โปโลขาว ปก-แขนขลิบดำคู่ | เหมือนกัน | [`sheets/05-bu-polo/`](sheets/05-bu-polo/) |
 | 07 | ข้าวฟ่าง (Khaofang) | MK16 | KMUTT | เสื้อช็อปกรมท่า (ตรา KMUTT) | โปโลดำโลโก้ทอง | [`sheets/06-kmutt-shop-navy/`](sheets/06-kmutt-shop-navy/) |
