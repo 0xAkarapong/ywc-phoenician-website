@@ -4,7 +4,7 @@
 > **อัปเดต:** 2 ธ.ค. 2569
 > **ข้อมูลที่ใช้:** `data/members.json`, `data/logo.json`, การ์ด ResuMo 8 ใบ, เว็บ `ywc-phoenician-website`, ไฟล์ถอดเสียงคุยงานใน Discord
 
-> **หมายเหตุ (ฉบับใน branch `house-data`):** path ทั้งหมดนับจาก root ของ branch นี้ ส่วนรูปเสื้อมหาลัย (`assets/uni-shirts/`) และภาพฉากอ้างอิงไม่ได้เก็บใน repo เพราะเป็นรูปจากร้าน/แหล่งภายนอก (อยู่ในเครื่องที่ `YWC21/02-assets/`)
+> **หมายเหตุ (ฉบับใน branch `house-data`):** path ทั้งหมดนับจาก root ของ branch นี้ ส่วนรูปเสื้อมหาลัย (`assets/uni-shirts/`) และภาพฉากอ้างอิงไม่ได้เก็บใน repo เพราะเป็นรูปจากร้าน/แหล่งภายนอก (อยู่ในเครื่องที่ `YWC21/phoenician/02-assets/`)
 
 ---
 
