@@ -48,7 +48,7 @@
 | 4 | ฟ้า (Fah) | MK?? | Marketing | ขอนแก่น (KKU) | โปโล KKU สีแดงเลือดหมู | หมอดูประจำเรือ |
 | 5 | หนุ่ม (Noom) | PG19 | Programming | ธรรมศาสตร์ (TU) | เสื้อกีฬา TU แดง-ส้ม | ลูกเรือกับแมวประจำเรือ |
 | 6 | จ๋าย (Jai) | CT38 | Content | ม.กรุงเทพ (BU) | โปโล BU สีขาว | ลูกเรือสายนอนครบ 8 ชม. |
-| 7 | ข้าวฟ่าง (Khaofang) | MK16 | Marketing | มจธ. บางมด, SIT | **ยังไม่มีรูปอ้างอิง** (ในโลโก้เป็นโปโลดำโลโก้ทอง) | แม่ค้าสายมุก |
+| 7 | ข้าวฟ่าง (Khaofang) | MK16 | Marketing | มจธ. บางมด, SIT | เสื้อช็อปสีกรมท่า (ทรงเดียวกับที่หลายสถาบันใช้) | แม่ค้าสายมุก |
 | 8 | เติร์ก (Turk) | PG73 | Programming | ม.หอการค้าไทย (UTCC) | โปโล UTCC สีดำ | นักตามหาเครื่องใช้ไฟฟ้า |
 
 > ⚠️ ลำดับที่นั่งเดาจากเสื้อในโลโก้ (หน้าในโลโก้เป็นภาพ AI จึงดูไม่ชัดว่าเป็นใคร) ช่วยเช็กอีกรอบว่าที่นั่ง 3/4/7 คือเฟ้นเฟ้น/ฟ้า/ข้าวฟ่างจริงไหม
@@ -119,7 +119,7 @@
 | 07 | 0:27–0:32 | **ฟ้า** · MK?? · KKU | บนดาดฟ้าเรือ ฟ้ามีถ้วยมัทฉะสีเขียวในมือ ตรงหน้าเป็นแผนที่ดาว เมืองท่าบนแผนที่สว่างขึ้นเป็นจุดทอง | "มัชฉะคือชีวิต", "ดูดวงแม่น", ทำงานไวแม้จะงง |
 | 08 | 0:32–0:37 | **หนุ่ม** · PG19 · TU | หนุ่มนั่งพิงเสากระโดง อุ้มแมว Scottish Fold สีเทาฟ้า ขีดนับวันบนเสา และมีแผ่นหินสลัก "VI" วางข้าง ๆ | "แมว Scottish Fold สี Blue", "อยากเล่น GTA VI", 18+4 |
 | 09 | 0:37–0:42 | **จ๋าย** · CT38 · BU | ตอนพระอาทิตย์ตก จ๋ายหลับในเปลญวนกลางเรือ ขณะที่คนอื่นพายเรืออยู่ → ลืมตา มีประกายไฟรอบตัว แล้วคว้าไม้พาย | "นอนครบ 8 ชม.", ธาตุไฟ "รู้จักพัก รู้จักร้อนตอนจำเป็น", ชอบทะเล |
-| 10 | 0:42–0:47 | **ข้าวฟ่าง** · MK16 · KMUTT | แผงขายผ้าย้อมสีม่วงที่ตลาดริมท่า ข้าวฟ่างเล่นมุก ลูกค้าหัวเราะท้องแข็ง เหรียญทองไหลลงถุง | "ผลิตมุกทุกลมหายใจ", ชอบเงินกับของอร่อย, ธาตุดิน |
+| 10 | 0:42–0:47 | **ข้าวฟ่าง** · MK16 · KMUTT | (ใส่เสื้อช็อปกรมท่า) แผงขายผ้าย้อมสีม่วงที่ตลาดริมท่า ข้าวฟ่างเล่นมุก ลูกค้าหัวเราะท้องแข็ง เหรียญทองไหลลงถุง | "ผลิตมุกทุกลมหายใจ", ชอบเงินกับของอร่อย, ธาตุดิน |
 | 11 | 0:47–0:52 | **เติร์ก** · PG73 · UTCC | เติร์กเดินดูโถดินเผาทีละแผง มองหาปลั๊กไฟ มีเมฆฝนลอยตามมาเหนือหัว หน้าเซ็ง | "ชอบเครื่องใช้ไฟฟ้า / ไม่ชอบฝนตก", "ผมแค่ไหลไปเรื่อย" |
 | 12 | 0:52–0:55 | **ทุกคน** | คลื่นใหญ่ซัดมา ทั้ง 8 คนพายพร้อมกัน กล้องแพนจากหัวเรือไปท้ายเรือ ให้ที่นั่งตรงกับโลโก้ | "ต่างที่มา ต่างสาขา แต่พายไปทางเดียวกัน" |
 
@@ -159,7 +159,7 @@ ancient Phoenician Mediterranean around 1000 BCE, 16:9, no text, no watermark
 | เฟ้นเฟ้น, หนุ่ม | red-to-orange gradient sports polo jersey | `TU_jersey_red-orange.png` |
 | ฟ้า | deep red maroon polo with black-and-white tipped collar | `KKU_polo_red.png` (+ `KKU_polo-62_design-sheet.png`) |
 | จ๋าย | white polo with black-and-white striped collar and cuffs | `BU_polo_white_a.png` |
-| ข้าวฟ่าง | black polo with small gold emblem (ตามโลโก้) — **รอรูปเสื้อ KMUTT จริง** | — |
+| ข้าวฟ่าง | navy blue short-sleeve workshop shirt (Thai university "shop" shirt) with open collar, front buttons, chest pocket and small embroidered emblem — **ห้ามมีตัวหนังสือ** (ตราที่ปักบนรูป ref เป็นของ KMITL ให้แปะโลโก้ KMUTT ทับทีหลัง) | `SHOP_shirt_navy_shared.png` |
 | เติร์ก | black polo with white sail-shaped emblem | `UTCC_polo_black.png` |
 
 ### 5.3 Prompt รายช็อต (ต่อท้าย style prefix)
@@ -175,7 +175,7 @@ ancient Phoenician Mediterranean around 1000 BCE, 16:9, no text, no watermark
 | 07 | `On a ship deck at dusk, a paper-craft student in [KKU shirt] holding a bowl of green matcha tea, a felt star map in front of her with harbor cities glowing gold` |
 | 08 | `A paper-craft student in [TU shirt] leaning on the ship mast, holding a blue-grey Scottish Fold cat, tally marks scratched on the mast, a small stone tablet carved with "VI"` |
 | 09 | `Sunset on a Phoenician ship, a paper-craft student in [BU shirt] sleeping peacefully in a hammock between masts while other paper sailors row` |
-| 10 | `Ancient harbor market stall with Tyrian purple dyed cloth, a paper-craft student in [black polo] telling jokes, customers laughing, gold coins pouring into a pouch` |
+| 10 | `Ancient harbor market stall with Tyrian purple dyed cloth, a paper-craft student in [navy workshop shirt] telling jokes, customers laughing, gold coins pouring into a pouch` |
 | 11 | `Ancient market with clay amphora stalls, a paper-craft student in [UTCC black polo] searching for something, a small felt rain cloud raining only above his head` |
 | 12 | `Eight paper-craft students in different university shirts rowing a crimson Phoenician ship with a horse-head prow through big felt waves, side view` |
 | 15 | `A Phoenician ship sailing toward the horizon at sunrise, paper-cut sea waves, warm gold sky` |
@@ -228,7 +228,7 @@ ancient Phoenician Mediterranean around 1000 BCE, 16:9, no text, no watermark
 
 | # | เรื่อง | สถานะ |
 |---|---|---|
-| 1 | **เสื้อ KMUTT (ข้าวฟ่าง)** — ในโฟลเดอร์ Uni Shirt ยังไม่มี | ❌ ต้องหารูป |
+| 1 | **เสื้อข้าวฟ่าง** ใช้เสื้อช็อปกรมท่า (`image 137`) เพราะหลายสถาบันใช้ทรงเดียวกัน แต่ในโลโก้บ้านข้าวฟ่างใส่โปโลดำ ช็อต 12 ที่ต้องให้ตรงกับโลโก้จึงต้องเลือกว่าจะใช้ตัวไหน | ✅ ตกลงแล้ว (ช็อต 12 ยังต้องเลือก) |
 | 2 | **รูปหน้า** ทุกคนครอปจากการ์ด ResuMo ซึ่งความละเอียดต่ำ / มีของบัง: หนุ่มติดฟิลเตอร์หมา, ข้าวฟ่างโดนกรอบวงกลมตัดขอบซ้าย, อธิแสงส้มจัด, จ๋ายมีตุ๊กตาบังข้างหน้า | ⚠️ ถ้าได้รูปหน้าตรงพื้นหลังเรียบจากทุกคนจะดีที่สุด |
 | 3 | **โลโก้มหาลัย** ใน `assets/universities/` มีแค่ขนาด 128×128 px แตกถ้าขยายเต็มจอ | ⚠️ ควรหาไฟล์ PNG/SVG ความละเอียดสูง |
 | 4 | **โลโก้บ้าน** มีแค่ภาพ PNG แผ่นเดียว (2814 px) ไม่มีไฟล์แยกเลเยอร์ ชิ้นส่วนใน `elements/` ตัดมาจากภาพบอร์ดความหมายที่ AI gen | ⚠️ ถ้ามีไฟล์ต้นฉบับแยกเลเยอร์ช่วยได้มาก |
@@ -237,5 +237,5 @@ ancient Phoenician Mediterranean around 1000 BCE, 16:9, no text, no watermark
 | 7 | **ดาวเหนือ (ประวัติศาสตร์):** เมื่อราว 3,000 ปีก่อน ดาว Polaris ยังไม่ได้อยู่ตรงขั้วฟ้าเหนือแบบทุกวันนี้ เชื่อกันว่าชาวฟินิเชียนใช้ **กลุ่มดาวหมีเล็ก** นำทาง (ชาวกรีกเลยเรียกกลุ่มดาวนี้ว่า "ดาวฟินิเชียน") | ✅ ใน VO ใช้ "ดาวเหนือ" เป็นสัญลักษณ์ได้ แต่อย่าพูดว่าเป็นข้อเท็จจริงทางประวัติศาสตร์ |
 | 8 | **ตัว X บนใบเรือ:** หน้าตาเหมือนอักษรฟินิเชียน **Taw (𐤕)** ซึ่งเป็นตัวสุดท้ายในชุดอักษร 22 ตัว ถ้าทีมตั้งใจให้เป็นตัวนี้ ใส่เป็นมุกเล็ก ๆ ในช็อต 04 ได้ | ❓ ถามคนออกแบบโลโก้ |
 | 9 | **รหัสของฟ้า** ยังไม่ทราบ (MK??) | ❓ ใน lower-third ใส่แค่ "Marketing" ไปก่อน |
-| 10 | **เสื้อ KMITL สำรอง** (`KMITL_shop-shirt-engineering_navy.png`) เป็นเสื้อช็อปคณะวิศวะ แต่เจสอยู่คณะ IT จึงไม่ใช้ | ℹ️ |
+| 10 | **ตราบนเสื้อช็อป** ในรูป ref (`SHOP_shirt_navy_shared.png`) ปักเป็น KMITL ตอน gen ให้ใช้เสื้อเปล่าไม่มีตัวหนังสือ แล้วแปะโลโก้ KMUTT ทับ | ℹ️ |
 | 11 | **สัดส่วนภาพ** ที่จะลงจริง (16:9 หรือ 9:16) | ❓ |
