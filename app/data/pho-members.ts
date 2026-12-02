@@ -184,7 +184,7 @@ export const PHO_MEMBERS: PhoMember[] = [
   },
   {
     id: "mk-fah",
-    code: "MK",
+    code: "MK08",
     nicknameTh: "ฟ้า",
     nicknameEn: "Fah",
     track: "Marketing",
