@@ -1,0 +1,52 @@
+{
+  "tracks": [
+    {
+      "id": "Content",
+      "name_th": "คอนเทนต์",
+      "color": "#6D1349",
+      "color_name": "Tyrian Purple",
+      "ink": "#EFECE2",
+      "code_prefix": "CT",
+      "members": [
+        "fenfen",
+        "jai"
+      ]
+    },
+    {
+      "id": "Design",
+      "name_th": "ดีไซน์",
+      "color": "#22405F",
+      "color_name": "Indigo",
+      "ink": "#EFECE2",
+      "code_prefix": "DS",
+      "members": [
+        "athi",
+        "jess"
+      ]
+    },
+    {
+      "id": "Marketing",
+      "name_th": "มาร์เก็ตติ้ง",
+      "color": "#E0BE77",
+      "color_name": "Burlywood",
+      "ink": "#22405F",
+      "code_prefix": "MK",
+      "members": [
+        "fah",
+        "khaofang"
+      ]
+    },
+    {
+      "id": "Programming",
+      "name_th": "โปรแกรมมิ่ง",
+      "color": "#83905B",
+      "color_name": "Moss Green",
+      "ink": "#1A2414",
+      "code_prefix": "PG",
+      "members": [
+        "noom",
+        "turk"
+      ]
+    }
+  ]
+}

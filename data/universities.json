@@ -1,0 +1,89 @@
+{
+  "universities": [
+    {
+      "id": "TU",
+      "name_th": "มหาวิทยาลัยธรรมศาสตร์",
+      "name_en": "Thammasat University",
+      "short_th": "ธรรมศาสตร์ (มธ.)",
+      "logo": "assets/universities/tu.webp",
+      "logo_size_px": 128,
+      "shirt_in_house_logo": "เสื้อกีฬาแดง-ส้ม ตัวอักษร THAMMASAT",
+      "members": [
+        "fenfen",
+        "noom"
+      ]
+    },
+    {
+      "id": "BU",
+      "name_th": "มหาวิทยาลัยกรุงเทพ",
+      "name_en": "Bangkok University",
+      "short_th": "ม.กรุงเทพ",
+      "logo": "assets/universities/bu.webp",
+      "logo_size_px": 128,
+      "shirt_in_house_logo": "โปโลขาว ปกดำขลิบขาว โลโก้เพชร",
+      "members": [
+        "jai"
+      ]
+    },
+    {
+      "id": "KMITL",
+      "name_th": "สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง",
+      "name_en": "King Mongkut's Institute of Technology Ladkrabang",
+      "short_th": "สจล. (ลาดกระบัง)",
+      "logo": "assets/universities/kmitl.webp",
+      "logo_size_px": 128,
+      "shirt_in_house_logo": "เสื้อฟุตบอลขาว-แดง ตัวอักษร KMITL",
+      "members": [
+        "jess"
+      ]
+    },
+    {
+      "id": "KU",
+      "name_th": "มหาวิทยาลัยเกษตรศาสตร์",
+      "name_en": "Kasetsart University",
+      "short_th": "เกษตรศาสตร์ (มก.)",
+      "logo": "assets/universities/ku.webp",
+      "logo_size_px": 128,
+      "shirt_in_house_logo": "เสื้อกีฬา KU 84 ขาว-เขียว",
+      "members": [
+        "athi"
+      ]
+    },
+    {
+      "id": "KMUTT",
+      "name_th": "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี",
+      "name_en": "King Mongkut's University of Technology Thonburi",
+      "short_th": "มจธ. (บางมด)",
+      "logo": "assets/universities/kmutt.webp",
+      "logo_size_px": 128,
+      "shirt_in_house_logo": "(ยังไม่มีรูปอ้างอิง — ในโลโก้เป็นโปโลดำโลโก้ทอง)",
+      "members": [
+        "khaofang"
+      ]
+    },
+    {
+      "id": "KKU",
+      "name_th": "มหาวิทยาลัยขอนแก่น",
+      "name_en": "Khon Kaen University",
+      "short_th": "ขอนแก่น (มข.)",
+      "logo": "assets/universities/kku.webp",
+      "logo_size_px": 128,
+      "shirt_in_house_logo": "โปโลแดงเลือดหมู ปกขาว-ดำ",
+      "members": [
+        "fah"
+      ]
+    },
+    {
+      "id": "UTCC",
+      "name_th": "มหาวิทยาลัยหอการค้าไทย",
+      "name_en": "University of the Thai Chamber of Commerce",
+      "short_th": "ม.หอการค้าไทย",
+      "logo": "assets/universities/utcc.webp",
+      "logo_size_px": 128,
+      "shirt_in_house_logo": "โปโลดำ โลโก้ใบเรือขาว",
+      "members": [
+        "turk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "$comment": "Single source of truth — แก้ไขไฟล์นี้ก่อนแล้วค่อย regenerate CSV ด้วย scripts/build_csv.py",
+  "updated": "2026-12-02",
+  "members": [
+    {
+      "id": "athi",
+      "code": "DS31",
+      "nickname_th": "อธิ",
+      "nickname_en": "Athi",
+      "track": "Design",
+      "track_th": "ดีไซน์",
+      "age": 20,
+      "age_display": "20",
+      "university": "KU",
+      "faculty_th": null,
+      "faculty_en": null,
+      "element": "Fire",
+      "element_th": "ธาตุไฟ",
+      "element_reason": "ถ้าเจออะไรที่สนใจจะติดไฟง่ายมาก ยิ่งมีคนเติมไอเดียยิ่งลุกโชน แต่บางทีก็เผาเวลานอนตัวเองไปด้วย",
+      "resumo": {
+        "expectation": "อยากเจอคนเก่ง ๆ ที่มี Passion ในสิ่งที่ตัวเองทำ ได้แลกเปลี่ยนมุมมองใหม่ ๆ และอยากรู้ว่าถ้าเอาคนที่เก่งกันคนละด้านมารวมกัน จะสร้างอะไรเจ๋ง ๆ ได้บ้าง",
+        "house_vibe": "เป็นบ้านที่คุยกันได้ทุกเรื่อง กล้าเสนอไอเดียแปลก ๆ กล้าแซวกัน ไม่ต้องเกร็ง จริงจังตอนทำงาน แต่ไร้สาระได้เต็มที่ตอนพัก",
+        "beyond_ai": "ความสามารถในการเปลี่ยน Task ที่ใช้เวลา 30 นาที ให้กลายเป็น Project ระยะยาว ด้วยประโยคที่ว่า “ไหน ๆ ก็ทำแล้ว เพิ่มอีกนิดนึงละกัน”",
+        "likes": "Technology, Design, การสร้างอะไรใหม่ ๆ และความรู้สึกตอนที่สิ่งที่คิดไว้กลายเป็นของที่ใช้งานได้จริง",
+        "dislikes": "ความไม่สมเหตุสมผล, UI ที่ไม่ Consistent และ AI ที่ติด Limit ตอนกำลังทำงานสนุก ๆ",
+        "brag": "ผมรวย (ความรู้)",
+        "message_to_house": "ผมนอนไม่พอ"
+      },
+      "instagram": null,
+      "logo_seat": 1,
+      "video": {
+        "caption_th": "อธิ · Design · เกษตรศาสตร์",
+        "caption_en": "Athi · Design · KU"
+      },
+      "assets": {
+        "resumo_card": "assets/members/01_athi_DS31_KU/resumo.jpg",
+        "head_sticker": "assets/members/01_athi_DS31_KU/head_sticker.png",
+        "head_cutout": "assets/members/01_athi_DS31_KU/head_cutout.png",
+        "university_logo": "assets/universities/ku.webp"
+      },
+      "sources": {
+        "code": "Discord",
+        "profile": "ResuMo card"
+      },
+      "notes": [
+        "การ์ด ResuMo ไม่ได้ระบุคณะ"
+      ]
+    },
+    {
+      "id": "jess",
+      "code": "DS22",
+      "nickname_th": "เจส",
+      "nickname_en": "Jess",
+      "track": "Design",
+      "track_th": "ดีไซน์",
+      "age": 18,
+      "age_display": "18",
+      "university": "KMITL",
+      "faculty_th": "คณะเทคโนโลยีสารสนเทศ",
+      "faculty_en": "Faculty of Information Technology",
+      "element": "Fire",
+      "element_th": "ธาตุไฟ",
+      "element_reason": "ธาตุไฟที่เปลี่ยนไอเดียให้เป็นการลงมือทำ ถ้าอินกับอะไรแล้วจะทุ่มเทพลังงานให้เต็มที่เหมือนไฟที่ลุกโชนอยู่ตลอดเวลา",
+      "resumo": {
+        "expectation": "สังคมที่กว้างขึ้นและมุมมองใหม่ ๆ จากคนใหม่ ๆ",
+        "house_vibe": "เป็นพื้นที่ที่สามารถแสดงความเห็นโดยไม่ต้องกลัวการโดน Judge",
+        "beyond_ai": "รสนิยมการออกแบบที่มีเสน่ห์ (เหมือนคนออกแบบ)",
+        "likes": "ชอบคนที่กล้าคิด และกล้าทำในสิ่งที่คิดจริง ๆ",
+        "dislikes": "ไม่ชอบการปิดกั้น และยึดติดกับอะไรเดิม ๆ จนเกินไป",
+        "brag": "ไม่เคยเรียน Calculus มาทั้งชีวิต แล้วมาอ่านทั้งหมดจาก 0 ในคืนเดียวแล้วสอบไฟนอลผ่าน",
+        "message_to_house": "เจอกันในค่ายคั้บ (ชวนเที่ยวหน่อย ปิดเทอมเหงา)"
+      },
+      "instagram": "@Chatann_",
+      "logo_seat": 2,
+      "video": {
+        "caption_th": "เจส · Design · สจล. (ลาดกระบัง)",
+        "caption_en": "Jess · Design · KMITL"
+      },
+      "assets": {
+        "resumo_card": "assets/members/02_jess_DS22_KMITL/resumo.jpg",
+        "head_sticker": "assets/members/02_jess_DS22_KMITL/head_sticker.png",
+        "head_cutout": "assets/members/02_jess_DS22_KMITL/head_cutout.png",
+        "university_logo": "assets/universities/kmitl.webp"
+      },
+      "sources": {
+        "code": "Discord",
+        "profile": "ResuMo card"
+      },
+      "notes": []
+    },
+    {
+      "id": "fenfen",
+      "code": "CT30",
+      "nickname_th": "เฟ้นเฟ้น",
+      "nickname_en": "Fenfen",
+      "track": "Content",
+      "track_th": "คอนเทนต์",
+      "age": 20,
+      "age_display": "20",
+      "university": "TU",
+      "faculty_th": "คณะศิลปศาสตร์",
+      "faculty_en": "Faculty of Liberal Arts",
+      "element": "Water",
+      "element_th": "ธาตุน้ำ",
+      "element_reason": "เป็นคนค่อนข้างใจเย็นและปรับตัวได้ดี อยากเป็นเหมือนน้ำเย็น ๆ ที่ไหลไปตามเส้นทางต่าง ๆ พร้อมเรียนรู้จากทุกสิ่งที่ได้พบเจอ",
+      "resumo": {
+        "expectation": "คาดหวังว่าจะได้ลองทำอะไรใหม่ ๆ ที่ไม่เคยทำ ได้เรียนรู้จากพี่ ๆ และเพื่อน ๆ ในค่าย รวมถึงได้รู้จักตัวเองมากขึ้น อยากกลับไปพร้อมกับประสบการณ์ดี ๆ และความทรงจำดี ๆ",
+        "house_vibe": "อยากให้เป็นบ้านที่ทุกคนอยู่แล้วสบายใจ กล้าพูด กล้าคิด และกล้าแสดงความคิดเห็นของตัวเอง โดยที่ทุกคนพร้อมรับฟังและเคารพความคิดเห็นที่ต่างกัน คอยซัพพอร์ตกัน",
+        "beyond_ai": "AI อาจทำงานได้ 24 ชั่วโมง แต่เราทำได้ 8 ชั่วโมง ที่เหลือเป็นเวลานอน",
+        "likes": "เดินป่า, ค่ายอาสา, การนอน",
+        "dislikes": "กินผัก, กินเผ็ด",
+        "brag": "สามารถดูซีรีส์ 36 ตอนได้ภายในวันเดียว",
+        "message_to_house": "เราค่อนข้างมือใหม่มาก ๆ ในสายนี้เลย ขอฝากตัวกับทุกคนด้วยนะคะ พร้อมรับฟังคำแนะนำและเรียนรู้จากเพื่อน ๆ ทุกคนเลย หวังว่าเราจะได้ลุยไปด้วยกัน อยากเจอทุกคนแล้วว"
+      },
+      "instagram": null,
+      "logo_seat": 3,
+      "video": {
+        "caption_th": "เฟ้นเฟ้น · Content · ธรรมศาสตร์",
+        "caption_en": "Fenfen · Content · TU"
+      },
+      "assets": {
+        "resumo_card": "assets/members/03_fenfen_CT30_TU/resumo.jpg",
+        "head_sticker": "assets/members/03_fenfen_CT30_TU/head_sticker.png",
+        "head_cutout": "assets/members/03_fenfen_CT30_TU/head_cutout.png",
+        "university_logo": "assets/universities/tu.webp"
+      },
+      "sources": {
+        "code": "pho-members.md (Discord)",
+        "profile": "ResuMo card"
+      },
+      "notes": []
+    },
+    {
+      "id": "fah",
+      "code": null,
+      "nickname_th": "ฟ้า",
+      "nickname_en": "Fah",
+      "track": "Marketing",
+      "track_th": "มาร์เก็ตติ้ง",
+      "age": 21,
+      "age_display": "21",
+      "university": "KKU",
+      "faculty_th": null,
+      "faculty_en": null,
+      "element": "Fire",
+      "element_th": "ธาตุไฟ",
+      "element_reason": "เพราะเป็นคนชอบทำงานไวถึงแม้ตัวเองจะงง",
+      "resumo": {
+        "expectation": "คาดหวังว่าจะได้รับมุมมองใหม่ๆจากการทำงานร่วมกับเพื่อนต่างสาขา ได้รับความรู้เอาไปใช้ต่อได้ในการทำงานจริง ได้connenction",
+        "house_vibe": "อยากให้ในบ้านรับฟังและไม่ตัดสินกัน เอาความรู้มาแชร์มาคุยกันแบบกันเองได้ สนุกฟิวๆ",
+        "beyond_ai": "ไปเรื่อย ฟังไปเรื่อย พูดไปเรื่อย",
+        "likes": "🍵 มัชฉะคือชีวิต, โกเดนนนนนน",
+        "dislikes": "-",
+        "brag": "เป็นคนดูดวงแม่น เพราะใช้ Chat GPT PRO",
+        "message_to_house": "เจอกันจ้า"
+      },
+      "instagram": null,
+      "logo_seat": 4,
+      "video": {
+        "caption_th": "ฟ้า · Marketing · ขอนแก่น",
+        "caption_en": "Fah · Marketing · KKU"
+      },
+      "assets": {
+        "resumo_card": "assets/members/04_fah_MKxx_KKU/resumo.jpg",
+        "head_sticker": "assets/members/04_fah_MKxx_KKU/head_sticker.png",
+        "head_cutout": "assets/members/04_fah_MKxx_KKU/head_cutout.png",
+        "university_logo": "assets/universities/kku.webp"
+      },
+      "sources": {
+        "code": "—",
+        "profile": "ResuMo card"
+      },
+      "notes": [
+        "ยังไม่ทราบรหัสสาขา (MK??) — ไม่มีในการ์ด ResuMo และไม่เห็นใน Discord",
+        "การ์ด ResuMo ไม่ได้ระบุคณะ"
+      ]
+    },
+    {
+      "id": "noom",
+      "code": "PG19",
+      "nickname_th": "หนุ่ม",
+      "nickname_en": "Noom",
+      "track": "Programming",
+      "track_th": "โปรแกรมมิ่ง",
+      "age": 22,
+      "age_display": "18+4",
+      "university": "TU",
+      "faculty_th": null,
+      "faculty_en": null,
+      "element": "Water",
+      "element_th": "ธาตุน้ำ",
+      "element_reason": "เพราะอยากรู้ว่าใต้มหาสมุทรมีอะไรที่น่าสนใจบ้าง",
+      "resumo": {
+        "expectation": "อยากได้เพื่อนที่มี Passion เดียวกัน และได้แลกเปลี่ยนความรู้ไปด้วยกัน",
+        "house_vibe": "เป็นกันเอง คุยกันได้ทุกเรื่อง ไม่ต้องเกร็ง พร้อมซัพพอร์ตกัน",
+        "beyond_ai": "AI อาจจะเขียนโค้ดได้เร็วกว่าเรา แต่ยังไม่มี AI ตัวไหนเล่น GTA VI แทนเราได้ตอนเกมออก 😂",
+        "likes": "แมว Scottish Fold สี Blue 🐾",
+        "dislikes": "Claude ติด Limit",
+        "brag": "อยากเล่น GTA VI",
+        "message_to_house": "อยากรู้ว่าเพื่อนในค่ายเป็นคนแบบไหน หวังว่าจะได้สนิทกันนะครับ ♥"
+      },
+      "instagram": null,
+      "logo_seat": 5,
+      "video": {
+        "caption_th": "หนุ่ม · Programming · ธรรมศาสตร์",
+        "caption_en": "Noom · Programming · TU"
+      },
+      "assets": {
+        "resumo_card": "assets/members/05_noom_PG19_TU/resumo.jpg",
+        "head_sticker": "assets/members/05_noom_PG19_TU/head_sticker.png",
+        "head_cutout": "assets/members/05_noom_PG19_TU/head_cutout.png",
+        "university_logo": "assets/universities/tu.webp"
+      },
+      "sources": {
+        "code": "Discord",
+        "profile": "ResuMo card"
+      },
+      "notes": [
+        "การ์ด ResuMo ไม่ได้ระบุคณะ",
+        "การ์ดเขียนอายุว่า 18+4 (= 22 ปี)"
+      ]
+    },
+    {
+      "id": "jai",
+      "code": "CT38",
+      "nickname_th": "จ๋าย",
+      "nickname_en": "Jai",
+      "track": "Content",
+      "track_th": "คอนเทนต์",
+      "age": 22,
+      "age_display": "22",
+      "university": "BU",
+      "faculty_th": null,
+      "faculty_en": null,
+      "element": "Fire",
+      "element_th": "ธาตุไฟ",
+      "element_reason": "เป็นได้ทั้งไฟร้อนและไฟเย็น รู้จักพักรู้จักสงบ และรู้จักร้อนตอนจำเป็น และเป็นคนแรงมาก็แรงกลับ",
+      "resumo": {
+        "expectation": "คาดหวังว่าจะได้ทั้งความรู้และประสบการณ์ในหลากหลายรูปแบบเท่าที่จะเป็นไปได้ครับ",
+        "house_vibe": "อยากให้บ้านพูดคุยเป็นกันเองไม่ต้องเกร็งหรือเกรงใจกัน งานก็คืองาน ส่วนตัวคือส่วนตัว แล้วก็ทุกคนยิ้มแล้วก็สนุกเหมือนดีดม้าครับ",
+        "beyond_ai": "สิ่งที่ไม่สามารถทดแทนได้คือมนุษย์เรานี่แหละครับ เพราะตัวเรานั้นมีหนึ่งเดียวไม่เหมือนใคร และเพราะความไม่เหมือนใครนี่แหละครับ คือสิ่งที่กำเนิดตัวตนของเราในแต่ละบุคคลไม่ว่าบุคลิคหรือนิสัย ในขณะที่ AI นั้นคัดลอกแต่สิ่งที่ให้มา และโคตรไม่มีความเป็นวิญญาณในตัวเอง จึงขอสรุปว่า มนุษย์นี่แหละครับ",
+        "likes": "ชอบธรรมชาติ นั่งชิวกลางป่ากับริมทะเล",
+        "dislikes": "คนที่ชอบกดคนอื่นหรือพูดดูถูกครับ เพราะส่อสกุล",
+        "brag": "นอนครบ 8 ชม ครับ",
+        "message_to_house": "เจอกันครับที่ค่าย"
+      },
+      "instagram": null,
+      "logo_seat": 6,
+      "video": {
+        "caption_th": "จ๋าย · Content · ม.กรุงเทพ",
+        "caption_en": "Jai · Content · BU"
+      },
+      "assets": {
+        "resumo_card": "assets/members/06_jai_CT38_BU/resumo.jpg",
+        "head_sticker": "assets/members/06_jai_CT38_BU/head_sticker.png",
+        "head_cutout": "assets/members/06_jai_CT38_BU/head_cutout.png",
+        "university_logo": "assets/universities/bu.webp"
+      },
+      "sources": {
+        "code": "ResuMo card + Discord",
+        "profile": "ResuMo card"
+      },
+      "notes": [
+        "การ์ด ResuMo ไม่ได้ระบุคณะ",
+        "การ์ดระบุแค่ 'สาขาCT38' — สาขา Content อนุมานจากรหัส CT"
+      ]
+    },
+    {
+      "id": "khaofang",
+      "code": "MK16",
+      "nickname_th": "ข้าวฟ่าง",
+      "nickname_en": "Khaofang",
+      "track": "Marketing",
+      "track_th": "มาร์เก็ตติ้ง",
+      "age": 18,
+      "age_display": "18",
+      "university": "KMUTT",
+      "faculty_th": "คณะเทคโนโลยีสารสนเทศ (SIT)",
+      "faculty_en": "School of Information Technology (SIT)",
+      "element": "Earth",
+      "element_th": "ธาตุดิน",
+      "element_reason": "นิ่งๆแข็งๆ โดนน้ำก็อ่อนนุ่ม โดนไฟก็แห้งแข็ง โดนลมก็แตกร่วน",
+      "resumo": {
+        "expectation": "คาดหวังที่จะได้สนุกกับเพื่อน ได้รู้จักคนใหม่ๆ ได้เปิดประสบการณ์ความคิดที่ยังไม่เคยเจอ",
+        "house_vibe": "อยากให้บรรยากาศเป็นกันเอง เข้าถึงกันได้จริงๆ ไม่ติดแอคหรืออคติใส่กัน",
+        "beyond_ai": "การเล่นมุก เพราะเอไอเล่นมุกได้ไม่เชื่อมโยงไม่เหมือนเราที่เชื่อมใจ",
+        "likes": "ของอร่อย เงิน เพื่อนใจดี ทุกอย่างที่น่ารัก",
+        "dislikes": "คนที่ปิดกั้นหรือไม่ฟังใคร",
+        "brag": "สามารถเล่นมุกอย่างไม่หยุดหย่อนได้ ผลิตมุกทุกลมหายใจ",
+        "message_to_house": "อยากให้ทุกคนมีความสุขกับค่ายในปีนี้นะคะ มีอะไรก็บอกหรือเตือนกันได้ ยังไงก็ฝากเอ็นดูกันมากๆ ฝากตัวด้วยค้าบ 🥺🫶"
+      },
+      "instagram": null,
+      "logo_seat": 7,
+      "video": {
+        "caption_th": "ข้าวฟ่าง · Marketing · มจธ. (บางมด)",
+        "caption_en": "Khaofang · Marketing · KMUTT"
+      },
+      "assets": {
+        "resumo_card": "assets/members/07_khaofang_MK16_KMUTT/resumo.jpg",
+        "head_sticker": "assets/members/07_khaofang_MK16_KMUTT/head_sticker.png",
+        "head_cutout": "assets/members/07_khaofang_MK16_KMUTT/head_cutout.png",
+        "university_logo": "assets/universities/kmutt.webp"
+      },
+      "sources": {
+        "code": "ResuMo card",
+        "profile": "ResuMo card"
+      },
+      "notes": []
+    },
+    {
+      "id": "turk",
+      "code": "PG73",
+      "nickname_th": "เติร์ก",
+      "nickname_en": "Turk",
+      "track": "Programming",
+      "track_th": "โปรแกรมมิ่ง",
+      "age": 21,
+      "age_display": "18+3",
+      "university": "UTCC",
+      "faculty_th": null,
+      "faculty_en": null,
+      "element": "Water",
+      "element_th": "ธาตุน้ำ",
+      "element_reason": "ไหลจากแม่น้ำเล็กลงสู่มหาสมุทรที่เป็นโลกกว้างแห่งความรู้ (ผมแค่ไหลไปเรื่อย)",
+      "resumo": {
+        "expectation": "สังคมใหม่ๆ ที่จะขับเคลื่อนชีวิตเราในระยะยาว",
+        "house_vibe": "พื้นที่ๆ เรารู้สึก Comfort ในการถกประเด็นต่างๆ",
+        "beyond_ai": "ความกระหายในข้อมูลในรูปแบบ Physical",
+        "likes": "เครื่องใช้ไฟฟ้า",
+        "dislikes": "ฝนตก",
+        "brag": "ชอบดูหนังมากแล้วอินเป็นพิเศษแบบสุดๆ",
+        "message_to_house": "ถ้าเกิดเราทำตัวไม่ดีอยากให้บอกกันตรงๆ เลยครับ"
+      },
+      "instagram": null,
+      "logo_seat": 8,
+      "video": {
+        "caption_th": "เติร์ก · Programming · ม.หอการค้าไทย",
+        "caption_en": "Turk · Programming · UTCC"
+      },
+      "assets": {
+        "resumo_card": "assets/members/08_turk_PG73_UTCC/resumo.jpg",
+        "head_sticker": "assets/members/08_turk_PG73_UTCC/head_sticker.png",
+        "head_cutout": "assets/members/08_turk_PG73_UTCC/head_cutout.png",
+        "university_logo": "assets/universities/utcc.webp"
+      },
+      "sources": {
+        "code": "Discord",
+        "profile": "ResuMo card"
+      },
+      "notes": [
+        "การ์ด ResuMo ไม่ได้ระบุคณะ",
+        "การ์ดเขียนอายุว่า 18+3 (= 21 ปี)"
+      ]
+    }
+  ]
+}

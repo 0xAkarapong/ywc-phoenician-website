@@ -1,0 +1,56 @@
+{
+  "$comment": "ข้อมูลหลักของบ้าน — แก้ที่นี่ที่เดียว",
+  "updated": "2026-12-02",
+  "camp": {
+    "name": "Young Webmaster Camp",
+    "edition": 21,
+    "short": "YWC21"
+  },
+  "house": {
+    "id": "phoenician",
+    "code": "PHO",
+    "name_en": "House of Phoenician",
+    "name_th": "บ้านฟินิเชียน",
+    "member_count": 8,
+    "motto_th": "ข้ามขอบฟ้าเพื่อการค้า ข้ามกาลเวลาได้ด้วยตัวอักษร",
+    "logo_banner_th": "ระดับหัวเรือ",
+    "logo": "assets/logo/house-logo.png",
+    "logo_web": "assets/logo/house-logo_1024.png",
+    "logo_concept_th": "เรือลำเดียวกันแทนกลุ่มที่ร่วมเดินทางและรับผิดชอบต่อกัน สมาชิกแต่ละคนเป็นฝีพายที่ช่วยพากลุ่มผ่านอุปสรรค เชือกแทนความผูกพันและความเชื่อใจ ส่วนดาวฟินิเชียนแทนภูมิปัญญาการนำทางและเป้าหมายที่ทุกคนยึดถือร่วมกัน ตัวอักษรบนใบเรือหมายถึงความรู้และเรื่องราวที่จะส่งต่อไปยังคนรุ่นถัดไป สอดคล้องกับคำขวัญที่เชื่อมการเดินทางค้าขายเข้ากับการสืบทอดความรู้ผ่านตัวอักษร",
+    "details": "ดูองค์ประกอบโลโก้ทั้งหมดใน data/logo.json"
+  },
+  "sibling_houses": [
+    { "code": "CNF", "name": "Cuneiform" },
+    { "code": "HIE", "name": "Hieroglyphic" },
+    { "code": "ARA", "name": "Aramaic" }
+  ],
+  "sibling_houses_note": "เห็นจากห้อง Discord ของค่าย ทุกบ้านตั้งชื่อตามระบบอักษรโบราณ อาจมีบ้านอื่นอีก",
+  "brand": {
+    "palette": [
+      { "name": "Indigo", "hex": "#22405F", "role": "สีหลัก + สาขา Design" },
+      { "name": "Tyrian Purple", "hex": "#6D1349", "role": "สีเน้นฟินิเชียน + สาขา Content" },
+      { "name": "Moss Green", "hex": "#83905B", "role": "สาขา Programming" },
+      { "name": "Burlywood", "hex": "#E0BE77", "role": "สีทองไฮไลต์ + สาขา Marketing" }
+    ],
+    "phoenician_font": "YWCPhoenician-Regular.woff2 (Noto Sans Phoenician, OFL) — อยู่ในเว็บ branch main: app/fonts/",
+    "taglines_from_website": [
+      "Small letters. Endless horizons.",
+      "อักษรเล็ก ๆ ที่พาโลกไปไกลกว่าเดิม",
+      "SAIL. TRADE. WRITE.",
+      "HOUSE PHOENICIAN · 8 MEMBERS — ลูกเรือแห่งบ้าน"
+    ]
+  },
+  "theme_facts_th": [
+    "ชาวฟินิเชียนเป็นอารยธรรมนักเดินเรือบนชายฝั่งตะวันออกของทะเลเมดิเตอร์เรเนียน (บริเวณเลบานอนในปัจจุบัน)",
+    "เมืองท่าสำคัญ: ไทร์ (Tyre), ไซดอน (Sidon), บิบลอส (Byblos)",
+    "เครือข่ายการค้าทางทะเล เช่น Tyre → Cyprus → Carthage → Gadir",
+    "สินค้าขึ้นชื่อ: สีย้อมม่วงไทเรียนจากหอยมูเร็กซ์, ไม้ซีดาร์, งานโลหะ, เครื่องแก้ว, งานงาช้าง",
+    "อักษรฟินิเชียนมี 22 ตัว (พยัญชนะล้วน) ส่งต่อไปเป็นอักษรกรีก → อีทรัสคัน → ละติน เช่น 𐤀 Aleph → Alpha → A"
+  ],
+  "sources": [
+    "การ์ด ResuMo ของสมาชิก 8 คน",
+    "เว็บบ้าน: github.com/0xAkarapong/ywc-phoenician-website (branch main)",
+    "ข้อความโลโก้และความหมายจากเจส (2 ธ.ค. 2569)",
+    "รายชื่อในห้อง Discord ของค่าย"
+  ]
+}
