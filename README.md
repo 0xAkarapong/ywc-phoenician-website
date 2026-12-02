@@ -4,9 +4,9 @@
 
 <p align="center"><img src="assets/logo/house-logo_1024.png" width="360" alt="โลโก้บ้าน Phoenician"></p>
 
-branch **`house-data`** เป็นที่เก็บข้อมูลบ้าน Phoenician (PHO) ของค่าย **Young Webmaster Camp ครั้งที่ 21** เพียงที่เดียว (single source of truth) ได้แก่ สมาชิก มหาลัย สาขา โลโก้ คำขวัญ สีประจำบ้าน และแผนคลิปแนะนำบ้าน
+branch **`house-data`** เป็นที่เก็บข้อมูล, assets และแผนงานวิดีโอของบ้าน **Phoenician (PHO)** ค่าย **Young Webmaster Camp ครั้งที่ 21** เพียงที่เดียว (single source of truth)
 
-- ใน branch นี้ **ไม่มีโค้ดเว็บ** โค้ดเว็บอยู่ที่ branch `main` และ branch ของแต่ละคน
+- ใน branch นี้ **ไม่มีโค้ดเว็บ** โค้ดเว็บอยู่ที่ branch `main` / `ati`
 - ถ้าเว็บ คลิป หรือโพสต์ใช้ข้อมูลไม่ตรงกับที่นี่ **ให้ถือว่าข้อมูลที่นี่ถูก** แล้วค่อยไปแก้ที่อื่นตาม
 
 ---
@@ -34,36 +34,42 @@ branch **`house-data`** เป็นที่เก็บข้อมูลบ�
 
 ## โครงสร้าง
 
-```
+```text
 house-data/
-├── README.md                  ← หน้านี้
-├── data/                      ← ข้อมูลหลัก (แก้ที่นี่)
-│   ├── house.json             ชื่อบ้าน, คำขวัญ, ค่าย, สีประจำบ้าน, ข้อมูลธีมฟินิเชียน, บ้านอื่น
-│   ├── members.json           สมาชิก 8 คน (ไฟล์หลัก)
-│   ├── members.csv            ⚙️ สร้างอัตโนมัติจาก members.json — ห้ามแก้เอง
-│   ├── universities.json      7 มหาลัย: ชื่อ TH/EN, ชื่อย่อ, โลโก้, เสื้อในโลโก้บ้าน, สมาชิก
-│   ├── tracks.json            4 สาขา: สีประจำสาขา, prefix รหัส, สมาชิก
-│   └── logo.json              องค์ประกอบโลโก้ 8 อย่าง + ความหมาย + ลำดับที่นั่ง
+├── README.md                              ← หน้านี้
+├── data/                                  ← ข้อมูลหลัก (แก้ที่นี่)
+│   ├── house.json                         ชื่อบ้าน, คำขวัญ, ค่าย, สีประจำบ้าน, ข้อมูลธีมฟินิเชียน, บ้านอื่น
+│   ├── members.json                       สมาชิก 8 คน (ไฟล์หลัก)
+│   ├── members.csv                        ⚙️ สร้างอัตโนมัติจาก members.json — ห้ามแก้เอง
+│   ├── universities.json                  7 มหาลัย: ชื่อ TH/EN, ชื่อย่อ, โลโก้, เสื้ออ้างอิง, สมาชิก
+│   ├── tracks.json                        4 สาขา: สีประจำสาขา, prefix รหัส, สมาชิก
+│   └── logo.json                          องค์ประกอบโลโก้ 8 อย่าง + ความหมาย + ลำดับที่นั่ง
 ├── assets/
-│   ├── logo/                  โลโก้บ้าน (ตัวเต็ม 2814px + ขนาดเว็บ 1024px) และ elements/ (ชิ้นส่วนตัดพื้นหลังแล้ว)
+│   ├── logo/                              โลโก้บ้าน (2814px, 1024px), บอร์ดความหมาย (draft) และ elements/
 │   ├── members/<ลำดับ>_<ชื่อ>_<รหัส>_<มหาลัย>/
-│   │   ├── resumo.jpg         การ์ด ResuMo
-│   │   ├── head_sticker.png   หัวตัดพื้นหลัง + ขอบขาว (ใช้แบบหัวโตในโลโก้)
-│   │   └── head_cutout.png    หัวตัดพื้นหลัง ไม่มีขอบ
-│   └── universities/          โลโก้มหาลัย 7 แห่ง (PNG 200–400px จาก MyTCAS)
+│   │   ├── resumo.jpg                     การ์ด ResuMo
+│   │   ├── head_sticker.png               หัวตัดพื้นหลัง + ขอบขาว (ใช้แบบหัวโตในโลโก้)
+│   │   ├── head_cutout.png                หัวตัดพื้นหลัง ไม่มีขอบ
+│   │   └── photo_from_resumo.png          รูปครอปต้นฉบับจากการ์ด ResuMo
+│   ├── universities/                      โลโก้มหาลัย 7 แห่ง (PNG 200–400px จาก MyTCAS)
+│   ├── uni-shirts/                        รูปเสื้อมหาลัยอ้างอิง (ใช้ทำคลิป / AI reference)
+│   └── phoenician-scenes/                 ภาพฉากอ้างอิงจากเว็บ (alphabet, harbor, sphinx, tyre)
+├── video/                                 ← แผนและไฟล์สำหรับทำคลิปแนะนำบ้าน
+│   ├── README.md                          ภาพรวมไฟล์งานวิดีโอ + asset ที่ใช้
+│   ├── intro-video-plan.md                แผนกำกับ: บทพากย์, shot list, prompt, สิ่งที่ต้องเช็ก
+│   └── contact-sheets/                    แผ่นรวมภาพหัวสมาชิก (heads.jpg) และเสื้อ (shirts.jpg)
 ├── docs/
-│   ├── video/intro-video-plan.md   แผนคลิปแนะนำบ้าน ~70 วิ (บทพากย์, shot list, prompt)
-│   └── open-questions.md           ข้อมูลที่ยังขาด / ต้องยืนยัน
+│   └── open-questions.md                  ข้อมูลที่ยังขาด / ต้องยืนยัน
 └── scripts/
-    └── build.py               ตรวจข้อมูล + สร้าง members.csv ใหม่
+    └── build.py                           ตรวจข้อมูล + สร้าง members.csv ใหม่
 ```
 
 ---
 
 ## วิธีใช้
 
-**ดึงข้อมูลไปใช้ในโค้ด (เช่น เว็บใน `main`):** อ่าน JSON จาก raw URL
-```
+**ดึงข้อมูลไปใช้ในโค้ด (เช่น เว็บใน `main` / `ati`):** อ่าน JSON จาก raw URL
+```text
 https://raw.githubusercontent.com/0xAkarapong/ywc-phoenician-website/house-data/data/members.json
 ```
 หรือดึงไฟล์มาจาก branch นี้ด้วยคำสั่ง
@@ -80,7 +86,7 @@ git show origin/house-data:data/members.json > members.json
 
 1. แก้ไฟล์ JSON ใน `data/` (ถ้าแก้สมาชิก ให้แก้ `members.json`)
 2. รัน `python3 scripts/build.py` เพื่อตรวจว่าข้อมูลครบและตรงกัน แล้วสร้าง `members.csv` ใหม่
-3. commit แล้วเปิด PR เข้า `house-data` (ห้าม merge branch นี้เข้า `main`)
+3. commit แล้ว push เข้า `house-data` (ห้าม merge branch นี้เข้า `main`)
 
 **กติกา**
 - ใน `members.json` ให้เก็บคำตอบ ResuMo ตามที่เจ้าตัวเขียนจริง ไม่ต้องแก้คำ
@@ -92,14 +98,15 @@ git show origin/house-data:data/members.json > members.json
 
 ## ⚠️ ความเป็นส่วนตัว
 
-repo นี้เป็น **public** ข้อมูลใน branch นี้เป็นข้อมูลที่เปิดเผยบนเว็บของบ้านอยู่แล้ว (การ์ด ResuMo, มหาลัย, อายุ) ห้ามเพิ่มข้อมูลส่วนตัวที่ยังไม่ได้รับอนุญาตจากเจ้าตัว เช่น เบอร์โทร ที่อยู่ ชื่อจริง-นามสกุล หรือแชตส่วนตัว รวมถึงรูปเสื้อหรือรูปที่เอามาจากเว็บอื่น (ให้เก็บไว้ในเครื่องแทน)
+repo นี้เป็น **public** ข้อมูลใน branch นี้เป็นข้อมูลและสื่อที่ใช้ทำเว็บและคลิปแนะนำบ้าน ห้ามเพิ่มข้อมูลส่วนตัวที่ยังไม่ได้รับอนุญาตจากเจ้าตัว เช่น เบอร์โทร ที่อยู่ ชื่อจริง-นามสกุล หรือแชต/บันทึกการโทรส่วนตัว (ไฟล์บันทึกประชุมเก็บไว้ใน `local/04-meetings/` บนเครื่องเท่านั้น)
 
 ---
 
 ## ที่มาของข้อมูล
 
 - การ์ด ResuMo ของสมาชิกทั้ง 8 คน
-- เว็บบ้าน (branch `main`): `app/data/pho-members.ts`, `public/resumo/`, `public/universities/`
+- เว็บบ้าน (`ywc-phoenician-website`): `app/data/pho-members.ts`, `public/resumo/`, `public/universities/`
+- โลโก้มหาลัยจาก MyTCAS (`assets.mytcas.com`)
 - ข้อความโลโก้และความหมายจากทีม (2 ธ.ค. 2569)
 - รายชื่อรหัสสาขาในห้อง Discord ของค่าย
 
@@ -108,4 +115,5 @@ repo นี้เป็น **public** ข้อมูลใน branch นี้�
 | วันที่ | รายการ |
 |---|---|
 | 2026-12-02 | สร้าง branch `house-data`: ข้อมูลสมาชิก 8 คน, มหาลัย, สาขา, โลโก้ + ความหมาย, หัวสมาชิกตัดพื้นหลัง, แผนคลิปแนะนำบ้าน |
-| 2026-12-02 | อัปเกรดโลโก้มหาลัยทั้ง 7 แห่งเป็น PNG คมชัด (200×200 px / BU 400×400 px) จากชุดข้อมูล MyTCAS ใน `matchie` ให้ตรงกันกับหน้าเว็บ |
+| 2026-12-02 | อัปเกรดโลโก้มหาลัยทั้ง 7 แห่งเป็น PNG คมชัด (200×200 px / BU 400×400 px) จาก MyTCAS ให้ตรงกันกับหน้าเว็บ |
+| 2026-12-02 | เพิ่มโฟลเดอร์ `video/` รวมแผนคลิปและ contact sheets พร้อมรวม `assets/uni-shirts/`, `assets/phoenician-scenes/` และ `photo_from_resumo.png` เข้าใน `house-data` |
