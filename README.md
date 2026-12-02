@@ -46,11 +46,13 @@ house-data/
 │   └── logo.json                          องค์ประกอบโลโก้ 8 อย่าง + ความหมาย + ลำดับที่นั่ง
 ├── assets/
 │   ├── logo/                              โลโก้บ้าน (2814px, 1024px), บอร์ดความหมาย (draft) และ elements/
-│   ├── members/<ลำดับ>_<ชื่อ>_<รหัส>_<มหาลัย>/
-│   │   ├── resumo.jpg                     การ์ด ResuMo
-│   │   ├── head_sticker.png               หัวตัดพื้นหลัง + ขอบขาว (ใช้แบบหัวโตในโลโก้)
-│   │   ├── head_cutout.png                หัวตัดพื้นหลัง ไม่มีขอบ
-│   │   └── photo_from_resumo.png          รูปครอปต้นฉบับจากการ์ด ResuMo
+│   ├── members/                           README.md + INSTRUCTIONS.md (คู่มือเจนภาพสมาชิก)
+│   │   └── <ลำดับ>_<ชื่อ>_<รหัส>_<มหาลัย>/
+│   │       ├── resumo.jpg                 การ์ด ResuMo
+│   │       ├── head_sticker.png           หัวตัดพื้นหลัง + ขอบขาว (ใช้แบบหัวโตในโลโก้)
+│   │       ├── head_cutout.png            หัวตัดพื้นหลัง ไม่มีขอบ
+│   │       ├── photo_from_resumo.png      รูปครอปต้นฉบับจากการ์ด ResuMo
+│   │       └── portrait_full.png          (รอเจน) ภาพเต็มตัวมาตรฐานตาม INSTRUCTIONS.md
 │   ├── universities/                      โลโก้มหาลัย 7 แห่ง (PNG 200–400px จาก MyTCAS)
 │   ├── uni-shirts/                        เสื้อมหาลัยมาตรฐาน 7 ชุด (sheets/*/turnaround.png + spec.md + ref-raw/)
 │   └── phoenician-scenes/                 ภาพฉากอ้างอิงจากเว็บ (alphabet, harbor, sphinx, tyre)
