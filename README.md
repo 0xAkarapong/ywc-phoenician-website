@@ -49,8 +49,8 @@ house-data/
 │   ├── members/                           README.md + INSTRUCTIONS.md (คู่มือเจนภาพสมาชิก)
 │   │   └── <ลำดับ>_<ชื่อ>_<รหัส>_<มหาลัย>/
 │   │       ├── resumo.jpg                 การ์ด ResuMo
-│   │       ├── head_sticker.png           หัวตัดพื้นหลัง + ขอบขาว (ใช้แบบหัวโตในโลโก้)
-│   │       ├── head_cutout.png            หัวตัดพื้นหลัง ไม่มีขอบ
+│   │       ├── head_cutout.png            ครอปหัว 520×520 px พื้นขาว จาก portrait_full.png (กรอบเดียวกันทั้ง 8 คน)
+│   │       ├── head_sticker.png           ไฟล์เดียวกับ head_cutout.png (คงชื่อไว้ให้ path เดิมใช้ได้)
 │   │       ├── photo_from_resumo.png      รูปครอปต้นฉบับจากการ์ด ResuMo
 │   │       └── portrait_full.png          ภาพเต็มตัวมาตรฐาน 1792×2400 px พื้นขาว (ครบทั้ง 8 คน)
 │   ├── universities/                      โลโก้มหาลัย 7 แห่ง (PNG 200–400px จาก MyTCAS)
@@ -59,7 +59,8 @@ house-data/
 ├── video/                                 ← แผนและไฟล์สำหรับทำคลิปแนะนำบ้าน
 │   ├── README.md                          ภาพรวมไฟล์งานวิดีโอ + asset ที่ใช้
 │   ├── intro-video-plan.md                แผนกำกับ: บทพากย์, shot list, prompt, สิ่งที่ต้องเช็ก
-│   └── contact-sheets/                    แผ่นรวมภาพหัวสมาชิก (heads.jpg) และเสื้อ (shirts.jpg)
+│   ├── contact-sheets/                    แผ่นรวมหัว + ภาพเต็มตัวสมาชิก (heads.jpg) และเสื้อ turnaround 7 ชุด (shirts.jpg)
+│   └── production/                        piece ของปลั๊กอิน animate (ภาษาไทย, 15 ช็อต, บทพากย์) — ดู production/README.md
 ├── docs/
 │   └── open-questions.md                  ข้อมูลที่ยังขาด / ต้องยืนยัน
 └── scripts/
@@ -120,3 +121,4 @@ repo นี้เป็น **public** ข้อมูลใน branch นี้�
 | 2026-12-02 | อัปเกรดโลโก้มหาลัยทั้ง 7 แห่งเป็น PNG คมชัด (200×200 px / BU 400×400 px) จาก MyTCAS ให้ตรงกันกับหน้าเว็บ |
 | 2026-12-02 | เพิ่มโฟลเดอร์ `video/` รวมแผนคลิปและ contact sheets พร้อมรวม `assets/uni-shirts/`, `assets/phoenician-scenes/` และ `photo_from_resumo.png` เข้าใน `house-data` |
 | 2026-12-02 | อัปเดตรหัสสาขาของฟ้าเป็น `MK08` และสร้างภาพเต็มตัวมาตรฐาน `portrait_full.png` (1792×2400 px) ครบทั้ง 8 คนผ่าน ElevenLabs (`Nano Banana Pro`) |
+| 2026-12-02 | เปลี่ยน `head_cutout.png` / `head_sticker.png` เป็นภาพครอปหัว 520×520 จาก `portrait_full.png`, ทำ contact sheets ใหม่จาก asset ชุด clean และเพิ่ม `video/production/` (ปลั๊กอิน animate + แพตช์ภาษาไทย) |

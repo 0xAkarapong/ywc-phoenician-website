@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHO · ลูกเรือแห่งบ้าน Phoenician (YWC21)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  PHO INTRO — "ลูกเรือแห่งบ้าน Phoenician" · 16:9 1920x1080 · 24 fps · Thai voice-over (the voice is the clock).
+//  15 shots = 15 eras, one per shot of video/intro-video-plan.md §4. Shot n starts 0.3s after shot n-1's last line ends.
+//  Set up from the NP AI Video piece (same animate 0.4.0 kit, same Thai patches). Scenes are still placeholders.
+// =====================================================================
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 104, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;   // plan §6: sea-shanty feel, ~100–110 BPM
+const DURATION = (typeof VOICE !== 'undefined') ? VOICE.duration : 75;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 150, right: 60 };               // bottom keeps the subtitle strip clear
+const HAND = '"Mali", "Itim", "Noto Sans Phoenician", sans-serif';                      // Thai handwriting (Google Fonts, OFL) — install locally, see README
+const CX = W / 2;
+
+// ---- house data used on screen (from data/members.json, data/tracks.json — keep in sync)
+const TRACK = { Content: ['#6D1349', '#EFECE2'], Design: ['#22405F', '#EFECE2'], Marketing: ['#E0BE77', '#22405F'], Programming: ['#83905B', '#1A2414'] };
+const CREW = [   // seat order on the logo boat = shot 4..11
+  { id: 'athi',     th: 'อธิ',      en: 'Athi',     code: 'DS31', track: 'Design',      uni: 'ku' },
+  { id: 'jess',     th: 'เจส',      en: 'Jess',     code: 'DS22', track: 'Design',      uni: 'kmitl' },
+  { id: 'fenfen',   th: 'เฟ้นเฟ้น',  en: 'Fenfen',   code: 'CT30', track: 'Content',     uni: 'tu' },
+  { id: 'fah',      th: 'ฟ้า',      en: 'Fah',      code: 'MK08', track: 'Marketing',   uni: 'kku' },
+  { id: 'noom',     th: 'หนุ่ม',     en: 'Noom',     code: 'PG19', track: 'Programming', uni: 'tu' },
+  { id: 'jai',      th: 'จ๋าย',      en: 'Jai',      code: 'CT38', track: 'Content',     uni: 'bu' },
+  { id: 'khaofang', th: 'ข้าวฟ่าง',  en: 'Khaofang', code: 'MK16', track: 'Marketing',   uni: 'kmutt' },
+  { id: 'turk',     th: 'เติร์ก',    en: 'Turk',     code: 'PG73', track: 'Programming', uni: 'utcc' },
+];
+
+// ---- voice helpers: VL(id) = a line's { t0, t1 }; shot times come from the lines
+const VL = (id) => VOICE.lines.find((l) => l.id === id);
+const NSHOT = 15;
+const sceneLines = (n) => VOICE.lines.filter((l) => l.scene === n);
+const SCN = Array.from({ length: NSHOT }, (_, i) => { const L = sceneLines(i + 1); return { n: i + 1, v0: L[0].t0, v1: L[L.length - 1].t1 }; });
+const ERA_T = SCN.map((s, i) => (i === 0 ? 0 : +(SCN[i - 1].v1 + 0.3).toFixed(3)));
+const ERA_LIST = SCN.map((s, i) => [ERA_T[i], i < NSHOT - 1 ? ERA_T[i + 1] : DURATION, () => SCENES[i]()]);
+const SHOT_TITLES = ['8 คน · 7 มหาลัย · 4 สาขา', 'แผนที่ฉีก → เมดิเตอร์เรเนียน', 'ท่าเรือไทร์', 'อธิ · ช่างแต่งเรือ', 'เจส · ต้นหนดูดาว', 'เฟ้นเฟ้น · นักบันทึก', 'ฟ้า · หมอดูประจำเรือ', 'หนุ่ม · กับแมวประจำเรือ', 'จ๋าย · นอนครบ 8 ชม.', 'ข้าวฟ่าง · แม่ค้าสายมุก', 'เติร์ก · ตามหาเครื่องใช้ไฟฟ้า', 'พายไปทางเดียวกัน', 'องค์ประกอบโลโก้', 'โลโก้ + คำขวัญ', 'เจอกันวันค่าย'];
+const SHOTS = ERA_LIST.map(([t0, t1], i) => ['s' + String(i + 1).padStart(2, '0'), i, t0, t1, SHOT_TITLES[i]]);
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE, aspect: '16:9',
+  format: 'catalogue',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: ERA_T.slice(1),
+  morphs: [],
+  cues: {},
+  acts: [
+    { name: '1 ปูเรื่อง',       role: 'build', t0: 0,         t1: ERA_T[3] },
+    { name: '2 แนะนำลูกเรือ',   role: 'turn',  t0: ERA_T[3],  t1: ERA_T[12] },
+    { name: '3 โลโก้ + ปิด',    role: 'gift',  t0: ERA_T[12], t1: DURATION },
+  ],
+  board: SCN.map((s, i) => ({ t: +(s.v0 + 0.8 * (s.v1 - s.v0)).toFixed(2), title: SHOT_TITLES[i], sound: '', next: SHOT_TITLES[i + 1] || 'จบ' })),
+  narration: [],
+};
+window.TIMELINE = TIMELINE;

@@ -1,0 +1,38 @@
+{
+ "name": "pho-intro",
+ "title": "ลูกเรือแห่งบ้าน Phoenician — YWC21 House Intro",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "bpm": 104
+ },
+ "storyFormat": "catalogue (8 crew, one per shot) framed by a journey open and a logo payoff",
+ "style": "cut-paper",
+ "review": {
+  "safe": {
+   "top": 60,
+   "bottom": 150,
+   "right": 60
+  },
+  "refs": {},
+  "textIgnore": []
+ },
+ "build": [
+  "src/head.html",
+  "kit/core.js",
+  "style",
+  "src/scenes.js",
+  "src/bridges.js",
+  "kit/morph.js",
+  "src/thai.js",
+  "kit/board.js",
+  "kit/score-head.js",
+  "src/score.js",
+  "kit/score-tail.js"
+ ],
+ "voice": {
+  "file": "voice/voice.wav",
+  "music": -12
+ }
+}

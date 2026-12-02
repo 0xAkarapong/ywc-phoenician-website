@@ -76,7 +76,7 @@
       "name_th": "พวกเรา 8 คน ชาวฟินิเชียน",
       "meaning_th": "เป็นตัวแทนของพวกเราทั้ง 8 คนที่มีความแตกต่าง แต่ร่วมเดินทางบนเรือลำเดียวกัน คอยสนับสนุนและสร้างความทรงจำที่ดีไปด้วยกัน",
       "keyword_th": "พวกเรา",
-      "asset": "ใช้หัวของสมาชิก: assets/members/*/head_sticker.png"
+      "asset": "ใช้หัวของสมาชิก: assets/members/*/head_cutout.png (ครอปจาก portrait_full.png)"
     }
   ],
   "other_visual_elements": [

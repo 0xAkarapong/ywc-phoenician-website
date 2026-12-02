@@ -1,0 +1,8 @@
+# generated — rebuild instead of committing
+index.html
+assets/
+renders/
+voice/*.scratch.wav
+voice/voice.wav
+*.mp4
+voice.json
