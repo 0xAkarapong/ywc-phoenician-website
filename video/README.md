@@ -13,7 +13,7 @@
 ## Asset ที่ใช้ร่วมกัน (อยู่ใน `../assets/`)
 
 - หัวสมาชิก: `../assets/members/*/head_sticker.png` และ `head_cutout.png`
-- เสื้อมหาลัยอ้างอิง: `../assets/uni-shirts/`
+- เสื้อมหาลัยมาตรฐาน 4 มุม: `../assets/uni-shirts/sheets/*/turnaround.png` (และสเปคที่ `../assets/uni-shirts/shirts.json`)
 - โลโก้มหาลัย: `../assets/universities/`
 - โลโก้บ้าน & ชิ้นส่วนแยก: `../assets/logo/house-logo.png` และ `../assets/logo/elements/`
 - ภาพฉากฟินิเชียน: `../assets/phoenician-scenes/`

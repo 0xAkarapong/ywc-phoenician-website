@@ -52,7 +52,7 @@ house-data/
 │   │   ├── head_cutout.png                หัวตัดพื้นหลัง ไม่มีขอบ
 │   │   └── photo_from_resumo.png          รูปครอปต้นฉบับจากการ์ด ResuMo
 │   ├── universities/                      โลโก้มหาลัย 7 แห่ง (PNG 200–400px จาก MyTCAS)
-│   ├── uni-shirts/                        รูปเสื้อมหาลัยอ้างอิง (ใช้ทำคลิป / AI reference)
+│   ├── uni-shirts/                        เสื้อมหาลัยมาตรฐาน 7 ชุด (sheets/*/turnaround.png + spec.md + ref-raw/)
 │   └── phoenician-scenes/                 ภาพฉากอ้างอิงจากเว็บ (alphabet, harbor, sphinx, tyre)
 ├── video/                                 ← แผนและไฟล์สำหรับทำคลิปแนะนำบ้าน
 │   ├── README.md                          ภาพรวมไฟล์งานวิดีโอ + asset ที่ใช้

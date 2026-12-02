@@ -96,7 +96,7 @@
 
 ## 4. Shot List (ทีละช็อต)
 
-**ชื่อย่อ asset:** `H` = `assets/members/<ลำดับ_ชื่อ_รหัส_มหาลัย>/head_sticker.png`, `S` = เสื้ออ้างอิงใน `assets/uni-shirts/`, `L` = โลโก้มหาลัยใน `assets/universities/`, `E` = ชิ้นส่วนโลโก้ใน `assets/logo/elements/`
+**ชื่อย่อ asset:** `H` = `assets/members/<ลำดับ_ชื่อ_รหัส_มหาลัย>/head_sticker.png`, `S` = เสื้อมาตรฐาน 4 มุมใน `assets/uni-shirts/sheets/*/turnaround.png` (ภาพเดิมอยู่ใน `ref-raw/`), `L` = โลโก้มหาลัยใน `assets/universities/`, `E` = ชิ้นส่วนโลโก้ใน `assets/logo/elements/`
 
 ### องก์ 1 — ปูเรื่อง
 

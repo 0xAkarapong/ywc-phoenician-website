@@ -1,0 +1,136 @@
+{
+  "$comment": "Standardized university shirt specifications for House Phoenician (YWC21)",
+  "updated": "2026-12-02",
+  "layout": ["FRONT", "BACK", "LEFT", "RIGHT"],
+  "shirts": [
+    {
+      "id": "01-ku-jersey-84",
+      "university": "KU",
+      "members": ["athi"],
+      "style": "Sports polo shirt (KU 84th Anniversary)",
+      "fabric": "Breathable athletic polyester",
+      "colors": {
+        "primary": "#F5F7F6",
+        "secondary": "#0D7A5F",
+        "collar": "#F5F7F6",
+        "cuffs": "#0D7A5F",
+        "accent": "#134E4A"
+      },
+      "sheet": "assets/uni-shirts/sheets/01-ku-jersey-84/turnaround.png",
+      "spec": "assets/uni-shirts/sheets/01-ku-jersey-84/spec.md",
+      "raw_refs": ["assets/uni-shirts/ref-raw/ku-jersey-84-green-white.png"]
+    },
+    {
+      "id": "02-kmitl-football",
+      "university": "KMITL",
+      "members": ["jess"],
+      "style": "Football polo jersey",
+      "fabric": "Athletic jersey polyester",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#C81E2B",
+        "collar": "#C81E2B",
+        "cuffs": "#E04F26",
+        "accent": "#FFFFFF"
+      },
+      "sheet": "assets/uni-shirts/sheets/02-kmitl-football/turnaround.png",
+      "spec": "assets/uni-shirts/sheets/02-kmitl-football/spec.md",
+      "raw_refs": ["assets/uni-shirts/ref-raw/kmitl-football-jersey-white-red.png"]
+    },
+    {
+      "id": "03-tu-jersey",
+      "university": "TU",
+      "members": ["fenfen", "noom"],
+      "style": "Sports polo jersey (Warrix gradient)",
+      "fabric": "Micro-mesh athletic polyester",
+      "colors": {
+        "primary": "#8B1A1A",
+        "secondary": "#F26522",
+        "collar": "#8B1A1A",
+        "cuffs": "#B91C1C",
+        "accent": "#F26522"
+      },
+      "sheet": "assets/uni-shirts/sheets/03-tu-jersey/turnaround.png",
+      "spec": "assets/uni-shirts/sheets/03-tu-jersey/spec.md",
+      "raw_refs": ["assets/uni-shirts/ref-raw/tu-jersey-red-orange.png"]
+    },
+    {
+      "id": "04-kku-polo",
+      "university": "KKU",
+      "members": ["fah"],
+      "style": "Classic pique polo shirt",
+      "fabric": "Cotton-poly pique",
+      "colors": {
+        "primary": "#6B1818",
+        "secondary": "#1A1A1A",
+        "collar": "#1A1A1A",
+        "cuffs": "#1A1A1A",
+        "accent": "#FFFFFF"
+      },
+      "sheet": "assets/uni-shirts/sheets/04-kku-polo/turnaround.png",
+      "spec": "assets/uni-shirts/sheets/04-kku-polo/spec.md",
+      "raw_refs": [
+        "assets/uni-shirts/ref-raw/kku-polo-red.png",
+        "assets/uni-shirts/ref-raw/kku-polo-62-design-sheet.png"
+      ]
+    },
+    {
+      "id": "05-bu-polo",
+      "university": "BU",
+      "members": ["jai"],
+      "style": "Classic pique polo shirt",
+      "fabric": "Cotton-poly pique",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#1A1A1A",
+        "collar": "#FFFFFF",
+        "cuffs": "#FFFFFF",
+        "accent": "#1A1A1A"
+      },
+      "sheet": "assets/uni-shirts/sheets/05-bu-polo/turnaround.png",
+      "spec": "assets/uni-shirts/sheets/05-bu-polo/spec.md",
+      "raw_refs": [
+        "assets/uni-shirts/ref-raw/bu-polo-white-a.png",
+        "assets/uni-shirts/ref-raw/bu-polo-white-b.png"
+      ]
+    },
+    {
+      "id": "06-kmutt-shop-navy",
+      "university": "KMUTT",
+      "members": ["khaofang"],
+      "style": "Engineering workshop button-up ('Shop' shirt)",
+      "fabric": "Heavy cotton twill",
+      "colors": {
+        "primary": "#172235",
+        "secondary": "#101826",
+        "collar": "#172235",
+        "cuffs": "#172235",
+        "accent": "#EA580C"
+      },
+      "sheet": "assets/uni-shirts/sheets/06-kmutt-shop-navy/turnaround.png",
+      "spec": "assets/uni-shirts/sheets/06-kmutt-shop-navy/spec.md",
+      "raw_refs": ["assets/uni-shirts/ref-raw/shop-shirt-navy-shared.png"],
+      "note": "Raw ref has KMITL embroidery; standardized sheet swaps crest to KMUTT."
+    },
+    {
+      "id": "07-utcc-polo",
+      "university": "UTCC",
+      "members": ["turk"],
+      "style": "Classic pique polo shirt",
+      "fabric": "Cotton-poly pique",
+      "colors": {
+        "primary": "#141414",
+        "secondary": "#D4D4D8",
+        "collar": "#141414",
+        "cuffs": "#141414",
+        "accent": "#FFFFFF"
+      },
+      "sheet": "assets/uni-shirts/sheets/07-utcc-polo/turnaround.png",
+      "spec": "assets/uni-shirts/sheets/07-utcc-polo/spec.md",
+      "raw_refs": [
+        "assets/uni-shirts/ref-raw/utcc-polo-black.png",
+        "assets/uni-shirts/ref-raw/utcc-casual-tee-blue-white.png"
+      ]
+    }
+  ]
+}
