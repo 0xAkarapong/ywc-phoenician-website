@@ -212,35 +212,108 @@ main{overflow:clip;width:100%;max-width:100%}
 .voyage-reveal-line--accent span{color:#f5ce6e;font-weight:600}
 .voyage-reveal span{opacity:.22}
 @media(max-height:670px){.voyage-sticky{height:auto}}
-.alphabet{background:#e9d9b9}
-.alphabet-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:55px}
-.alphabet-heading .eyebrow{color:#a43523}
-.alphabet-heading h2{font-weight:500;font-size:49px;line-height:1.35;letter-spacing:-2px}
-.alphabet-heading h2 em{font-family:Georgia,serif;font-size:80px;font-weight:400;color:#a43523}
-.alphabet-heading>p{font-size:14px;color:#6f604f;padding-bottom:6px}
-.alphabet-lab{display:grid;grid-template-columns:1fr 1.25fr;border:1px solid #bdab8c}
-.letter-detail{background:#a43523;color:#f7ead2;padding:25px 30px;display:flex;flex-direction:column;min-height:540px}
-.detail-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px}
-.letter-detail>#active-glyph{font-size:150px;line-height:1.4;text-align:center;padding:15px;display:block}
-.letter-description h3{font-size:29px;font-weight:400}
-.letter-description h3 span{font-size:16px;margin-left:10px}
-.letter-description p{font-size:13px;line-height:1.9;margin-top:10px;color:#ead7b9}
-.detail-controls{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:30px;font-size:10px}
-.detail-controls button{border:1px solid #f7ead255;background:transparent;color:#f7ead2;padding:9px 12px;font-size:12px}
-.detail-controls button:hover{background:#f7ead2;color:#a43523}
-.letter-board{padding:25px 30px}
-.board-heading{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;margin-bottom:24px;color:#685b4a}
-.letter-grid{display:grid;grid-template-columns:repeat(6,1fr);direction:rtl;gap:7px}
-.letter-button{border:1px solid #bdab8c;background:transparent;color:#5d5547;aspect-ratio:.85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s,transform .2s}
-.letter-button .glyph{font-size:35px;line-height:1}
-.letter-button small{font-size:9px;direction:ltr}
-.letter-button:hover{background:#dbc39c;transform:translateY(-3px)}
-.letter-button[aria-pressed=true]{background:#204e60;color:#f8ead1;border-color:#204e60}
-.board-note{font-size:11px;color:#7e6e57;line-height:1.7;margin-top:22px}
-.reference-chart{border-bottom:1px solid #bdab8c;padding:24px 0;font-size:13px;color:#75644c}
-.reference-chart summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none}
-.reference-chart img{max-width:800px;margin:30px auto}
-.reference-chart p{text-align:center}
+
+.alphabet{background:#e9d9b9;background-image:radial-gradient(ellipse at 50% 0%,rgb(255 248 232 / 0.48),transparent 68%)}
+.alphabet-count{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:1.28em;line-height:.95;color:#a43523;display:inline-block;padding-inline:3px 5px}
+.alphabet-intro-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.alphabet-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;background:rgb(255 249 237 / 0.74);border:1px solid rgb(189 171 140 / 0.75);font-size:12px;line-height:1.35;font-weight:500;color:#675845}
+
+/* สมุดบันทึกอักษรโบราณ (Open Antique Field Notebook) */
+.alphabet-notebook{position:relative;border-radius:22px;padding:8px;background:linear-gradient(145deg,#cbb58d,#b89f74);border:1px solid #9f875e;box-shadow:var(--shadow-md)}
+.notebook-bookmark{position:absolute;top:-11px;right:38px;z-index:4;padding:4px 12px 6px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#fbf3e2,#ead6ad);border:1px solid #b89f74;border-bottom:0;font-size:11px;font-weight:700;color:#8c2818;box-shadow:var(--shadow-sm)}
+.alphabet-lab{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);border-radius:16px;overflow:hidden;background:#f8efdc;border:1px solid rgb(140 116 80 / 0.35)}
+.notebook-spine{position:absolute;top:0;bottom:0;left:44.64%;width:28px;transform:translateX(-50%);z-index:5;pointer-events:none;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding-block:38px;background:linear-gradient(90deg,rgb(34 10 6 / 0.28) 0%,rgb(34 10 6 / 0.08) 44%,rgb(255 248 232 / 0.55) 50%,rgb(68 48 24 / 0.16) 62%,transparent 100%)}
+.notebook-spine span{width:22px;height:8px;border-radius:9999px;background:linear-gradient(180deg,#fff6e2 0%,#cfb68a 60%,#9b8054 100%);border:1px solid rgb(109 84 48 / 0.55);box-shadow:var(--shadow-sm)}
+
+/* หน้าซ้าย: แผ่นบันทึกอักษรและกระดาษโน้ตเส้นตาราง */
+.letter-detail{position:relative;background:linear-gradient(160deg,#ad3926 0%,#942b1a 100%);color:#f7ead2;padding:24px 28px 24px 26px;display:flex;flex-direction:column;gap:16px;min-height:580px}
+.detail-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.folio-tag{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:rgb(253 241 218 / 0.88)}
+
+/* สวิตช์เปิด/ปิดเสียงแบบมีลูกเล่น */
+.sound-switch{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 12px;min-height:36px;border-radius:9999px;border:1px solid rgb(255 245 229 / 0.28);background:rgb(42 10 6 / 0.28);color:#fdf1da;font-size:12px;font-weight:500;transition:background-color .2s ease,border-color .2s ease,transform .15s ease}
+.sound-switch:hover{background:rgb(42 10 6 / 0.42);border-color:rgb(255 245 229 / 0.5)}
+.sound-switch:active{transform:scale(.97)}
+.sound-switch:focus-visible{outline:3px solid #f7ead2;outline-offset:3px}
+.sound-switch-track{position:relative;width:40px;height:22px;border-radius:9999px;background:rgb(255 245 229 / 0.2);border:1px solid rgb(255 245 229 / 0.24);transition:background-color .22s ease,border-color .22s ease;display:flex;align-items:center;padding:2px}
+.sound-switch[aria-checked="true"] .sound-switch-track{background:#e9c16b;border-color:#f7de9c}
+.sound-switch-thumb{width:16px;height:16px;border-radius:50%;background:#fff7e6;box-shadow:var(--shadow-sm);display:grid;place-items:center;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.sound-switch[aria-checked="true"] .sound-switch-thumb{transform:translateX(18px)}
+.sound-switch-bars{display:inline-flex;align-items:flex-end;gap:1.5px;height:8px}
+.sound-switch-bars i{display:block;width:2px;border-radius:9999px;background:#9c2f1d;animation:soundSwitchBar .85s ease-in-out infinite alternate}
+.sound-switch-bars i:nth-child(1){height:4px;animation-delay:0s}
+.sound-switch-bars i:nth-child(2){height:8px;animation-delay:.2s}
+.sound-switch-bars i:nth-child(3){height:5px;animation-delay:.35s}
+.sound-switch-off-dot{width:6px;height:2px;border-radius:9999px;background:#8c6a5e}
+.sound-switch-state{min-width:22px;font-size:11px;font-weight:600;text-align:center;color:#f6dcb2}
+.sound-switch[aria-checked="false"] .sound-switch-state{color:rgb(253 241 218 / 0.7)}
+
+.glyph-stage{position:relative;display:grid;place-items:center;min-height:152px;margin-block:2px}
+.glyph-seal{position:absolute;width:148px;height:148px;border-radius:50%;border:1px dashed rgb(255 243 220 / 0.3);background:radial-gradient(circle,rgb(255 236 196 / 0.14) 0%,transparent 70%);pointer-events:none}
+.glyph-seal::before{content:'';position:absolute;inset:9px;border-radius:50%;border:1px solid rgb(255 243 220 / 0.16)}
+#active-glyph{position:relative;z-index:1;font-size:120px;line-height:1.1;color:#fff6e4;animation:glyphPop .28s cubic-bezier(.22,1,.36,1) both}
+
+/* การ์ดโน้ตบุ๊กเส้นตารางในส่วนคำอธิบาย */
+.letter-notebook-card{position:relative;border-radius:16px;padding:18px 20px 18px 34px;background-color:#fbf4e5;background-image:linear-gradient(to bottom,transparent 25px,rgb(164 53 35 / 0.085) 26px),linear-gradient(to right,rgb(164 53 35 / 0.045) 1px,transparent 1px);background-size:26px 26px;color:#292b28;border:1px solid rgb(232 214 181 / 0.9);box-shadow:var(--shadow-md)}
+.letter-notebook-card::before{content:'';position:absolute;top:12px;bottom:12px;left:20px;width:4px;border-left:1px solid rgb(164 53 35 / 0.26);border-right:1px solid rgb(164 53 35 / 0.12);pointer-events:none}
+.notebook-clip{position:absolute;top:-7px;left:28px;width:30px;height:12px;border-radius:9999px;background:linear-gradient(180deg,#f3dcab,#c9a667);border:1px solid #9c7b42;box-shadow:var(--shadow-sm)}
+.notebook-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.notebook-card-title h3{font-size:25px;font-weight:700;line-height:1.25;color:#292b28}
+.sound-replay-cta{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:3px 12px 3px 5px;border-radius:9999px;background:#fff9ec;border:1px solid #d5ba8a;color:#8c2818;font-size:12.5px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.sound-replay-cta:hover{background:#fffdf7;transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.sound-replay-cta:active{transform:translateY(0)}
+.sound-replay-cta:focus-visible{outline:3px solid #bf861e;outline-offset:3px}
+.replay-orb{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#a43523;color:#fff6e4}
+.replay-wave{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+.replay-wave i{display:block;width:2px;border-radius:9999px;background:#fff6e4;animation:soundSwitchBar .55s ease-in-out infinite alternate}
+.replay-wave i:nth-child(1){height:5px}
+.replay-wave i:nth-child(2){height:10px;animation-delay:.15s}
+.replay-wave i:nth-child(3){height:7px;animation-delay:.3s}
+.letter-sound-row{margin-top:6px}
+.letter-sound-text{font-size:13.5px;font-weight:500;color:#204e60}
+.letter-meaning-note{margin-top:12px;padding-top:11px;border-top:1px dashed rgb(164 53 35 / 0.22)}
+.note-kicker{display:block;font-size:12px;font-weight:700;color:#8c2818;margin-bottom:4px}
+.letter-meaning-note p{font-size:13.5px;line-height:26px;color:#473c30}
+
+.detail-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px}
+.notebook-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:9999px;background:#fbf3e2;color:#8c2818;border:1px solid #fffaf0;font-size:13px;line-height:1.35;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.notebook-cta-btn:hover{background:#fffaf0;transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.notebook-cta-btn:active{transform:translateY(0)}
+.notebook-cta-btn:focus-visible{outline:3px solid #f7de9c;outline-offset:3px}
+.controls-progress{font-size:11.5px;font-weight:500;color:rgb(253 241 218 / 0.88);font-variant-numeric:tabular-nums;text-align:center}
+
+/* หน้าขวา: หน้ากระดาษสารบัญ 22 พยัญชนะ */
+.letter-board{padding:26px 28px 24px 32px;background-color:#f8efdc;background-image:linear-gradient(to bottom,rgb(148 124 88 / 0.085) 1px,transparent 1px),linear-gradient(to right,rgb(148 124 88 / 0.085) 1px,transparent 1px);background-size:24px 24px;display:flex;flex-direction:column}
+.board-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.board-title{font-size:12px;font-weight:600;color:#685944}
+.board-rtl-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;background:rgb(164 53 35 / 0.08);border:1px solid rgb(164 53 35 / 0.2);font-size:11px;line-height:1.35;font-weight:600;color:#8c2818}
+.letter-grid{display:grid;grid-template-columns:repeat(6,1fr);direction:rtl;gap:9px}
+.letter-button{position:relative;border:1px solid #d7c5a3;border-radius:14px;background:rgb(255 251 242 / 0.8);color:#4c4336;aspect-ratio:.9;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:var(--shadow-sm);transition:background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.letter-index{position:absolute;top:5px;left:7px;direction:ltr;font-size:9px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.52}
+.letter-button .glyph{font-size:32px;line-height:1;margin-top:6px}
+.letter-button small{font-size:11px;line-height:1.3;font-weight:500;direction:ltr;opacity:.9;white-space:nowrap}
+.letter-button:hover{background:#fff9ec;border-color:#b79b6f;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.letter-button:active{transform:scale(.97)}
+.letter-button[aria-pressed="true"]{background:#204e60;color:#fbf3e2;border-color:#163a48;box-shadow:var(--shadow-md)}
+.letter-button[aria-pressed="true"] .letter-index{opacity:.8;color:#f2d48f}
+.board-note{font-size:11.5px;color:#75654f;line-height:1.7;margin-top:auto;padding-top:16px;border-top:1px dashed rgb(156 135 100 / 0.4)}
+
+/* ปุ่มตรงกลางสำหรับดูตารางอ้างอิง */
+.reference-chart-wrap{margin-top:32px;display:flex;flex-direction:column;align-items:center}
+.chart-toggle-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:6px 8px 6px 12px;border-radius:9999px;background:#fbf3e2;color:#8c2818;border:1px solid #cbb48b;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.chart-toggle-btn:hover{background:#fffaf0;transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.chart-toggle-btn:active{transform:translateY(0)}
+.chart-toggle-glyph{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgb(164 53 35 / 0.1);color:#a43523;font-size:17px;line-height:1}
+.chart-toggle-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#a43523;color:#fff6e4;transition:transform .28s ease}
+.chart-toggle-btn[aria-expanded="true"] .chart-toggle-arrow{transform:rotate(180deg)}
+.reference-chart-panel{width:100%;max-width:860px;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1),opacity .26s ease,margin-top .36s ease}
+.reference-chart-panel.is-open{grid-template-rows:1fr;opacity:1;margin-top:22px}
+.reference-chart-inner{overflow:hidden;min-height:0}
+.reference-chart-card{background:#fbf4e5;border:1px solid #cbb48b;border-radius:18px;padding:clamp(14px,2.5vw,24px);box-shadow:var(--shadow-md)}
+.reference-chart-card img{width:100%;max-width:800px;margin-inline:auto;border-radius:12px}
+.reference-chart-card figcaption{text-align:center;font-size:12.5px;color:#6e5e48;margin-top:12px}
+@keyframes soundSwitchBar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes glyphPop{from{opacity:.4;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 .legacy{background:#a43523;color:#f2e8d5;text-align:center}
 .legacy .eyebrow{color:#e7caa7}
 .legacy h2{font-weight:500;font-size:46px;line-height:1.5;letter-spacing:-1px}
@@ -292,19 +365,24 @@ main{overflow:clip;width:100%;max-width:100%}
 .hero{min-height:0}
 .hero-intro p{font-size:14px}
 .section-heading h2{font-size:34px}
-.letter-board{padding:25px 18px}
+.letter-board{padding:24px 20px 22px 24px}
 .letter-grid{grid-template-columns:repeat(4,1fr)}
-.letter-button{aspect-ratio:1.1}
+.letter-button{aspect-ratio:1}
 .title-section-heading{font-size:clamp(30px,4.2vw,42px)}
-.alphabet-heading h2{font-size:40px}
-.alphabet-lab{grid-template-columns:1fr 1.1fr}
-.alphabet-heading>p{font-size:12px}
+.alphabet-lab{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.notebook-spine{left:47.62%}
 }
 @media(max-width:860px){
 .civil-tablist{justify-content:flex-start;border-radius:20px;padding:6px;scroll-padding-inline:12px}
 .civil-panel-inner{grid-template-columns:1fr;gap:20px}
 .title-section{margin-bottom:32px}
 .title-section--compact{margin-bottom:8px}
+.alphabet-lab{display:flex;flex-direction:column}
+.notebook-spine{position:relative;top:auto;bottom:auto;left:auto;transform:none;width:100%;height:20px;flex-direction:row;justify-content:space-evenly;padding-block:0;padding-inline:32px;background:linear-gradient(180deg,rgb(34 10 6 / 0.24) 0%,rgb(255 248 232 / 0.5) 50%,rgb(68 48 24 / 0.14) 100%)}
+.notebook-spine span{width:8px;height:18px}
+.letter-detail{min-height:auto;box-shadow:inset 0 -10px 20px -12px rgb(28 8 4 / 0.35)}
+.letter-board{box-shadow:inset 0 12px 20px -14px rgb(68 48 24 / 0.15)}
+.letter-grid{grid-template-columns:repeat(6,1fr)}
 }
 @media(max-width:700px){html{scroll-padding-top:84px}
 .navigation{inset-block-start:10px;width:calc(100dvw - 20px);min-height:54px;padding:6px 8px 6px 14px}
@@ -357,29 +435,38 @@ main{overflow:clip;width:100%;max-width:100%}
 .compass-label{font-size:12px}
 .map-note{font-size:11px;margin-top:8px}
 .voyage-reveal{width:94%;font-size:16px;line-height:1.65;gap:2px}
+.desktop-br{display:none}
 .title-section{margin-bottom:28px}
 .title-section--compact{margin-bottom:6px}
 .title-section-heading{font-size:32px}
 .title-section--compact .title-section-heading{font-size:27px}
 .title-section-desc p{font-size:13.5px}
 .title-section--compact .title-section-desc p{font-size:12.5px}
-.alphabet-heading{display:block;margin-bottom:35px}
-.alphabet-heading h2{font-size:37px}
-.alphabet-heading h2 em{font-size:60px}
-.alphabet-heading>p{font-size:13px;margin-top:25px}
-.alphabet-lab{display:flex;flex-direction:column}
-.letter-detail{min-height:460px;padding:22px}
-.letter-detail>#active-glyph{font-size:125px}
-.letter-description h3{font-size:27px}
-.letter-description p{font-size:13px}
-.detail-controls{padding-top:22px}
-.letter-board{padding:25px 18px}
-.letter-grid{grid-template-columns:repeat(6,1fr);gap:5px}
-.letter-button{aspect-ratio:.7;gap:8px}
+.alphabet-notebook{padding:7px;border-radius:22px}
+.notebook-bookmark{right:20px;font-size:9px;padding:4px 11px 6px}
+.alphabet-lab{border-radius:16px}
+.letter-detail{padding:18px 16px 20px}
+.glyph-stage{min-height:132px}
+.glyph-seal{width:128px;height:128px}
+#active-glyph{font-size:98px}
+.letter-notebook-card{padding:16px 14px 16px 26px}
+.letter-notebook-card::before{left:14px}
+.notebook-clip{left:18px}
+.notebook-card-title h3{font-size:21px}
+.letter-meaning-note p{font-size:13px}
+.detail-controls{gap:8px}
+.notebook-cta-btn{padding:8px 14px;font-size:12.5px}
+.controls-progress{font-size:10.5px}
+.letter-board{padding:20px 14px 18px}
+.letter-grid{grid-template-columns:repeat(4,1fr);gap:7px}
+.letter-button{aspect-ratio:.92;border-radius:12px}
 .letter-button .glyph{font-size:27px}
-.letter-button small{font-size:7px}
-.board-heading{font-size:8px}
-.board-note{font-size:10px}
+.letter-button small{font-size:10px}
+.board-heading{gap:8px;margin-bottom:14px}
+.board-title{font-size:9.5px}
+.board-rtl-pill{font-size:10px;padding:3px 9px}
+.board-note{font-size:10.5px}
+.chart-toggle-btn{width:100%;max-width:340px;font-size:13px;padding:7px 8px 7px 12px}
 .legacy h2{font-size:29px;line-height:1.65}
 .legacy h2 .glyph{font-size:30px;padding:0 7px}
 .legacy h2 em{font-size:43px}
@@ -410,15 +497,6 @@ main{overflow:clip;width:100%;max-width:100%}
 .voyage-reveal span{opacity:1}
 .ship{display:none}
 }
-
-/* เสียงตัวอักษร (useLetterSound) */
-.detail-top-right{display:flex;align-items:center;gap:12px}
-.sound-toggle,.sound-replay{border:1px solid #f7ead266;background:transparent;color:#f7ead2;border-radius:999px;cursor:pointer;font:inherit}
-.sound-toggle{padding:4px 10px;font-size:10px;letter-spacing:1px}
-.sound-toggle[aria-pressed="false"]{opacity:.65}
-.sound-replay{padding:3px 10px;font-size:12px;margin-left:6px;vertical-align:middle}
-.sound-toggle:hover,.sound-replay:hover{background:#f7ead2;color:#a43523}
-.sound-toggle:focus-visible,.sound-replay:focus-visible{outline:2px solid #f7ead2;outline-offset:2px}
 
 /* เพลงประกอบ (MusicPlayer — Web Audio synth pill) */
 .music-player{position:fixed;right:16px;bottom:16px;z-index:80}
