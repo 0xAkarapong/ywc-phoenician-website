@@ -7,7 +7,7 @@ import { PHOENICIAN_LETTERS } from "../../../data/phoenician-letters";
 
 /**
  * Hero 3D: ทะเลยามเย็น (shader) + เรือฟินิเชียน + ตัวอักษร 22 ตัวลอยวนรอบเรือ
- * - กดตัวอักษร = ส่ง event "pho:select-letter" ให้ AlphabetExplorer แล้วเลื่อนลงไปดู
+ * - กดตัวอักษร = อ่านชื่อทันที (public/audio/letters) + ส่ง event "pho:hero-letter" ให้ Hero3D ขึ้นชื่อ
  * - เมาส์/นิ้วขยับ = มุมกล้องเอียงตาม · เลื่อนหน้าลง = กล้องลอยขึ้น
  * - หยุดวาดเมื่อ hero พ้นจอ (prop active) · ผู้ใช้ตั้งลดการเคลื่อนไหว = วาดภาพนิ่ง
  */
@@ -221,16 +221,26 @@ function Glyphs({ family, reduced }: { family: string; reduced: boolean }) {
       const a = (i / n) * Math.PI * 2;
       const r = 4.2 + 0.6 * Math.sin(i * 1.7);
       s.position.set(Math.cos(a) * r, 1.3 + 0.9 * Math.sin(i * 2.3) + 0.25 * Math.sin(t * 0.9 + i), Math.sin(a) * r - 1.5);
-      const target = hover === i ? 1.25 : 0.72;
+      // เด้งตอนกด: ขยายแล้วหดกลับใน ~0.6 วินาที
+      const since = (performance.now() - (bump.current[i] ?? -1e9)) / 600;
+      const pop = since < 1 ? Math.sin(since * Math.PI) * 0.9 : 0;
+      const target = (hover === i ? 1.25 : 0.72) + pop;
       const k = s.scale.x + (target - s.scale.x) * 0.15;
       s.scale.set(k, k, 1);
     });
   });
 
+  // กดตัวอักษร = เล่นเสียงชื่อทันที (ไฟล์ Paxa ที่อัดไว้) + เด้ง + บอก Hero3D ให้ขึ้นชื่อ · ไม่เลื่อนหน้า
+  const voice = useRef<HTMLAudioElement | null>(null);
+  const bump = useRef<number[]>([]);
   const pick = (i: number) => (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
-    window.dispatchEvent(new CustomEvent("pho:select-letter", { detail: { index: i } }));
-    document.getElementById("alphabet")?.scrollIntoView({ behavior: "smooth" });
+    voice.current?.pause();
+    const a = new Audio(`/audio/letters/${String(i + 1).padStart(2, "0")}.mp3`);
+    voice.current = a;
+    a.play().catch(() => {});
+    bump.current[i] = performance.now();
+    window.dispatchEvent(new CustomEvent("pho:hero-letter", { detail: { index: i } }));
   };
 
   return (
