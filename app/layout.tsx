@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Thai, Outfit } from "next/font/google";
 import localFont from "next/font/local";
+import {
+  getSiteUrl,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+} from "./lib/site-metadata";
 import "./globals.css";
 import "./phoenician.css";
 import "./members.css";
@@ -28,9 +35,42 @@ const phoenicianGlyph = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Phoenician | อักษรที่ออกเดินทาง",
-  description:
-    "ออกเดินทางสู่โลกของชาวฟินิเชียน สำรวจอารยธรรมนักเดินเรือและพยัญชนะ 22 ตัวที่ส่งต่อมรดกให้โลก",
+  metadataBase: getSiteUrl(),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: SITE_KEYWORDS,
+  authors: [{ name: "House of Phoenician · YWC21" }],
+  creator: "House of Phoenician · YWC21",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "th_TH",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
