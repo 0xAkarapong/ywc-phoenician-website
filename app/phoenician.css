@@ -1,4 +1,5 @@
 /* Phoenician landing page (ported from the static public/phoenician page). */
+:root{--shadow-sm:0 1px 2px rgb(41 43 40 / 0.08),0 1px 3px rgb(41 43 40 / 0.06);--shadow-md:0 4px 10px -2px rgb(41 43 40 / 0.12),0 2px 4px -2px rgb(41 43 40 / 0.08)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:#f2e8d5;color:#292b28;font-family:var(--font-outfit),var(--font-noto-thai),sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -21,11 +22,11 @@ main{overflow:clip;width:100%;max-width:100%}
 .nav-action{font-size:14px;border-bottom:1px solid #a73421;padding:11px 0;color:#963824;display:flex;gap:26px}
 .nav-action .glyph{font-size:22px}
 .hero{padding:30px 4.5% 0;position:relative;min-height:800px}
-.hero-topline,.hero-foot{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px}
-.hero-topline span:last-child{letter-spacing:0;font-size:12px}
+.hero-topline,.hero-foot{display:flex;justify-content:space-between;font-size:10px}
+.hero-topline span:last-child{font-size:12px}
 .hero-heading{position:relative;z-index:2;margin-top:48px}
-.hero-title{max-width:1152px;font-size:clamp(60px,7.65vw,122px);line-height:.99;letter-spacing:-6px;font-weight:500;color:#a43523}
-.hero-heading h1>span{font-family:Georgia,serif;font-style:italic;letter-spacing:-5px;font-weight:400}
+.hero-title{max-width:1152px;font-size:clamp(60px,7.65vw,122px);line-height:.99;font-weight:500;color:#a43523}
+.hero-heading h1>span{font-family:Georgia,serif;font-style:italic;font-weight:400}
 .hero-thai{position:absolute;right:0;top:8px;font-size:15px;line-height:1.8;color:#8f3d2b;border-left:1px solid #bfae92;padding-left:22px}
 .hero-bottom{display:grid;grid-template-columns:1fr 1.5fr;min-height:380px;position:relative}
 .hero-intro{padding-top:47px;position:relative;z-index:3}
@@ -44,21 +45,21 @@ main{overflow:clip;width:100%;max-width:100%}
 .artifact-disc:hover img{transform:rotate(3deg) scale(1.04)}
 .harbor-fragment{position:absolute;left:0;bottom:19px;width:225px;transform:rotate(-8deg);background:#efe2c6;padding:7px;box-shadow:0 10px 20px #51402914}
 .harbor-fragment img{aspect-ratio:1.4;object-fit:cover;filter:sepia(.7) contrast(.9)}
-.harbor-fragment figcaption{font-size:7px;letter-spacing:1.4px;padding:8px 0 2px}
-.art-caption{position:absolute;right:0;bottom:7px;font-size:10px;writing-mode:vertical-rl;letter-spacing:1px}
+.harbor-fragment figcaption{font-size:7px;padding:8px 0 2px}
+.art-caption{position:absolute;right:0;bottom:7px;font-size:10px;writing-mode:vertical-rl}
 .art-letter{position:absolute;left:14%;top:4px;font-size:110px;color:#ac7f33;transform:rotate(-20deg)}
 .orbit{position:absolute;border:1px solid #b5945c55;border-radius:50%;width:510px;height:340px;right:20px;top:10px;transform:rotate(15deg)}
 .orbit-two{width:570px;height:250px;top:60px;transform:rotate(-18deg)}
 .hero-foot{border-top:1px solid #b9ac9480;padding:22px 0;margin-top:23px;align-items:center}
-.hero-foot span:nth-child(2){font-size:12px;letter-spacing:0}
+.hero-foot span:nth-child(2){font-size:12px}
 .compass{font-size:27px;color:#a43523}
-.marquee{overflow:hidden;background:#a43523;color:#f2e8d5;padding:20px 0;transform:rotate(-1.5deg);width:102%;margin-left:-1%;font-size:25px;letter-spacing:3px}
+.marquee{overflow:hidden;background:#a43523;color:#f2e8d5;padding:20px 0;transform:rotate(-1.5deg);width:102%;margin-left:-1%;font-size:25px}
 .marquee div{width:max-content;white-space:nowrap;animation:marquee 45s linear infinite}
 .section-pad{padding:140px 7%}
-.eyebrow{font-size:11px;letter-spacing:3px;margin-bottom:24px}
+.eyebrow{font-size:11px;margin-bottom:24px}
 .section-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:20px;margin-bottom:50px}
 .section-heading .eyebrow{grid-column:1/-1;margin-bottom:0;color:#a43523}
-.section-heading h2{font-size:40px;font-weight:500;line-height:1.55;letter-spacing:-1.5px}
+.section-heading h2{font-size:40px;font-weight:500;line-height:1.55}
 .section-heading>p:last-child{justify-self:end;color:#726655;font-size:14px}
 .civil-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:50px;align-items:center}
 .city-image{grid-column:span 2}
@@ -81,6 +82,33 @@ main{overflow:clip;width:100%;max-width:100%}
 .is-open .plus{transform:rotate(45deg)}
 .panel-copy p{font-size:14px;color:#726655;padding:20px 0}
 .panel-copy>span{font-size:10px;letter-spacing:2px;color:#a43523}
+/* Reusable centered TitleSection component */
+.title-section{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:720px;margin:0 auto 40px;position:relative;z-index:2}
+.title-section--compact{margin-bottom:0}
+.title-section-eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 11px;border-radius:9999px;font-weight:600;font-size:11px;line-height:1.3;margin-bottom:12px}
+.title-section--compact .title-section-eyebrow{margin-bottom:8px;padding:3px 10px}
+.title-section--eyebrow-plain .title-section-eyebrow{padding:0;border-radius:0;background:none!important;border:0!important;opacity:.92}
+.title-section-heading{font-weight:600;font-size:clamp(34px,4.2vw,52px);line-height:1.24;text-wrap:balance}
+.title-section--compact .title-section-heading{font-size:clamp(28px,3.4vw,46px);line-height:1.24}
+.title-section-desc{margin-top:15px;max-width:52ch}
+.title-section--compact .title-section-desc{margin-top:8px}
+.title-section-desc p{font-size:15px;line-height:1.8;text-wrap:pretty}
+.title-section--compact .title-section-desc p{font-size:13.5px;line-height:1.6}
+.title-section-extra{margin-top:14px}
+.title-section--light .title-section-eyebrow{background:rgb(164 53 35 / 0.1);border:1px solid rgb(164 53 35 / 0.22);color:#8c2818}
+.title-section--light.title-section--eyebrow-plain .title-section-eyebrow{font-size:13px}
+.title-section--light .title-section-heading{color:#292b28}
+.title-section--light .title-section-desc{color:#5f5241}
+.title-section--light .title-section-desc strong{color:#8c2818;font-weight:600}
+.title-section--ocean .title-section-eyebrow{background:rgb(236 194 102 / 0.14);border:1px solid rgb(236 194 102 / 0.34);color:#f4d284}
+.title-section--ocean .title-section-heading{color:#f6ead2}
+.title-section--ocean .title-section-desc{color:rgb(241 228 202 / 0.78)}
+.title-section--terracotta .title-section-eyebrow{background:rgb(255 245 229 / 0.12);border:1px solid rgb(255 245 229 / 0.28);color:#f6dcb2}
+.title-section--terracotta .title-section-heading{color:#f7ead2}
+.title-section--terracotta .title-section-desc{color:rgb(247 234 210 / 0.84)}
+.title-section--dark .title-section-eyebrow{background:rgb(224 169 90 / 0.14);border:1px solid rgb(224 169 90 / 0.34);color:#e8b86b}
+.title-section--dark .title-section-heading{color:#f2e8d5}
+.title-section--dark .title-section-desc{color:#cbbfa9}
 .voyage{height:190vh;background:#204e60;color:#f1e4ca;position:relative}
 .voyage-sticky{position:sticky;top:0;height:100vh;min-height:680px;padding:65px 7% 35px;overflow:hidden;background:radial-gradient(ellipse at 70% 50%,#2c6574,transparent 65%)}
 .voyage-copy{position:relative;z-index:2}
@@ -160,8 +188,8 @@ footer>span,footer>a:last-child{font-size:11px;color:#786a55}
 .hero-intro{padding-top:70px}
 }
 @media(max-width:1050px){.hero-thai{display:none}
-.hero-title{font-size:9vw;letter-spacing:-4px}
-.hero-heading h1>span{letter-spacing:-4px}
+.hero-title{font-size:9vw}
+.hero-heading h1>span{}
 .hero-art{width:57%;top:20px;transform:scale(.88);transform-origin:top right}
 .hero-bottom{min-height:420px}
 .hero{min-height:0}
@@ -173,10 +201,15 @@ footer>span,footer>a:last-child{font-size:11px;color:#786a55}
 .letter-board{padding:25px 18px}
 .letter-grid{grid-template-columns:repeat(4,1fr)}
 .letter-button{aspect-ratio:1.1}
+.title-section-heading{font-size:clamp(30px,4.2vw,42px)}
 .alphabet-heading h2{font-size:40px}
 .alphabet-lab{grid-template-columns:1fr 1.1fr}
 .alphabet-heading>p{font-size:12px}
 .culture-panel button{font-size:16px}
+}
+@media(max-width:860px){
+.title-section{margin-bottom:32px}
+.title-section--compact{margin-bottom:8px}
 }
 @media(max-width:700px){html{scroll-padding-top:20px}
 .navigation{height:78px;padding:0 6%}
@@ -187,11 +220,11 @@ footer>span,footer>a:last-child{font-size:11px;color:#786a55}
 .navigation nav a:last-child{display:none}
 .nav-action{display:none}
 .hero{padding:25px 6% 0}
-.hero-topline{font-size:8px;letter-spacing:1px}
+.hero-topline{font-size:8px}
 .hero-topline span:last-child{display:none}
 .hero-heading{margin-top:34px}
-.hero-title{font-size:11.1vw;line-height:1.1;letter-spacing:-2.5px}
-.hero-heading h1>span{letter-spacing:-2px}
+.hero-title{font-size:11.1vw;line-height:1.1}
+.hero-heading h1>span{}
 .hero-bottom{display:flex;flex-direction:column;min-height:0}
 .hero-art{position:relative;order:0;top:auto;right:auto;width:100%;height:305px;transform:none;margin-top:20px}
 .artifact-disc{width:280px;height:245px;right:10px;top:0}
@@ -205,13 +238,13 @@ footer>span,footer>a:last-child{font-size:11px;color:#786a55}
 .hero-intro p br{display:none}
 .button{font-size:12px;padding:15px 20px}
 .scroll-hint{margin-top:22px;font-size:10px}
-.hero-foot{margin-top:0;padding:17px 0;font-size:8px;letter-spacing:1px}
+.hero-foot{margin-top:0;padding:17px 0;font-size:8px}
 .hero-foot span:nth-child(2){font-size:9px;max-width:145px;text-align:right}
 .compass{display:none}
 .marquee{font-size:18px;padding:15px 0}
 .section-pad{padding:85px 6%}
 .section-heading{display:block;margin-bottom:35px}
-.eyebrow{font-size:9px;letter-spacing:2px}
+.eyebrow{font-size:9px}
 .section-heading h2{font-size:28px;line-height:1.55;margin:18px 0}
 .section-heading>p:last-child{font-size:12px}
 .civil-grid{display:block}
@@ -233,6 +266,12 @@ footer>span,footer>a:last-child{font-size:11px;color:#786a55}
 .map-place text{font-size:17px;letter-spacing:0}
 .map-note{bottom:28%;font-size:8px;left:6%}
 .voyage-reveal{bottom:8%;left:8%;width:84%;font-size:20px}
+.title-section{margin-bottom:28px}
+.title-section--compact{margin-bottom:6px}
+.title-section-heading{font-size:32px}
+.title-section--compact .title-section-heading{font-size:27px}
+.title-section-desc p{font-size:13.5px}
+.title-section--compact .title-section-desc p{font-size:12.5px}
 .alphabet-heading{display:block;margin-bottom:35px}
 .alphabet-heading h2{font-size:37px}
 .alphabet-heading h2 em{font-size:60px}

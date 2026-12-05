@@ -36,3 +36,12 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Design System & Icon Rules
+
+Follow [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) for all UI updates in `app/`:
+
+- **Icons (`react-icons/lu` only):** Use Lucide icons from `react-icons/lu` for all UI arrows, chevrons, controls, and badges. Do not use raw Unicode UI arrows/symbols (`→`, `←`, `↗`, `✕`, `+`, `▲`, `◆`, `✳`) or ad-hoc inline `<svg>` UI icons. Always pair icons cleanly with `align-items: center`, `gap`, and `aria-hidden="true"` when next to visible labels.
+- **No Text Tracking / Stretching:** Never add `letter-spacing`, `tracking-*`, `font-stretch`, or text-stretching CSS transforms, especially on Thai copy.
+- **Shadows (`sm` / `md` only) & Tight Pills:** Use only `var(--shadow-sm)` (buttons, active tabs, pills) and `var(--shadow-md)` (cards, panels, nav, dialogs) — never oversized `lg`/`xl` blur shadows. Keep pills, tablists, and story cards tightly fitted to their font size and avoid extra overlay badges on headings/photos.
+- **Crew & Paper-Cutout Section:** Keep the house crest/boat logo shadow-free, avoid extra shirt/seat badges on member cards, and keep `prefers-reduced-motion` and `forced-colors` fallbacks intact.
