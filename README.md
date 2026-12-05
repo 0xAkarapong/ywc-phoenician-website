@@ -1,3 +1,17 @@
+# Phoenician website
+
+## Phoenician landing page
+
+The whole site is the Phoenician landing page, built as Next.js (App Router) TSX components.
+
+- Run `bun dev` and open `http://localhost:3000`.
+- Page: `app/page.tsx`. Sections: `app/components/landing/` (header, hero, civilization, voyage, alphabet explorer, legacy, house members, sources, footer).
+- Styles: `app/phoenician.css` (landing page) and `app/members.css` (house members paper cards).
+- Data: `app/data/phoenician-letters.ts` (22 letters) and `app/data/pho-members.ts` (house members).
+- Images: `public/phoenician/assets`, `public/resumo`, `public/universities`. Phoenician font: `app/fonts` (Noto Sans Phoenician, OFL).
+- Includes scroll animations, a 22-letter explorer, a members section with track filters and a ResuMo lightbox, responsive layouts, and reduced-motion support.
+- Historical sources are linked at the end of the page. Images were supplied for this project; their public redistribution rights have not been verified.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
