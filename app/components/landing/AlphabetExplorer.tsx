@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PHOENICIAN_LETTERS } from "../../data/phoenician-letters";
 import { useLetterSound } from "./useLetterSound";
 
@@ -17,6 +17,16 @@ export function AlphabetExplorer() {
     setSelected(i);
     sound.play(PHOENICIAN_LETTERS[i]);
   };
+
+  // กดตัวอักษรในฉาก 3D ของ hero → เลือกตัวนั้นที่นี่
+  useEffect(() => {
+    const on = (e: Event) => {
+      const i = (e as CustomEvent<{ index: number }>).detail?.index;
+      if (typeof i === "number") select(i);
+    };
+    window.addEventListener("pho:select-letter", on);
+    return () => window.removeEventListener("pho:select-letter", on);
+  });
 
   return (
     <section className="alphabet section-pad" id="alphabet">

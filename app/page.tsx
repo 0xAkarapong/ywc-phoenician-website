@@ -1,6 +1,7 @@
 import { AlphabetExplorer } from "./components/landing/AlphabetExplorer";
 import { Civilization } from "./components/landing/Civilization";
-import { Hero } from "./components/landing/Hero";
+import { Hero3D } from "./components/landing/hero3d/Hero3D";
+import { FunFacts } from "./components/landing/FunFacts";
 import { Legacy } from "./components/landing/Legacy";
 import { MembersSection } from "./components/landing/MembersSection";
 import { NameStone } from "./components/landing/NameStone";
@@ -18,12 +19,13 @@ export default function Home() {
       </a>
       <SiteHeader />
       <main>
-        <Hero />
+        <Hero3D />
         <Civilization />
         <Voyage />
         <AlphabetExplorer />
         <Legacy />
         <ThaiLineage />
+        <FunFacts />
         <NameStone />
         <MembersSection />
         <Sources />
