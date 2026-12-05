@@ -35,7 +35,7 @@ function SunsetSky({ sun }: { sun: THREE.Vector3 }) {
 /** ทะเล: Water ของ three.js สะท้อนท้องฟ้า/เรือจริง + ระลอกคลื่นจาก normal map */
 function Ocean({ sun, reduced }: { sun: THREE.Vector3; reduced: boolean }) {
   const water = useMemo(() => {
-    const normals = new THREE.TextureLoader().load("/textures/waternormals.jpg", (t) => {
+    const normals = new THREE.TextureLoader().load("/textures/waternormals-512.webp", (t) => {
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
     });
     const w = new Water(new THREE.PlaneGeometry(600, 600), {

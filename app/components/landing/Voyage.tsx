@@ -3,16 +3,14 @@
 import { useEffect, useRef } from "react";
 import { TitleSection } from "./TitleSection";
 
-const REVEAL_LINES = [
-  "เมื่อผู้คนต้องสื่อสารข้ามเมือง",
-  "การเขียนที่ใช้สัญลักษณ์เพียงไม่กี่ตัว",
-  "จึงเดินทางไปกับพวกเขา",
-] as const;
-
-// Split each story line into short chunks for smooth scroll reveal without breaking line layout.
-const REVEAL_LINE_SEGMENTS = REVEAL_LINES.map(
-  (line) => line.match(/.{1,6}/gu) ?? [line],
-);
+// Split each story line at Thai word boundaries by hand: cutting every N
+// characters leaves Thai vowel and tone marks at the start of a chunk with
+// no consonant, which iOS Safari drops.
+const REVEAL_LINE_SEGMENTS: readonly (readonly string[])[] = [
+  ["เมื่อผู้คน", "ต้องสื่อสาร", "ข้ามเมือง"],
+  ["การเขียน", "ที่ใช้", "สัญลักษณ์", "เพียงไม่กี่ตัว"],
+  ["จึงเดินทาง", "ไปกับ", "พวกเขา"],
+];
 
 // ขอบกระดาษฉีกขาดรอบนอกของแผนที่จริง (มีขอบกระดาษเปล่า physical ล้อมรอบกรอบแผนที่)
 const TORN_PAPER_D =
