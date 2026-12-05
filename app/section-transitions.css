@@ -1,0 +1,131 @@
+/* Section transitions
+   Themed edges replace hard horizontal colour cuts between sections.
+   Each edge is a pseudo-element that sticks out of its section into the
+   neighbour's padding, painted in the section colour and shaped with an
+   SVG mask, so the neighbour's own background shows between the "teeth".
+   - Voyage      : sea waves     (civilization -> voyage -> alphabet)
+   - Legacy      : torn paper    (alphabet -> legacy -> lineage)
+   - Name stone  : rough stone   (facts -> name stone -> members)
+*/
+
+.voyage,
+.legacy,
+.name-stone {
+  position: relative;
+}
+
+.voyage::before,
+.voyage::after,
+.legacy::before,
+.legacy::after,
+.name-stone::before,
+.name-stone::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+/* Bottom edges are the same shape flipped, offset so they don't mirror the top. */
+.voyage::after,
+.legacy::after,
+.name-stone::after {
+  transform: scaleY(-1);
+}
+
+/* Sea waves */
+.voyage::before,
+.voyage::after {
+  height: 30px;
+  background: #1d4758;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16C20 4 60 4 80 16S140 28 160 16V32H0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16C20 4 60 4 80 16S140 28 160 16V32H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 220px 100%;
+  mask-size: 220px 100%;
+}
+.voyage::before {
+  top: -29px;
+}
+.voyage::after {
+  bottom: -29px;
+  background: #1b4354;
+  -webkit-mask-position: 90px 0;
+  mask-position: 90px 0;
+}
+
+/* Torn paper */
+.legacy::before,
+.legacy::after {
+  height: 18px;
+  background: #a43523;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 14L8 9L15 13L24 6L31 11L40 8L46 15L55 10L63 12L70 5L79 11L88 9L94 14L103 7L111 12L120 9L126 15L135 8L144 11L151 6L160 12L168 10L175 15L184 8L192 12L200 14V24H0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 14L8 9L15 13L24 6L31 11L40 8L46 15L55 10L63 12L70 5L79 11L88 9L94 14L103 7L111 12L120 9L126 15L135 8L144 11L151 6L160 12L168 10L175 15L184 8L192 12L200 14V24H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 200px 100%;
+  mask-size: 200px 100%;
+}
+.legacy::before {
+  top: -17px;
+}
+.legacy::after {
+  bottom: -17px;
+  -webkit-mask-position: 70px 0;
+  mask-position: 70px 0;
+}
+
+/* Rough stone */
+.name-stone::before,
+.name-stone::after {
+  height: 24px;
+  background: #292b28;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 18L18 12L34 16L52 6L70 11L84 9L102 17L120 13L138 4L156 10L172 8L190 15L208 11L224 14L240 18V30H0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 18L18 12L34 16L52 6L70 11L84 9L102 17L120 13L138 4L156 10L172 8L190 15L208 11L224 14L240 18V30H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 300px 100%;
+  mask-size: 300px 100%;
+}
+.name-stone::before {
+  top: -23px;
+}
+.name-stone::after {
+  bottom: -23px;
+  -webkit-mask-position: 130px 0;
+  mask-position: 130px 0;
+}
+
+/* Members -> Sources: fade the parchment tint in instead of a hairline cut. */
+.sources {
+  background: linear-gradient(180deg, #f2e8d5 0, #e9ddc6 min(140px, 45%));
+}
+
+/* Lineage -> Facts share one background: close the ~280px dead gap and
+   mark the break with a short dashed rule (echoes the lineage route line). */
+.thai-lineage {
+  padding-bottom: clamp(60px, 7vw, 96px);
+}
+.fun-facts {
+  padding-top: 0;
+}
+.fun-facts::before {
+  content: "";
+  display: block;
+  width: min(180px, 40%);
+  height: 2px;
+  margin: 0 auto clamp(48px, 6vw, 76px);
+  background: repeating-linear-gradient(90deg, rgb(164 53 35 / 0.4) 0 7px, transparent 7px 14px);
+}
+
+@media (forced-colors: active) {
+  .voyage::before,
+  .voyage::after,
+  .legacy::before,
+  .legacy::after,
+  .name-stone::before,
+  .name-stone::after {
+    display: none;
+  }
+  .fun-facts::before {
+    background: CanvasText;
+  }
+}

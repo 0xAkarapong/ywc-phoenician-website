@@ -13,6 +13,7 @@ import "./phoenician.css";
 import "./members.css";
 import "./noom-features.css";
 import "./landing-3d.css";
+import "./section-transitions.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",

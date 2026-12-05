@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { LuArrowRight, LuCompass, LuVolume2 } from "react-icons/lu";
+import { LuArrowRight, LuVolume2 } from "react-icons/lu";
 import { duckBackgroundMusic } from "../../lib/phoenician-synth";
 import { TitleSection } from "./TitleSection";
 
@@ -146,10 +146,10 @@ export function Legacy() {
         ต่อมาอักษรกรีกส่งอิทธิพลผ่านอีทรัสคันไปสู่อักษรละติน
         เส้นทางเล็ก ๆ นี้จึงยังปรากฏอยู่ในตัวอักษรที่เราเห็นทุกวัน
       </p>
-      <a className="button light" href="#alphabet">
-        <span>กลับไปค้นพบอีกหนึ่งตัวอักษร</span>
+      <a className="button light" href="#lineage">
+        <span>ไปต่อ: เส้นทางสู่อักษรไทย</span>
         <span className="button-orb" aria-hidden="true">
-          <LuCompass size={17} strokeWidth={2.2} />
+          <LuArrowRight size={17} strokeWidth={2.2} />
         </span>
       </a>
     </section>
