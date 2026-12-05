@@ -43,7 +43,7 @@ function soundHint(sound: string) {
 /**
  * เสียงตอนเลือกตัวอักษร — ไม่ใช้ไฟล์เสียง:
  * 1) เสียงสิ่วเคาะหิน (Web Audio) ดังทันที
- * 2) อ่านชื่อภาษาไทย + คำอธิบายเสียง: ไฟล์เสียง ElevenLabs (public/audio/letters/01-22.mp3, eleven_v3 เสียง George)
+ * 2) อ่านชื่อภาษาไทย + คำอธิบายเสียง: ไฟล์เสียง Paxa Labs (public/audio/letters/01-22.mp3, paxa-tts-flash-v2 เสียง khanomkrok)
  *    เล่นไม่ได้ = ใช้ speechSynthesis th-TH แทน · ไม่มีเสียงไทยในเครื่อง = อ่านชื่ออังกฤษ
  * ปิด/เปิดได้ (จำในเครื่อง) · เริ่มเล่นได้หลังผู้ใช้กดเท่านั้น (นโยบาย autoplay ของเบราว์เซอร์)
  */
