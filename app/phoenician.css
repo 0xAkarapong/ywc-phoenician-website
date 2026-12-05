@@ -159,22 +159,59 @@ main{overflow:clip;width:100%;max-width:100%}
 .title-section--dark .title-section-eyebrow{background:rgb(224 169 90 / 0.14);border:1px solid rgb(224 169 90 / 0.34);color:#e8b86b}
 .title-section--dark .title-section-heading{color:#f2e8d5}
 .title-section--dark .title-section-desc{color:#cbbfa9}
-.voyage{height:190vh;background:#204e60;color:#f1e4ca;position:relative}
-.voyage-sticky{position:sticky;top:0;height:100vh;min-height:680px;padding:65px 7% 35px;overflow:hidden;background:radial-gradient(ellipse at 70% 50%,#2c6574,transparent 65%)}
-.voyage-copy{position:relative;z-index:2}
-.voyage-copy h2{font-size:45px;font-weight:400;line-height:1.5}
-.voyage-copy h2 span{color:#e4b74b}
-.voyage-copy>p:last-child{font-size:12px;margin-top:18px;opacity:.6}
-.sea-map{position:absolute;width:88%;left:6%;top:20%;opacity:.8}
-.sea-map svg{overflow:visible}
-.coast{fill:#416d73;stroke:#afc2ad;stroke-width:1;opacity:.5}
-.route{fill:none;stroke:#ecc266;stroke-width:2;stroke-dasharray:1100;stroke-dashoffset:1100}
-.map-place{fill:#edcc80}
-.map-place text{font-size:13px;text-anchor:middle;font-family:var(--font-outfit),sans-serif;letter-spacing:2px}
-.ship{fill:#f5e5c2}
-.map-note{position:absolute;bottom:25%;left:7%;font-size:10px;opacity:.5}
-.voyage-reveal{position:absolute;bottom:7%;left:18%;width:64%;text-align:center;font-size:26px;line-height:1.7}
-.voyage-reveal span{opacity:.2}
+
+/* Voyage: แผนที่กระดาษโบราณขอบฉีกขาด จัดกึ่งกลางสมบูรณ์ */
+.voyage{height:195vh;background:#1d4758;color:#f1e4ca;position:relative}
+.voyage-sticky{position:sticky;top:0;min-height:100svh;height:100svh;padding:clamp(76px,9.5vh,104px) 5% clamp(24px,4vh,42px);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,26px);background:radial-gradient(ellipse at 50% 48%,#2b6475 0%,#1d4758 68%,#163847 100%)}
+.voyage-title-lead{font-weight:400;color:#f6ead2}
+.voyage-title-accent{display:inline-block;font-weight:700;background:linear-gradient(115deg,#fff5d6 0%,#f5cb66 46%,#e39638 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sea-map-stage{position:relative;width:min(940px,100%);margin-inline:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sea-map{position:relative;width:100%;margin-inline:auto}
+.sea-map svg{display:block;width:100%;height:auto;max-height:47svh;margin-inline:auto;overflow:visible}
+.map-neatline rect{fill:none}
+.neatline-outer{stroke:#6b4624;stroke-width:1.8;opacity:.82}
+.neatline-ticks{stroke:#7a512d;stroke-width:3.5;stroke-dasharray:18 18;opacity:.34}
+.neatline-inner{stroke:#7a512d;stroke-width:1;opacity:.75}
+.paper-folds line{stroke:rgb(112 76 42 / 0.14);stroke-width:1;stroke-dasharray:6 4}
+.chart-grid line{stroke:rgb(120 82 44 / 0.14);stroke-width:1;stroke-dasharray:4 6}
+.compass-ring{fill:rgb(245 231 202 / 0.72);stroke:rgb(122 81 45 / 0.45);stroke-width:1.1}
+.compass-ring-inner{fill:none;stroke:rgb(122 81 45 / 0.28);stroke-width:1;stroke-dasharray:2 3}
+.compass-star{fill:rgb(122 81 45 / 0.65)}
+.compass-north{fill:#a43523}
+.compass-label{fill:#5c3d22;font-size:10px;font-weight:600;text-anchor:middle}
+.coast-island{fill:#cfa972;stroke:#7e5632;stroke-width:1.15}
+.sea-water{fill:url(#parchmentSea);stroke:#7e5632;stroke-width:1.4;stroke-linejoin:round}
+.phoenicia-homeland{fill:none;stroke:#c95a2b;stroke-width:7;stroke-linecap:round;opacity:.55}
+.map-region-labels text{fill:rgb(74 46 22 / 0.45);font-size:11px;font-weight:600;text-anchor:middle;font-family:var(--font-outfit),sans-serif}
+.map-region-labels .sea-label{font-style:italic;font-weight:500;font-size:10.5px;fill:rgb(92 61 34 / 0.46)}
+.map-region-labels .phoenicia-label{font-size:8.5px;fill:#9e3c1f;opacity:.78}
+.route-branches path{fill:none;stroke:rgb(164 53 35 / 0.34);stroke-width:1.3;stroke-dasharray:4 4;stroke-linecap:round}
+.sea-waves{color:rgb(120 82 44 / 0.34)}
+.sea-waves--b{color:rgb(142 98 54 / 0.24)}
+.route-ghost{fill:none;stroke:rgb(115 76 40 / 0.34);stroke-width:1.7;stroke-dasharray:6 7;stroke-linecap:round}
+.route{fill:none;stroke:#a43523;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1100;stroke-dashoffset:1100}
+.route-arrow-bg{fill:#f4e5c4;stroke:rgb(122 81 45 / 0.45);stroke-width:1;transition:stroke .25s ease,fill .25s ease}
+.route-arrow-head{fill:#7a512d;transition:fill .25s ease}
+.route-arrow[data-active="true"] .route-arrow-bg{fill:#fff5de;stroke:#a43523}
+.route-arrow[data-active="true"] .route-arrow-head{fill:#a43523}
+.map-port .port-ring{fill:none;stroke:rgb(122 81 45 / 0.24);stroke-width:1;transition:stroke .3s ease,fill .3s ease}
+.map-port .port-pin-shadow{fill:rgb(59 37 20 / 0.22)}
+.map-port .port-pin-body{fill:#8c6844;stroke:#4a2f18;stroke-width:1;transition:fill .3s ease,transform .3s ease}
+.map-port .port-pin-core{fill:#fbf3e2}
+.map-port[data-active="true"] .port-ring{fill:rgb(164 53 35 / 0.14);stroke:rgb(164 53 35 / 0.6)}
+.map-port[data-active="true"] .port-pin-body{fill:#a43523}
+.port-en{fill:#3b2514;font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--font-outfit),sans-serif}
+.port-th{fill:#6a4629;font-size:11px;font-weight:500;text-anchor:middle;font-family:var(--font-noto-thai),sans-serif}
+.ship-wake{fill:none;stroke:rgb(112 76 42 / 0.55);stroke-width:1.6;stroke-linecap:round}
+.ship-hull{fill:#7a4e2a;stroke:#3b2412;stroke-width:.9}
+.ship-sail{fill:#fff8ea;stroke:#7a4e2a;stroke-width:.8}
+.ship-sail-stripe{fill:#a43523}
+.map-note{margin-top:8px;text-align:center;font-size:12px;color:rgb(241 228 202 / 0.72)}
+.voyage-reveal{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(680px,94%);margin-inline:auto;text-align:center;font-size:clamp(15.5px,1.8vw,21px);font-weight:500;line-height:1.72;color:#f6ead2}
+.voyage-reveal-line{margin:0}
+.voyage-reveal-line--accent span{color:#f5ce6e;font-weight:600}
+.voyage-reveal span{opacity:.22}
+@media(max-height:670px){.voyage-sticky{height:auto}}
 .alphabet{background:#e9d9b9}
 .alphabet-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:55px}
 .alphabet-heading .eyebrow{color:#a43523}
@@ -312,14 +349,14 @@ main{overflow:clip;width:100%;max-width:100%}
 .civil-story-body p{font-size:14px}
 .civil-step-btns{flex-direction:column;align-items:stretch}
 .civil-btn-primary,.civil-btn-secondary{justify-content:center}
-.voyage{height:160vh}
-.voyage-sticky{height:100svh;min-height:610px;padding:50px 6%}
-.voyage-copy h2{font-size:31px}
-.voyage-copy>p:last-child{font-size:10px}
-.sea-map{width:130%;left:-17%;top:36%}
-.map-place text{font-size:17px;letter-spacing:0}
-.map-note{bottom:28%;font-size:8px;left:6%}
-.voyage-reveal{bottom:8%;left:8%;width:84%;font-size:20px}
+.voyage{height:165vh}
+.voyage-sticky{min-height:100svh;height:auto;padding:74px 4% 28px;gap:14px}
+.sea-map svg{max-height:none}
+.port-en{font-size:15px}
+.port-th{font-size:13.5px}
+.compass-label{font-size:12px}
+.map-note{font-size:11px;margin-top:8px}
+.voyage-reveal{width:94%;font-size:16px;line-height:1.65;gap:2px}
 .title-section{margin-bottom:28px}
 .title-section--compact{margin-bottom:6px}
 .title-section-heading{font-size:32px}
@@ -367,7 +404,8 @@ main{overflow:clip;width:100%;max-width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*:before,*:after{animation:none!important;transition:none!important}
 .voyage{height:auto}
-.voyage-sticky{position:relative}
+.voyage-sticky{position:relative;height:auto;min-height:0;padding:90px 6% 70px;gap:28px}
+.sea-map svg{max-height:none}
 .route{stroke-dashoffset:0}
 .voyage-reveal span{opacity:1}
 .ship{display:none}
