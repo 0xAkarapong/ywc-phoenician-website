@@ -96,6 +96,7 @@ function Coast() {
 /** ละอองแสงสีทองลอยเหนือน้ำ */
 function Motes({ reduced }: { reduced: boolean }) {
   const pts = useRef<THREE.Points>(null);
+  const time = useRef(0);
   const geo = useMemo(() => {
     const n = 260;
     const a = new Float32Array(n * 3);
@@ -113,8 +114,10 @@ function Motes({ reduced }: { reduced: boolean }) {
     g.setAttribute("position", new THREE.BufferAttribute(a, 3));
     return g;
   }, []);
-  useFrame(({ clock }) => {
-    if (pts.current && !reduced) pts.current.rotation.y = Math.sin(clock.elapsedTime * 0.05) * 0.2;
+  useFrame((_, delta) => {
+    if (!pts.current || reduced) return;
+    time.current += Math.min(delta, 0.1);
+    pts.current.rotation.y = Math.sin(time.current * 0.05) * 0.2;
   });
   return (
     <points ref={pts} geometry={geo}>
@@ -130,10 +133,12 @@ function swell(t: number) {
 
 function Ship({ reduced }: { reduced: boolean }) {
   const ship = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
+  const time = useRef(0);
+  useFrame((_, delta) => {
     const g = ship.current;
     if (!g) return;
-    const s = swell(reduced ? 0 : clock.elapsedTime);
+    if (!reduced) time.current += Math.min(delta, 0.1);
+    const s = swell(reduced ? 0 : time.current);
     g.position.y = -0.38 + s.y;
     g.rotation.x = s.roll;
     g.rotation.z = s.pitch;
@@ -175,10 +180,12 @@ function Glyphs({ family, reduced }: { family: string; reduced: boolean }) {
   const textures = useMemo(() => PHOENICIAN_LETTERS.map((l) => glyphTexture(l.glyph, family)), [family]);
   useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
   const sprites = useRef<(THREE.Sprite | null)[]>([]);
+  const time = useRef(0);
   const n = PHOENICIAN_LETTERS.length;
 
-  useFrame(({ clock }) => {
-    const t = reduced ? 0 : clock.elapsedTime;
+  useFrame((_, delta) => {
+    if (!reduced) time.current += Math.min(delta, 0.1);
+    const t = reduced ? 0 : time.current;
     if (group.current) group.current.rotation.y = t * 0.06;
     sprites.current.forEach((s, i) => {
       if (!s) return;

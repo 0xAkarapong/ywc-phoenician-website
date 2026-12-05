@@ -213,8 +213,11 @@ export function PhoenicianShip() {
     return [side(1), side(-1)];
   }, []);
 
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
+  const time = useRef(0);
+
+  useFrame((_, delta) => {
+    time.current += Math.min(delta, 0.1);
+    const t = time.current;
     oars.current.forEach((o, i) => {
       if (!o) return;
       const ph = t * 1.6 + (i % OARS) * 0.15;
