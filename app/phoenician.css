@@ -277,7 +277,7 @@ footer>span,footer>a:last-child{font-size:10px}
 .voyage-reveal span{opacity:1}
 .ship{display:none}
 }
-.inline-image{display:inline-block;width:65px;height:32px;background:url(/phoenician/assets/harbor.png) center/cover;border-radius:50px;vertical-align:middle;filter:sepia(.7);margin-left:8px}
+.inline-image{display:inline-block;width:65px;height:32px;background:url(/phoenician/assets/harbor-pill.webp) center/cover;border-radius:50px;vertical-align:middle;filter:sepia(.7);margin-left:8px}
 @media(max-width:700px){.inline-image{width:45px;height:24px}
 }
 
