@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
-import type { PhoenicianLetter } from "../../data/phoenician-letters";
+import { PHOENICIAN_LETTERS, type PhoenicianLetter } from "../../data/phoenician-letters";
 
 const STORAGE_KEY = "pho-letter-sound";
 const CHANGE_EVENT = "pho-letter-sound-change";
@@ -43,7 +43,8 @@ function soundHint(sound: string) {
 /**
  * เสียงตอนเลือกตัวอักษร — ไม่ใช้ไฟล์เสียง:
  * 1) เสียงสิ่วเคาะหิน (Web Audio) ดังทันที
- * 2) อ่านชื่อภาษาไทย + คำอธิบายเสียง (speechSynthesis th-TH) · ไม่มีเสียงไทยในเครื่อง = อ่านชื่ออังกฤษ
+ * 2) อ่านชื่อภาษาไทย + คำอธิบายเสียง: ไฟล์เสียง ElevenLabs (public/audio/letters/01-22.mp3, eleven_v3 เสียง George)
+ *    เล่นไม่ได้ = ใช้ speechSynthesis th-TH แทน · ไม่มีเสียงไทยในเครื่อง = อ่านชื่ออังกฤษ
  * ปิด/เปิดได้ (จำในเครื่อง) · เริ่มเล่นได้หลังผู้ใช้กดเท่านั้น (นโยบาย autoplay ของเบราว์เซอร์)
  */
 export function useLetterSound() {
@@ -95,7 +96,9 @@ export function useLetterSound() {
     osc.stop(t + 0.18);
   }, []);
 
-  const speak = useCallback((letter: PhoenicianLetter) => {
+  const voiceRef = useRef<HTMLAudioElement | null>(null);
+
+  const speakSynth = useCallback((letter: PhoenicianLetter) => {
     const synth = window.speechSynthesis;
     if (!synth) return;
     synth.cancel();
@@ -109,6 +112,18 @@ export function useLetterSound() {
     u.rate = 0.9;
     synth.speak(u);
   }, []);
+
+  const speak = useCallback(
+    (letter: PhoenicianLetter) => {
+      const i = PHOENICIAN_LETTERS.findIndex((l) => l.name === letter.name);
+      if (i < 0) return speakSynth(letter);
+      voiceRef.current?.pause();
+      const a = new Audio(`/audio/letters/${String(i + 1).padStart(2, "0")}.mp3`);
+      voiceRef.current = a;
+      a.play().catch(() => speakSynth(letter));
+    },
+    [speakSynth],
+  );
 
   /** เรียกตอนผู้ใช้เลือกตัวอักษร */
   const play = useCallback(

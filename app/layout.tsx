@@ -5,6 +5,7 @@ import "./globals.css";
 import "./phoenician.css";
 import "./members.css";
 import "./noom-features.css";
+import "./landing-3d.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
