@@ -290,25 +290,20 @@ footer>span,footer>a:last-child{font-size:10px}
 .sound-toggle:hover,.sound-replay:hover{background:#f7ead2;color:#a43523}
 .sound-toggle:focus-visible,.sound-replay:focus-visible{outline:2px solid #f7ead2;outline-offset:2px}
 
-/* เพลงประกอบ (MusicPlayer — YouTube embed) */
+/* เพลงประกอบ (MusicPlayer — Web Audio synth pill) */
 .music-player{position:fixed;right:16px;bottom:16px;z-index:80}
-.music-fab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:#6d1349;color:#f7ead2;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.55);animation:music-pulse 2.6s ease-in-out infinite}
-.music-fab:hover{background:#a43523}
-.music-fab:focus-visible,.music-close:focus-visible{outline:2px solid #e0be77;outline-offset:3px}
-.music-note{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f7ead233}
+.music-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 6px;border-radius:999px;background:#6d1349;color:#f7ead2;border:1px solid #e0be7755;box-shadow:0 8px 22px -8px rgba(0,0,0,.55);animation:music-pulse 2.6s ease-in-out infinite;transition:background .2s ease}
+.music-player.is-playing .music-pill{background:#22405f;animation:none}
+.music-toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 4px 0 0;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.music-toggle:hover .music-note{background:#e0be7744}
+.music-toggle:focus-visible,.music-vol:focus-visible{outline:2px solid #e0be77;outline-offset:3px;border-radius:999px}
+.music-note{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f7ead22b;transition:background .2s ease}
+.music-bars{display:inline-flex;align-items:flex-end;gap:2px;height:13px}
+.music-bars i{display:block;width:2.5px;border-radius:2px;background:#e0be77;animation:music-bar .9s ease-in-out infinite alternate}
+.music-bars i:nth-child(1){height:5px;animation-delay:0s}
+.music-bars i:nth-child(2){height:12px;animation-delay:.2s}
+.music-bars i:nth-child(3){height:8px;animation-delay:.4s}
+.music-vol{width:72px;height:4px;accent-color:#e0be77;cursor:pointer}
+@keyframes music-bar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 @keyframes music-pulse{0%,100%{box-shadow:0 8px 22px -8px rgba(0,0,0,.55),0 0 0 0 rgba(109,19,73,.45)}50%{box-shadow:0 8px 22px -8px rgba(0,0,0,.55),0 0 0 10px rgba(109,19,73,0)}}
-.music-panel{width:min(340px,calc(100vw - 32px));background:#22405f;color:#f7ead2;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);border:1px solid #e0be7766}
-.music-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 14px;font-size:12px}
-.music-head a{color:#e0be77}
-.music-close{border:1px solid #f7ead266;background:transparent;color:#f7ead2;border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer;min-height:32px}
-.music-close:hover{background:#f7ead2;color:#22405f}
-.music-panel iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-@media (prefers-reduced-motion:reduce){.music-fab{animation:none}}
-.music-actions{display:flex;gap:6px;flex:none}
-.music-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.music-panel,.music-panel iframe{transition:width .25s ease,height .25s ease}
-/* ย่อ: ตัวเล่น 200×200 (ขั้นต่ำตามนโยบาย YouTube) */
-.music-player.is-mini .music-panel{width:200px}
-.music-player.is-mini .music-head{padding:6px 6px 6px 10px;font-size:11px}
-.music-player.is-mini .music-close{padding:3px 8px;min-height:28px;font-size:11px}
-.music-player.is-mini .music-panel iframe{width:200px;height:200px;aspect-ratio:auto}
+@media (prefers-reduced-motion:reduce){.music-pill,.music-bars i{animation:none}}

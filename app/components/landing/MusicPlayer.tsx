@@ -1,107 +1,148 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  disposeBackgroundMusic,
+  setBackgroundVolume,
+  startBackgroundMusic,
+  stopBackgroundMusic,
+} from "../../lib/phoenician-synth";
 
 /**
- * เพลงประกอบ: Adoon — "Iqna (Purple)" (Official Lyric Video)
- * ใช้ตัวเล่นที่ฝังของ YouTube เท่านั้น (ศิลปินเปิดให้ฝังได้) — ไม่ดาวน์โหลด/โฮสต์ไฟล์เพลงเอง เพลงมีลิขสิทธิ์
- * เล่นเอง: เบราว์เซอร์ไม่ให้เปิดเสียงก่อนผู้ใช้แตะหน้าเว็บ จึงรอการแตะ/คลิก/กดปุ่มครั้งแรกที่ไหนก็ได้ในหน้า
- * แล้วสร้าง iframe (autoplay=1) ในจังหวะนั้น สิทธิ์เล่นเสียงส่งต่อให้ iframe ผ่าน allow="autoplay"
- * เปิดแบบย่อ 200×200 (ขนาดเล็กสุดที่ YouTube อนุญาต ตัวเล่นต้องมองเห็นได้) · กดปิดแล้วจำไว้ ครั้งหน้าไม่เล่นเอง
+ * เพลงประกอบสังเคราะห์จากโน้ตจริงด้วย Web Audio API (D Hijaz — สไตล์พิณคินนอร์ฟินิเชียน)
+ * ไม่พึ่งพา YouTube หรือไฟล์เสียงภายนอก · เริ่มเล่นได้ทันทีในจังหวะผู้ใช้แตะ/คลิก/กดปุ่มครั้งแรก
  */
 const OFF_KEY = "pho-music-off";
-const VIDEO_ID = "1OtpseX8rVQ";
-const WATCH_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}`;
+const VOL_KEY = "pho-music-vol";
+const DEFAULT_VOL = 35;
+const IGNORED_KEYS = new Set(["Tab", "Escape", "Shift", "Control", "Alt", "Meta"]);
+
+function readSavedVolume(): number {
+  try {
+    const raw = localStorage.getItem(VOL_KEY);
+    if (raw === null) return DEFAULT_VOL;
+    const n = Number(raw);
+    if (Number.isFinite(n)) return Math.min(100, Math.max(0, Math.round(n)));
+  } catch {}
+  return DEFAULT_VOL;
+}
+
+function rememberOff(off: boolean) {
+  try {
+    if (off) localStorage.setItem(OFF_KEY, "1");
+    else localStorage.removeItem(OFF_KEY);
+  } catch {}
+}
+
+function rememberVolume(vol: number) {
+  try {
+    localStorage.setItem(VOL_KEY, String(vol));
+  } catch {}
+}
 
 export function MusicPlayer() {
-  const [open, setOpen] = useState(false);
-  // ย่อ = กล่องเล็กสุดที่ YouTube อนุญาต (200×200) · iframe ตัวเดิม เพลงไม่สะดุด
-  const [mini, setMini] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [volume, setVolume] = useState(DEFAULT_VOL);
+  const removeGestureRef = useRef<(() => void) | null>(null);
+
+  const startPlayback = (clearOptOut: boolean) => {
+    removeGestureRef.current?.();
+    removeGestureRef.current = null;
+    const savedVol = readSavedVolume();
+    setVolume(savedVol);
+    setBackgroundVolume(savedVol / 100);
+    if (startBackgroundMusic()) {
+      setPlaying(true);
+      if (clearOptOut) rememberOff(false);
+    }
+  };
 
   useEffect(() => {
     let off = false;
     try {
       off = localStorage.getItem(OFF_KEY) === "1";
     } catch {}
-    if (off || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const events = ["pointerdown", "keydown", "touchend"] as const;
-    const start = (e: Event) => {
-      // กดปุ่มเพลงเองให้ปุ่มจัดการ (เปิดแบบเต็ม)
-      if (e.target instanceof Element && e.target.closest(".music-player")) return;
-      remove();
-      setMini(true);
-      setOpen(true);
+
+    if (!off && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const events = ["pointerdown", "keydown", "touchend"] as const;
+      const remove = () => {
+        events.forEach((ev) => window.removeEventListener(ev, onFirstGesture, true));
+      };
+      const onFirstGesture = (e: Event) => {
+        if (e.target instanceof Element && e.target.closest(".music-player")) return;
+        if (e instanceof KeyboardEvent && IGNORED_KEYS.has(e.key)) return;
+        remove();
+        removeGestureRef.current = null;
+        const savedVol = readSavedVolume();
+        setVolume(savedVol);
+        setBackgroundVolume(savedVol / 100);
+        if (startBackgroundMusic()) setPlaying(true);
+      };
+      removeGestureRef.current = remove;
+      events.forEach((ev) => window.addEventListener(ev, onFirstGesture, true));
+    }
+
+    return () => {
+      removeGestureRef.current?.();
+      removeGestureRef.current = null;
+      disposeBackgroundMusic();
     };
-    const remove = () => events.forEach((ev) => window.removeEventListener(ev, start, true));
-    events.forEach((ev) => window.addEventListener(ev, start, true));
-    return remove;
   }, []);
 
-  const remember = (off: boolean) => {
-    try {
-      if (off) localStorage.setItem(OFF_KEY, "1");
-      else localStorage.removeItem(OFF_KEY);
-    } catch {}
+  const toggle = () => {
+    if (playing) {
+      stopBackgroundMusic();
+      setPlaying(false);
+      rememberOff(true);
+    } else {
+      startPlayback(true);
+    }
+  };
+
+  const onVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const next = Number(e.target.value);
+    setVolume(next);
+    setBackgroundVolume(next / 100);
+    rememberVolume(next);
   };
 
   return (
-    <div className={`music-player${open ? " is-open" : ""}${mini ? " is-mini" : ""}`}>
-      {open && (
-        <div className="music-panel" role="dialog" aria-label="เพลงประกอบ">
-          <div className="music-head">
-            <span className="music-title">
-              {mini ? "เพลงประกอบ" : "เพลงประกอบ · "}
-              {!mini && (
-                <a href={WATCH_URL} target="_blank" rel="noopener noreferrer">
-                  Adoon — Iqna (Purple)
-                </a>
-              )}
-            </span>
-            <span className="music-actions">
-              <button
-                type="button"
-                className="music-close"
-                onClick={() => setMini((m) => !m)}
-                aria-label={mini ? "ขยายตัวเล่นเพลง" : "ย่อตัวเล่นเพลง"}
-              >
-                {mini ? "ขยาย" : "ย่อ"}
-              </button>
-              <button
-                type="button"
-                className="music-close"
-                onClick={() => {
-                  setOpen(false);
-                  setMini(false);
-                  remember(true);
-                }}
-                aria-label="ปิดเพลง"
-              >
-                ปิด
-              </button>
-            </span>
-          </div>
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
-            title="Adoon — Iqna (Purple) — Official Lyric Video"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        </div>
-      )}
-      {!open && (
-        <button type="button" className="music-fab" onClick={() => {
-            setOpen(true);
-            remember(false);
-          }} aria-label="เปิดเพลงประกอบ Adoon — Iqna (Purple)">
+    <div className={`music-player${playing ? " is-playing" : ""}`}>
+      <div className="music-pill" role="region" aria-label="เพลงประกอบ">
+        <button
+          type="button"
+          className="music-toggle"
+          onClick={toggle}
+          aria-pressed={playing}
+          aria-label={playing ? "ปิดเพลงประกอบ" : "เปิดเพลงประกอบ"}
+        >
           <span className="music-note" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18">
-              <path fill="currentColor" d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3H9Z" />
-            </svg>
+            {playing ? (
+              <span className="music-bars">
+                <i />
+                <i />
+                <i />
+              </span>
+            ) : (
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path fill="currentColor" d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3H9Z" />
+              </svg>
+            )}
           </span>
-          เพลงประกอบ
+          <span className="music-label">{playing ? "กำลังเล่น" : "เพลงประกอบ"}</span>
         </button>
-      )}
+        {playing && (
+          <input
+            type="range"
+            className="music-vol"
+            min={0}
+            max={100}
+            value={volume}
+            onChange={onVolumeChange}
+            aria-label="ระดับเสียงเพลงประกอบ"
+          />
+        )}
+      </div>
     </div>
   );
 }

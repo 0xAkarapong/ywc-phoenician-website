@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { PHOENICIAN_LETTERS, type PhoenicianLetter } from "../../data/phoenician-letters";
+import { duckBackgroundMusic } from "../../lib/phoenician-synth";
 
 const STORAGE_KEY = "pho-letter-sound";
 const CHANGE_EVENT = "pho-letter-sound-change";
@@ -59,7 +60,11 @@ export function useLetterSound() {
 
   const toggle = useCallback(() => {
     const next = !readPref();
-    if (!next) window.speechSynthesis?.cancel();
+    if (!next) {
+      window.speechSynthesis?.cancel();
+      voiceRef.current?.pause();
+      duckBackgroundMusic(false);
+    }
     writePref(next);
   }, []);
 
@@ -110,6 +115,9 @@ export function useLetterSound() {
     u.lang = th ? th.lang : "en-US";
     if (th) u.voice = th;
     u.rate = 0.9;
+    duckBackgroundMusic(true);
+    u.onend = () => duckBackgroundMusic(false);
+    u.onerror = () => duckBackgroundMusic(false);
     synth.speak(u);
   }, []);
 
@@ -120,6 +128,12 @@ export function useLetterSound() {
       voiceRef.current?.pause();
       const a = new Audio(`/audio/letters/${String(i + 1).padStart(2, "0")}.mp3`);
       voiceRef.current = a;
+      duckBackgroundMusic(true);
+      const unduck = () => {
+        if (voiceRef.current === a) duckBackgroundMusic(false);
+      };
+      a.addEventListener("ended", unduck, { once: true });
+      a.addEventListener("error", unduck, { once: true });
       a.play().catch(() => speakSynth(letter));
     },
     [speakSynth],
