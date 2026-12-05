@@ -3,180 +3,143 @@
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
+import { Sky } from "three/examples/jsm/objects/Sky.js";
+import { Water } from "three/examples/jsm/objects/Water.js";
+import { PhoenicianShip } from "./PhoenicianShip";
 import { PHOENICIAN_LETTERS } from "../../../data/phoenician-letters";
 
 /**
- * Hero 3D: ทะเลยามเย็น (shader) + เรือฟินิเชียน + ตัวอักษร 22 ตัวลอยวนรอบเรือ
+ * Hero 3D: ท้องฟ้า (Sky) + ทะเลสะท้อนแสง (Water) + เกาะไทร์ + เรือฟินิเชียน (hippos) + ตัวอักษร 22 ตัวลอยวน
  * - กดตัวอักษร = อ่านชื่อทันที (public/audio/letters) + ส่ง event "pho:hero-letter" ให้ Hero3D ขึ้นชื่อ
  * - เมาส์/นิ้วขยับ = มุมกล้องเอียงตาม · เลื่อนหน้าลง = กล้องลอยขึ้น
  * - หยุดวาดเมื่อ hero พ้นจอ (prop active) · ผู้ใช้ตั้งลดการเคลื่อนไหว = วาดภาพนิ่ง
  */
 
-/** ความสูงคลื่น — สูตรเดียวกับใน vertex shader เพื่อให้เรือโคลงตามคลื่นจริง */
-function waveHeight(x: number, z: number, t: number) {
-  return (
-    0.22 * Math.sin(x * 0.45 + t * 0.8) +
-    0.14 * Math.sin(z * 0.7 + t * 1.15) +
-    0.07 * Math.sin((x + z) * 1.5 + t * 1.9)
-  );
+/** ท้องฟ้ายามเย็น (Sky ของ three.js: แสงกระเจิงในบรรยากาศ) */
+function SunsetSky({ sun }: { sun: THREE.Vector3 }) {
+  const sky = useMemo(() => {
+    const s = new Sky();
+    s.scale.setScalar(450);
+    const u = s.material.uniforms;
+    u.turbidity.value = 10;
+    u.rayleigh.value = 3.4;
+    u.mieCoefficient.value = 0.006;
+    u.mieDirectionalG.value = 0.86;
+    u.sunPosition.value.copy(sun);
+    return s;
+  }, [sun]);
+  return <primitive object={sky} />;
 }
 
-const seaVertex = /* glsl */ `
-  uniform float uTime;
-  varying float vH;
-  varying vec3 vWorld;
-  float wave(vec2 p, float t) {
-    return 0.22 * sin(p.x * 0.45 + t * 0.8)
-         + 0.14 * sin(p.y * 0.7 + t * 1.15)
-         + 0.07 * sin((p.x + p.y) * 1.5 + t * 1.9);
-  }
-  void main() {
-    vec3 p = position;
-    // plane หมุน -90° รอบแกน X: แกน y ของ geometry = -z ของโลก
-    vec2 xz = vec2(p.x, -p.y);
-    p.z = wave(xz, uTime);
-    vH = p.z;
-    vec4 world = modelMatrix * vec4(p, 1.0);
-    vWorld = world.xyz;
-    gl_Position = projectionMatrix * viewMatrix * world;
-  }
-`;
+/** ทะเล: Water ของ three.js สะท้อนท้องฟ้า/เรือจริง + ระลอกคลื่นจาก normal map */
+function Ocean({ sun, reduced }: { sun: THREE.Vector3; reduced: boolean }) {
+  const water = useMemo(() => {
+    const normals = new THREE.TextureLoader().load("/textures/waternormals.jpg", (t) => {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    });
+    const w = new Water(new THREE.PlaneGeometry(600, 600), {
+      textureWidth: 512,
+      textureHeight: 512,
+      waterNormals: normals,
+      sunDirection: sun.clone().normalize(),
+      sunColor: 0xffd29a,
+      waterColor: 0x1d1a2c,
+      distortionScale: 2.6,
+      fog: true,
+    });
+    w.rotation.x = -Math.PI / 2;
+    w.position.y = -0.45;
+    return w;
+  }, [sun]);
+  const ref = useRef<Water>(null);
+  useFrame((_, dt) => {
+    if (ref.current && !reduced) ref.current.material.uniforms.time.value += dt * 0.45;
+  });
+  return <primitive ref={ref} object={water} />;
+}
 
-const seaFragment = /* glsl */ `
-  uniform vec3 uDeep;
-  uniform vec3 uCrest;
-  uniform vec3 uSun;
-  uniform vec3 uFog;
-  uniform float uTime;
-  varying float vH;
-  varying vec3 vWorld;
-  void main() {
-    float crest = smoothstep(-0.25, 0.4, vH);
-    vec3 col = mix(uDeep, uCrest, crest);
-    // แถบแสงอาทิตย์สะท้อนบนน้ำ (ตรงกลาง ทอดไปทางขอบฟ้า)
-    float lane = exp(-pow(vWorld.x * 0.55, 2.0)) * smoothstep(4.0, -26.0, vWorld.z);
-    float glitter = pow(max(0.0, sin(vWorld.x * 9.0 + uTime * 2.0) * sin(vWorld.z * 7.0 - uTime * 1.3)), 6.0);
-    col += uSun * lane * (0.35 + glitter * 1.4) * crest;
-    // หมอกจางไปทางขอบฟ้า
-    float fog = smoothstep(-4.0, -30.0, vWorld.z);
-    col = mix(col, uFog, fog);
-    gl_FragColor = vec4(col, 1.0);
-  }
-`;
-
-function Sea() {
-  const mat = useRef<THREE.ShaderMaterial>(null);
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uDeep: { value: new THREE.Color("#2a1630") },
-      uCrest: { value: new THREE.Color("#7a2a3c") },
-      uSun: { value: new THREE.Color("#ffc977") },
-      uFog: { value: new THREE.Color("#d9825b") },
-    }),
+/** เกาะเมืองไทร์ (Tyre) และชายฝั่งที่ขอบฟ้า: เงามืดทาบแสงอาทิตย์ */
+function Coast() {
+  const mat = <meshStandardMaterial color="#2a1626" roughness={1} />;
+  const towers = useMemo(
+    () => Array.from({ length: 14 }, (_, i) => ({ x: -9 + i * 1.1 + Math.sin(i * 7) * 0.3, h: 0.6 + ((i * 37) % 10) / 9, w: 0.45 + ((i * 13) % 5) / 12 })),
     [],
   );
-  useFrame(({ clock }) => {
-    if (mat.current) mat.current.uniforms.uTime.value = clock.elapsedTime;
-  });
   return (
-    <mesh rotation-x={-Math.PI / 2} position={[0, -0.6, -8]}>
-      <planeGeometry args={[70, 50, 180, 130]} />
-      <shaderMaterial ref={mat} uniforms={uniforms} vertexShader={seaVertex} fragmentShader={seaFragment} />
-    </mesh>
-  );
-}
-
-function Sun() {
-  return (
-    <group position={[0, 1.6, -34]}>
-      <mesh>
-        <circleGeometry args={[3.2, 64]} />
-        <meshBasicMaterial color="#ffd38a" toneMapped={false} />
+    <group position={[-26, -0.45, -115]} scale={0.8}>
+      {/* เกาะ */}
+      <mesh position={[-3, 0, 0]} scale={[11, 0.9, 3]}>
+        <sphereGeometry args={[1, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        {mat}
       </mesh>
-      <mesh position={[0, 0, -0.1]}>
-        <circleGeometry args={[7, 64]} />
-        <meshBasicMaterial color="#ffb36b" transparent opacity={0.25} toneMapped={false} />
+      {/* กำแพงเมืองและหอคอย */}
+      {towers.map((t, i) => (
+        <mesh key={i} position={[t.x, 0.9 + t.h / 2, 0]}>
+          <boxGeometry args={[t.w, t.h, 1.2]} />
+          {mat}
+        </mesh>
+      ))}
+      <mesh position={[-3, 1.1, 0.2]}>
+        <boxGeometry args={[16, 0.5, 1]} />
+        {mat}
+      </mesh>
+      {/* ภูเขาเลบานอนไกลออกไป */}
+      <mesh position={[60, 0, -40]} scale={[55, 4.5, 12]}>
+        <sphereGeometry args={[1, 32, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#3d1d33" roughness={1} />
       </mesh>
     </group>
   );
 }
 
-/** ใบเรือโค้งรับลม: plane ที่ดันจุดกลางออกไปข้างหน้า */
-function useSailGeometry() {
-  return useMemo(() => {
-    const g = new THREE.PlaneGeometry(2.1, 1.7, 16, 12);
-    const pos = g.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i) / 1.05;
-      const y = pos.getY(i) / 0.85;
-      pos.setZ(i, 0.35 * (1 - x * x) * (1 - 0.4 * y * y));
+/** ละอองแสงสีทองลอยเหนือน้ำ */
+function Motes({ reduced }: { reduced: boolean }) {
+  const pts = useRef<THREE.Points>(null);
+  const geo = useMemo(() => {
+    const n = 260;
+    const a = new Float32Array(n * 3);
+    // สุ่มแบบกำหนดค่า (render ซ้ำได้ผลเดิม)
+    const rnd = (k: number) => {
+      const x = Math.sin(k * 12.9898) * 43758.5453;
+      return x - Math.floor(x);
+    };
+    for (let i = 0; i < n; i++) {
+      a[i * 3] = (rnd(i * 3 + 1) - 0.5) * 30;
+      a[i * 3 + 1] = rnd(i * 3 + 2) * 5;
+      a[i * 3 + 2] = -rnd(i * 3 + 3) * 30 + 4;
     }
-    g.computeVertexNormals();
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(a, 3));
     return g;
   }, []);
+  useFrame(({ clock }) => {
+    if (pts.current && !reduced) pts.current.rotation.y = Math.sin(clock.elapsedTime * 0.05) * 0.2;
+  });
+  return (
+    <points ref={pts} geometry={geo}>
+      <pointsMaterial color="#ffd59a" size={0.05} transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} />
+    </points>
+  );
+}
+
+/** คลื่นสำหรับให้เรือโคลง (Water ไม่ขยับ vertex จึงใช้สูตรนี้แยก) */
+function swell(t: number) {
+  return { y: 0.06 * Math.sin(t * 0.9) + 0.03 * Math.sin(t * 1.7), roll: 0.045 * Math.sin(t * 0.8), pitch: 0.03 * Math.sin(t * 0.6 + 1) };
 }
 
 function Ship({ reduced }: { reduced: boolean }) {
   const ship = useRef<THREE.Group>(null);
-  const sail = useSailGeometry();
-  const hull = useMemo(() => {
-    // ตัวเรือ: รูปตัดด้านข้าง หัว-ท้ายงอนขึ้น แล้ว extrude ให้มีความกว้าง
-    const s = new THREE.Shape();
-    s.moveTo(-2.1, 0.55);
-    s.quadraticCurveTo(-1.7, -0.1, -1.0, -0.32);
-    s.lineTo(1.0, -0.32);
-    s.quadraticCurveTo(1.8, -0.1, 2.25, 0.75);
-    s.lineTo(1.9, 0.3);
-    s.lineTo(-1.8, 0.25);
-    s.closePath();
-    const g = new THREE.ExtrudeGeometry(s, { depth: 0.9, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2 });
-    g.translate(0, 0, -0.45);
-    return g;
-  }, []);
-
   useFrame(({ clock }) => {
     const g = ship.current;
     if (!g) return;
-    const t = reduced ? 0 : clock.elapsedTime;
-    const x = g.position.x;
-    const z = g.position.z;
-    g.position.y = -0.55 + waveHeight(x, z, t);
-    g.rotation.z = (waveHeight(x + 1, z, t) - waveHeight(x - 1, z, t)) * 0.35;
-    g.rotation.x = (waveHeight(x, z + 0.5, t) - waveHeight(x, z - 0.5, t)) * 0.4;
+    const s = swell(reduced ? 0 : clock.elapsedTime);
+    g.position.y = -0.38 + s.y;
+    g.rotation.x = s.roll;
+    g.rotation.z = s.pitch;
   });
-
   return (
-    <group ref={ship} position={[0, -0.4, -1.5]} rotation-y={-0.95} scale={0.85}>
-      <mesh geometry={hull} castShadow>
-        <meshStandardMaterial color="#5b3420" roughness={0.75} />
-      </mesh>
-      {/* แถบสีม่วงไทเรียนรอบลำเรือ */}
-      <mesh position={[0, 0.27, 0]}>
-        <boxGeometry args={[3.8, 0.08, 1.04]} />
-        <meshStandardMaterial color="#6d1349" roughness={0.5} />
-      </mesh>
-      {/* หัวม้า (สัญลักษณ์เรือ hippos ของฟินิเชียน) ที่หัวเรือ */}
-      <mesh position={[2.28, 0.95, 0]} rotation-z={-0.4}>
-        <coneGeometry args={[0.13, 0.5, 8]} />
-        <meshStandardMaterial color="#b98a3e" metalness={0.4} roughness={0.4} />
-      </mesh>
-      <mesh position={[0, 1.55, 0]}>
-        <cylinderGeometry args={[0.05, 0.07, 2.7, 10]} />
-        <meshStandardMaterial color="#3b2416" />
-      </mesh>
-      <mesh position={[0, 2.35, 0]} rotation-z={Math.PI / 2}>
-        <cylinderGeometry args={[0.035, 0.035, 2.4, 8]} />
-        <meshStandardMaterial color="#3b2416" />
-      </mesh>
-      <mesh geometry={sail} position={[0, 1.5, 0.06]} rotation-y={Math.PI / 2}>
-        <meshStandardMaterial color="#f1e2c2" side={THREE.DoubleSide} roughness={0.9} />
-      </mesh>
-      {/* แถบม่วงบนใบเรือ */}
-      <mesh position={[0, 1.5, 0.0]} rotation-y={Math.PI / 2}>
-        <planeGeometry args={[0.5, 1.68]} />
-        <meshStandardMaterial color="#8e1c4f" side={THREE.DoubleSide} transparent opacity={0.85} />
-      </mesh>
+    <group ref={ship} position={[0, -0.38, -1.8]} rotation-y={-1.15} scale={0.78}>
+      <PhoenicianShip />
     </group>
   );
 }
@@ -300,6 +263,8 @@ function CameraRig({ reduced }: { reduced: boolean }) {
 
 export default function SeaScene({ active }: { active: boolean }) {
   const [family, setFamily] = useState<string | null>(null);
+  // ดวงอาทิตย์ต่ำเหนือขอบฟ้าด้านหลังฉาก (elevation ~3°)
+  const sun = useMemo(() => new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(88.6), THREE.MathUtils.degToRad(178)), []);
   // โหลดแบบ ssr:false เท่านั้น จึงอ่าน window ได้ตั้งแต่ตอนสร้าง state
   const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -314,16 +279,19 @@ export default function SeaScene({ active }: { active: boolean }) {
     <Canvas
       className="sea-canvas"
       dpr={[1, 1.75]}
-      camera={{ position: [0, 1.7, 7.5], fov: 45, near: 0.1, far: 120 }}
+      camera={{ position: [0, 1.7, 7.5], fov: 45, near: 0.1, far: 1000 }}
       frameloop={active && !reduced ? "always" : "demand"}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, powerPreference: "high-performance", toneMappingExposure: 0.4 }}
       aria-hidden="true"
     >
-      <ambientLight intensity={0.55} color="#ffd9b0" />
-      <directionalLight position={[-3, 4, -10]} intensity={1.6} color="#ffbe7a" />
-      <directionalLight position={[4, 3, 6]} intensity={0.5} color="#9fb6ff" />
-      <Sun />
-      <Sea />
+      <fog attach="fog" args={["#7a3a48", 25, 140]} />
+      <hemisphereLight args={["#ffc98f", "#2a1630", 0.55]} />
+      <directionalLight position={[sun.x * 40, sun.y * 40 + 6, sun.z * 40]} intensity={2.2} color="#ffb877" />
+      <directionalLight position={[3, 5, 10]} intensity={1.3} color="#ffe2c4" />
+      <SunsetSky sun={sun} />
+      <Ocean sun={sun} reduced={reduced} />
+      <Coast />
+      <Motes reduced={reduced} />
       <Stage>
         <Ship reduced={reduced} />
         {family && <Glyphs family={family} reduced={reduced} />}
