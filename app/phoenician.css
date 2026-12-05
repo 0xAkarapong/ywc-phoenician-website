@@ -290,10 +290,12 @@ footer>span,footer>a:last-child{font-size:10px}
 .sound-toggle:hover,.sound-replay:hover{background:#f7ead2;color:#a43523}
 .sound-toggle:focus-visible,.sound-replay:focus-visible{outline:2px solid #f7ead2;outline-offset:2px}
 
-/* เพลงประกอบ (MusicPlayer — YouTube embed) */
+/* เพลงพื้นหลัง (MusicPlayer — ไฟล์เสียงของเว็บเอง public/audio/bgm.mp3) */
 .music-player{position:fixed;right:16px;bottom:16px;z-index:80}
 .music-fab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:#6d1349;color:#f7ead2;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.55);animation:music-pulse 2.6s ease-in-out infinite}
 .music-fab:hover{background:#a43523}
+.music-fab.is-playing{animation:none;background:#a43523}
+.music-player[hidden]{display:none}
 .music-fab:focus-visible,.music-close:focus-visible{outline:2px solid #e0be77;outline-offset:3px}
 .music-note{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f7ead233}
 @keyframes music-pulse{0%,100%{box-shadow:0 8px 22px -8px rgba(0,0,0,.55),0 0 0 0 rgba(109,19,73,.45)}50%{box-shadow:0 8px 22px -8px rgba(0,0,0,.55),0 0 0 10px rgba(109,19,73,0)}}
