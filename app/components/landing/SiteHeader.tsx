@@ -2,6 +2,7 @@ const NAV_LINKS = [
   { href: "#civilization", label: "อารยธรรม" },
   { href: "#alphabet", label: "ตัวอักษร" },
   { href: "#legacy", label: "มรดกสู่โลก" },
+  { href: "#try", label: "เขียนชื่อ" },
   { href: "#members", label: "สมาชิกบ้าน" },
 ];
 
