@@ -73,7 +73,7 @@ house-data/
 
 **ดึงข้อมูลไปใช้ในโค้ด (เช่น เว็บใน `main` / `ati`):** อ่าน JSON จาก raw URL
 ```text
-https://raw.githubusercontent.com/0xAkarapong/ywc-phoenician-website/house-data/data/members.json
+https://raw.githubusercontent.com/Phoenician-YWC21/ywc-phoenician-website/house-data/data/members.json
 ```
 หรือดึงไฟล์มาจาก branch นี้ด้วยคำสั่ง
 ```bash
