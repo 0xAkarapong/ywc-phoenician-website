@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { Water } from "three/examples/jsm/objects/Water.js";
 import { PhoenicianShip } from "./PhoenicianShip";
+import { duckBackgroundMusic } from "../../../lib/phoenician-synth";
 import { PHOENICIAN_LETTERS } from "../../../data/phoenician-letters";
 
 /**
@@ -201,7 +202,14 @@ function Glyphs({ family, reduced }: { family: string; reduced: boolean }) {
     voice.current?.pause();
     const a = new Audio(`/audio/letters/${String(i + 1).padStart(2, "0")}.mp3`);
     voice.current = a;
-    a.play().catch(() => {});
+    // เพลงประกอบเบาลงระหว่างอ่านชื่อ
+    duckBackgroundMusic(true);
+    const unduck = () => {
+      if (voice.current === a) duckBackgroundMusic(false);
+    };
+    a.addEventListener("ended", unduck, { once: true });
+    a.addEventListener("error", unduck, { once: true });
+    a.play().catch(unduck);
     bump.current[i] = performance.now();
     window.dispatchEvent(new CustomEvent("pho:hero-letter", { detail: { index: i } }));
   };
