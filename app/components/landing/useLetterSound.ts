@@ -52,6 +52,8 @@ export function useLetterSound() {
   // server render = เปิด · ฝั่ง client อ่านค่าที่จำไว้ (ไม่ setState ใน effect)
   const enabled = useSyncExternalStore(subscribe, readPref, () => true);
   const ctxRef = useRef<AudioContext | null>(null);
+  // ประกาศก่อน toggle (toggle หยุดเสียงที่กำลังอ่านอยู่)
+  const voiceRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     // บางเบราว์เซอร์โหลดรายชื่อเสียงพูดแบบ async
@@ -100,8 +102,6 @@ export function useLetterSound() {
     osc.start(t);
     osc.stop(t + 0.18);
   }, []);
-
-  const voiceRef = useRef<HTMLAudioElement | null>(null);
 
   const speakSynth = useCallback((letter: PhoenicianLetter) => {
     const synth = window.speechSynthesis;
