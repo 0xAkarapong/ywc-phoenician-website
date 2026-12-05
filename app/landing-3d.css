@@ -14,6 +14,13 @@
 .hero3d-thai strong{color:#ffcf8f;font-weight:600}
 .hero3d-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:6px}
 .hero3d-hint{font-size:12px;color:#ffd9a6;letter-spacing:.5px}
+.hero3d-picked{position:absolute;left:4.5%;bottom:64px;z-index:3;pointer-events:none}
+.hero3d-card{display:flex;align-items:center;gap:16px;padding:14px 20px;background:rgb(36 20 47/.72);border:1px solid #ffcf8f66;backdrop-filter:blur(6px);color:#fff3dc;animation:heroCard 4s ease forwards}
+.hero3d-card .glyph{font-size:46px;line-height:1;color:#ffcf8f}
+.hero3d-card b{font-size:20px;font-weight:600}
+.hero3d-card small{color:#ffd9a6;letter-spacing:1px;margin-left:6px}
+.hero3d-card p{font-size:13px;color:#f6e2c4;line-height:1.5;margin-top:2px}
+@keyframes heroCard{0%{opacity:0;transform:translateY(10px)}8%,82%{opacity:1;transform:none}100%{opacity:0}}
 .hero3d-scroll{position:absolute;left:4.5%;bottom:22px;z-index:2;display:flex;align-items:center;gap:10px;font-size:11px;color:#ffe3bd}
 .hero3d-scroll .scroll-mouse{border-color:#ffe3bd}
 .hero3d-scroll .scroll-mouse:after{background:#ffe3bd}
@@ -33,6 +40,7 @@
   .hero3d{min-height:calc(100svh - 70px)}
   .hero3d:before{background:linear-gradient(180deg,rgb(36 20 47/.75) 0%,rgb(36 20 47/.4) 45%,transparent 70%)}
   .navigation nav{display:none}
+  .hero3d-picked{left:16px;right:16px;bottom:80px}
   .hero3d-title{letter-spacing:-2px}
   .hero3d-thai{font-size:14px}
 }
