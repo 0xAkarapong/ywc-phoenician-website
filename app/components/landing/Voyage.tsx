@@ -2,10 +2,21 @@
 
 import { useEffect, useRef } from "react";
 
-const REVEAL_TEXT =
-  "เมื่อผู้คนต้องสื่อสารข้ามเมือง การเขียนที่ใช้สัญลักษณ์เพียงไม่กี่ตัว จึงเดินทางไปกับพวกเขา";
-// Split into short chunks that fade in one after another while scrolling.
-const REVEAL_SEGMENTS = REVEAL_TEXT.match(/.{1,8}/gu) ?? [REVEAL_TEXT];
+// Short chunks that fade in one after another while scrolling. Split at word
+// boundaries by hand: cutting every N characters left Thai vowel and tone marks
+// at the start of a chunk with no consonant, and iOS Safari did not draw them.
+const REVEAL_SEGMENTS = [
+  "เมื่อผู้คน",
+  "ต้องสื่อสาร",
+  "ข้ามเมือง ",
+  "การเขียน",
+  "ที่ใช้",
+  "สัญลักษณ์",
+  "เพียงไม่กี่ตัว ",
+  "จึงเดินทาง",
+  "ไปกับ",
+  "พวกเขา",
+];
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
