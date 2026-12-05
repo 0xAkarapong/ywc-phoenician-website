@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { Water } from "three/examples/jsm/objects/Water.js";
 import { PhoenicianShip } from "./PhoenicianShip";
-import { duckBackgroundMusic } from "../../../lib/phoenician-synth";
+import { triggerHeroLetter } from "./letterVoice";
 import { PHOENICIAN_LETTERS } from "../../../data/phoenician-letters";
 
 /**
@@ -195,23 +195,22 @@ function Glyphs({ family, reduced }: { family: string; reduced: boolean }) {
   });
 
   // กดตัวอักษร = เล่นเสียงชื่อทันที (ไฟล์ Paxa ที่อัดไว้) + เด้ง + บอก Hero3D ให้ขึ้นชื่อ · ไม่เลื่อนหน้า
-  const voice = useRef<HTMLAudioElement | null>(null);
   const bump = useRef<number[]>([]);
+
+  useEffect(() => {
+    const onLetter = (e: Event) => {
+      const detail = (e as CustomEvent<{ index: number }>).detail;
+      if (typeof detail?.index === "number") {
+        bump.current[detail.index] = performance.now();
+      }
+    };
+    window.addEventListener("pho:hero-letter", onLetter);
+    return () => window.removeEventListener("pho:hero-letter", onLetter);
+  }, []);
+
   const pick = (i: number) => (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
-    voice.current?.pause();
-    const a = new Audio(`/audio/letters/${String(i + 1).padStart(2, "0")}.mp3`);
-    voice.current = a;
-    // เพลงประกอบเบาลงระหว่างอ่านชื่อ
-    duckBackgroundMusic(true);
-    const unduck = () => {
-      if (voice.current === a) duckBackgroundMusic(false);
-    };
-    a.addEventListener("ended", unduck, { once: true });
-    a.addEventListener("error", unduck, { once: true });
-    a.play().catch(unduck);
-    bump.current[i] = performance.now();
-    window.dispatchEvent(new CustomEvent("pho:hero-letter", { detail: { index: i } }));
+    triggerHeroLetter(i, "scene");
   };
 
   return (

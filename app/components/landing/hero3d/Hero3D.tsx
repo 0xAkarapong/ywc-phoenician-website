@@ -2,7 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { LuArrowRight } from "react-icons/lu";
 import { PHOENICIAN_LETTERS } from "../../../data/phoenician-letters";
+import { triggerHeroLetter } from "./letterVoice";
 
 // three.js โหลดเฉพาะฝั่ง client และหลังหน้าแสดงแล้ว (ไม่ถ่วง first paint)
 const SeaScene = dynamic(() => import("./SeaScene"), { ssr: false });
@@ -14,24 +16,41 @@ export function Hero3D() {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(true);
   const [picked, setPicked] = useState<{ i: number; key: number } | null>(null);
+  const [lastIndex, setLastIndex] = useState(0);
+  const [speaking, setSpeaking] = useState(false);
 
-  // ตัวอักษรที่เพิ่งกดในฉาก 3D: ขึ้นชื่อ + ความหมายสั้น ๆ แล้วจางหายเอง
+  // ตัวอักษรที่เพิ่งกดในฉาก 3D หรือปุ่มสุ่ม: ขึ้นชื่อ + ความหมายสั้น ๆ แล้วจางหายเอง
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
+    let cardTimer: ReturnType<typeof setTimeout>;
+    let speakTimer: ReturnType<typeof setTimeout>;
     const on = (e: Event) => {
       const i = (e as CustomEvent<{ index: number }>).detail?.index;
       if (typeof i !== "number") return;
+      setLastIndex(i);
       setPicked({ i, key: Date.now() });
-      clearTimeout(timer);
-      timer = setTimeout(() => setPicked(null), 4000);
+      setSpeaking(true);
+      clearTimeout(cardTimer);
+      clearTimeout(speakTimer);
+      cardTimer = setTimeout(() => setPicked(null), 4000);
+      speakTimer = setTimeout(() => setSpeaking(false), 1800);
     };
     window.addEventListener("pho:hero-letter", on);
     return () => {
       window.removeEventListener("pho:hero-letter", on);
-      clearTimeout(timer);
+      clearTimeout(cardTimer);
+      clearTimeout(speakTimer);
     };
   }, []);
+
   const letter = picked ? PHOENICIAN_LETTERS[picked.i] : null;
+  const samplerLetter = PHOENICIAN_LETTERS[lastIndex] ?? PHOENICIAN_LETTERS[0];
+
+  const handleSampleLetter = () => {
+    const total = PHOENICIAN_LETTERS.length;
+    const offset = 1 + Math.floor(Math.random() * (total - 1));
+    const nextIndex = (lastIndex + offset) % total;
+    triggerHeroLetter(nextIndex, "sampler");
+  };
 
   useEffect(() => {
     const el = ref.current;
@@ -48,27 +67,58 @@ export function Hero3D() {
           <SeaScene active={active} />
         </div>
         <div className="hero3d-content">
-          <p className="hero3d-kicker">THE MEDITERRANEAN · 1050 BCE</p>
           <h1 className="hero3d-title">
-            Small letters.
+            อักษร <em>22</em> ตัว
             <br />
-            <span>Endless horizons.</span>
+            <span>ที่แล่นข้ามกาลเวลา</span>
           </h1>
+
           <p className="hero3d-thai">
-            รู้จัก <strong>ฟินิเชียน</strong> อารยธรรมนักเดินเรือ ผู้พาตัวอักษร 22 ตัวข้ามทะเล
-            และฝากร่องรอยไว้ในภาษาที่เราใช้จนถึงวันนี้ รวมถึงอักษรไทย
+            จากท่าเรือไทร์สู่ชายฝั่งเมดิเตอร์เรเนียน ชาว<strong>ฟินิเชียน</strong>
+            ไม่ได้บรรทุกแค่สีย้อมม่วงและไม้ซีดาร์ แต่พกพยัญชนะ 22 ตัวออกทะเล
+            จนแตกสายเป็นกรีก ละติน และอักษรไทยที่เราใช้วันนี้
           </p>
+
           <div className="hero3d-actions">
-            <a className="button primary" href="#civilization">
-              เริ่มออกเดินทาง <span className="button-line" />
+            <a className="hero3d-cta" href="#civilization">
+              <span>เริ่มออกเดินทาง</span>
+              <span className="hero3d-cta-orb" aria-hidden="true">
+                <LuArrowRight size={17} strokeWidth={2.2} />
+              </span>
             </a>
-            <span className="hero3d-hint">แตะตัวอักษรที่ลอยอยู่เพื่อฟังชื่อ</span>
+
+            <button
+              type="button"
+              className={`hero3d-sampler${speaking ? " is-speaking" : ""}`}
+              onClick={handleSampleLetter}
+            >
+              <span className="hero3d-sampler-glyph glyph" aria-hidden="true">
+                {samplerLetter.glyph}
+              </span>
+              <span className="hero3d-sampler-text">
+                {picked
+                  ? `${samplerLetter.thai} (${samplerLetter.name}) · ฟังตัวอื่น`
+                  : "สุ่มฟังเสียงอักษร 22 ตัว"}
+              </span>
+              <span className="hero3d-sampler-wave" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </button>
           </div>
+
+          <p className="hero3d-hint">
+            หรือแตะตัวอักษรที่ลอยรอบเรือในฉาก 3 มิติเพื่อฟังเสียงชื่อจริง
+          </p>
         </div>
+
         <div className="hero3d-picked" aria-live="polite">
           {letter && (
             <div key={picked!.key} className="hero3d-card">
-              <span className="glyph">{letter.glyph}</span>
+              <span className="hero3d-card-orb glyph" aria-hidden="true">
+                {letter.glyph}
+              </span>
               <div>
                 <b>{letter.thai}</b> <small>{letter.name}</small>
                 <p>{letter.sound}</p>
