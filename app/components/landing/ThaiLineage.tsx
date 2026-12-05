@@ -1,5 +1,6 @@
 // "From Phoenician to Thai" family tree. Ported from branch noom (app/page.tsx FamilyTree) into the ati layout.
 import type { CSSProperties } from "react";
+import { TitleSection } from "./TitleSection";
 
 type Node = { id: string; label: string; sub?: string; col: number; y: number; thai?: boolean; root?: boolean };
 
@@ -59,7 +60,7 @@ function FamilyTree() {
           className={`tree-node${n.root ? " root" : n.id === "thai" ? " thai" : n.thai ? " path" : ""}`}
           style={{ "--d": `${n.col * 160}ms` } as CSSProperties}
         >
-          <rect x={COL(n.col)} y={n.y} width={W} height={H} rx="4" />
+          <rect x={COL(n.col)} y={n.y} width={W} height={H} rx="8" />
           <text x={COL(n.col) + W / 2} y={n.y + (n.sub ? 21 : 30)} textAnchor="middle" fontWeight="600">
             {n.label}
           </text>
@@ -77,14 +78,11 @@ function FamilyTree() {
 export function ThaiLineage() {
   return (
     <section className="thai-lineage section-pad" id="lineage">
-      <div className="section-heading">
-        <p className="eyebrow">FROM 𐤀 TO ก</p>
-        <h2>จากฟินิเชียนสู่อักษรไทย</h2>
-        <p>
-          อักษรฟินิเชียนแตกออกเป็นสองสายใหญ่ สายกรีกกลายเป็นอักษรของยุโรป ส่วนสายอราเมอิกเดินทางไปตะวันออก
-          และ (อาจ) ไปไกลถึงอักษรไทย
-        </p>
-      </div>
+      <TitleSection
+        variant="light"
+        title="จากฟินิเชียนสู่อักษรไทย"
+        description="อักษรฟินิเชียนแตกออกเป็นสองสายใหญ่ สายกรีกกลายเป็นอักษรของยุโรป ส่วนสายอราเมอิกเดินทางไปตะวันออก และ (อาจ) ไปไกลถึงอักษรไทย"
+      />
       <div className="tree-card">
         <FamilyTree />
       </div>
