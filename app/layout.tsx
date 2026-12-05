@@ -11,17 +11,12 @@ const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  // ไม่ใช้ fallback แบบ local(Arial) ที่ next/font สร้างให้: บน iOS Safari ฟอนต์นี้
-  // ไม่มี unicode-range จึงแย่งข้อความไทยไป แล้วสระบน/วรรณยุกต์หายไป
-  adjustFontFallback: false,
 });
 
 const notoSansThai = Noto_Sans_Thai({
   variable: "--font-noto-thai",
   subsets: ["thai", "latin"],
   weight: ["400", "500", "600", "700"],
-  // เหตุผลเดียวกัน: ระหว่างรอฟอนต์โหลด ให้ใช้ฟอนต์ไทยของระบบแทน local(Arial)
-  adjustFontFallback: false,
 });
 
 // Noto Sans Phoenician (OFL, see app/fonts/OFL.txt). Renders the Phoenician
