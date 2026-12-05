@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LuMusic } from "react-icons/lu";
 import {
   disposeBackgroundMusic,
   setBackgroundVolume,
@@ -124,9 +125,7 @@ export function MusicPlayer() {
                 <i />
               </span>
             ) : (
-              <svg viewBox="0 0 24 24" width="16" height="16">
-                <path fill="currentColor" d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3H9Z" />
-              </svg>
+              <LuMusic size={15} strokeWidth={2} aria-hidden="true" />
             )}
           </span>
           <span className="music-label">{playing ? "กำลังเล่น" : "เพลงประกอบ"}</span>

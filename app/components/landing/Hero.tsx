@@ -1,3 +1,4 @@
+import { LuCompass } from "react-icons/lu";
 import { HeroArt } from "./HeroArt";
 
 const MARQUEE_TEXT =
@@ -46,7 +47,7 @@ export function Hero() {
           <span>SAIL. TRADE. WRITE.</span>
           <span>เส้นทางของผู้คน และเส้นทางของภาษา</span>
           <span className="compass" aria-hidden="true">
-            ✳
+            <LuCompass size={22} strokeWidth={1.8} />
           </span>
         </div>
       </section>
